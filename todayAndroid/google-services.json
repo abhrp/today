@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "591209592232",
+    "project_id": "news-app-ee436",
+    "storage_bucket": "news-app-ee436.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:591209592232:android:da3ab1c0c745b94fe2599d",
+        "android_client_info": {
+          "package_name": "com.abhrp.today.android"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "591209592232-1fpd5quiouu3o7jbrbptrhkiuit5qn14.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.abhrp.today.android",
+            "certificate_hash": "1163960e5b667db60092857f9439f1707ca544f8"
+          }
+        },
+        {
+          "client_id": "591209592232-697o2ishpl3vlvmbfi182pdpkvph67qt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC9qUIC5vbyal-PuWsE0T4a-1tg3lOBuoo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "591209592232-697o2ishpl3vlvmbfi182pdpkvph67qt.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
