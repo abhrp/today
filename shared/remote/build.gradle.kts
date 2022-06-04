@@ -12,6 +12,7 @@ plugins {
 val localProperties = gradleLocalProperties(rootDir)
 val apiKey: String = localProperties.getProperty("API_KEY")
 val baseURL: String = localProperties.getProperty("BASE_URL")
+val basePath: String = localProperties.getProperty("BASE_PATH")
 
 kotlin {
     android()
@@ -38,6 +39,10 @@ kotlin {
                 implementation("org.jetbrains.kotlinx:kotlinx-serialization-core:$serializationVersion")
                 implementation("io.ktor:ktor-client-core:$ktorVersion")
                 implementation("io.ktor:ktor-client-serialization:$ktorVersion")
+                implementation("io.ktor:ktor-serialization-kotlinx-json:$ktorVersion")
+                implementation("io.ktor:ktor-client-content-negotiation:$ktorVersion")
+                implementation("io.ktor:ktor-client-logging:$ktorVersion")
+                implementation("co.touchlab:kermit:1.0.3")
                 implementation("com.squareup.sqldelight:runtime:$sqlDelightVersion")
             }
         }
@@ -94,5 +99,6 @@ buildkonfig {
     defaultConfigs {
         buildConfigField(STRING, "API_KEY", apiKey)
         buildConfigField(STRING, "BASE_URL", baseURL)
+        buildConfigField(STRING, "BASE_PATH", basePath)
     }
 }
