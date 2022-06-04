@@ -10,3 +10,4 @@ rootProject.name = "Today"
 include(":android:app")
 include(":shared:remote")
 include(":shared:data")
+include(":shared:common")

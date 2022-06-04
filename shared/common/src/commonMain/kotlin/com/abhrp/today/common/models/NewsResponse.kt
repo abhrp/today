@@ -1,4 +1,4 @@
-package com.abhrp.today.remote.model
+package com.abhrp.today.common.models
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

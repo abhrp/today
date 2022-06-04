@@ -1,6 +1,6 @@
 package com.abhrp.today.remote.config
 
-import com.abhrp.today.remote.model.NewsResponse
+import com.abhrp.today.common.models.NewsResponse
 import io.ktor.client.call.body
 import io.ktor.client.request.get
 
