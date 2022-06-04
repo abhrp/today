@@ -20,6 +20,8 @@ android {
     }
 }
 
+val coroutinesVersion = "1.6.2"
+
 dependencies {
     implementation(project(":shared:remote"))
     implementation(platform("com.google.firebase:firebase-bom:30.1.0"))
@@ -27,4 +29,6 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.4.2")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     implementation("com.google.firebase:firebase-analytics-ktx")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutinesVersion")
+    implementation("androidx.core:core-ktx:1.8.0")
 }
