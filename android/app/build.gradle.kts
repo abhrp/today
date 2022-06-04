@@ -21,7 +21,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":todayRemote"))
+    implementation(project(":shared:remote"))
     implementation(platform("com.google.firebase:firebase-bom:30.1.0"))
     implementation("com.google.android.material:material:1.6.1")
     implementation("androidx.appcompat:appcompat:1.4.2")

@@ -7,5 +7,5 @@ pluginManagement {
 }
 
 rootProject.name = "Today"
-include(":todayAndroid")
-include(":todayRemote")
+include(":android:app")
+include(":shared:remote")
