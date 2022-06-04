@@ -1,6 +1,6 @@
 package com.abhrp.today.remote.config
 
-import com.abhrp.today.BuildKonfig
+import com.abhrp.today.remote.BuildKonfig
 
 object NetworkConstants {
   val API_KEY = BuildKonfig.API_KEY
