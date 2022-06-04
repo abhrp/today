@@ -9,10 +9,10 @@ import org.kodein.di.DI
 import org.kodein.di.bind
 import org.kodein.di.instance
 import org.kodein.di.singleton
-import kotlin.native.concurrent.ThreadLocal
+import kotlin.native.concurrent.SharedImmutable
 
-@ThreadLocal
-internal val container = DI {
+@SharedImmutable
+private val container = DI {
   bind<ApiConfig>() with instance(ApiConfig())
   bind<NewsApi>() with singleton { NewsApiImpl(instance()) }
   bind<NewsRepository>() with singleton { NewsRepositoryImpl(instance()) }

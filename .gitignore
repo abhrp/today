@@ -10,5 +10,5 @@
 .cxx
 local.properties
 
-/shared/remote/build
-/android/app/build
+/shared/*/build
+/android/*/build
