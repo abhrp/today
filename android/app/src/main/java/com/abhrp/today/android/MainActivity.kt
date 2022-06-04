@@ -5,7 +5,7 @@ import android.os.Bundle
 import android.util.Log
 import com.abhrp.today.Greeting
 import android.widget.TextView
-import com.abhrp.today.NewsRepository
+import com.abhrp.today.di.Injector
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 
@@ -15,7 +15,7 @@ fun greet(): String {
 
 class MainActivity : AppCompatActivity() {
 
-    private val repo = NewsRepository()
+    private val newsRepository = Injector().newsRepository
     private val mainScope = MainScope()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,7 +30,7 @@ class MainActivity : AppCompatActivity() {
     private fun getAllNews() {
         mainScope.launch {
             kotlin.runCatching {
-                repo.getNews()
+                newsRepository.getNews()
             }.onSuccess {
                 Log.d(MainActivity::class.qualifiedName, "$it")
             }.onFailure {

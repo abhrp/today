@@ -43,6 +43,7 @@ kotlin {
                 implementation("io.ktor:ktor-client-content-negotiation:$ktorVersion")
                 implementation("io.ktor:ktor-client-logging:$ktorVersion")
                 implementation("co.touchlab:kermit:1.0.3")
+                implementation("org.kodein.di:kodein-di:7.12.0")
                 implementation("com.squareup.sqldelight:runtime:$sqlDelightVersion")
             }
         }

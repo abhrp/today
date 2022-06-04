@@ -1,6 +1,5 @@
 package com.abhrp.today.config
 
-import co.touchlab.kermit.Logger
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
@@ -12,7 +11,7 @@ import io.ktor.http.path
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
-object ApiConfig {
+class ApiConfig {
   private val _httpClient = HttpClient {
     install(ContentNegotiation) {
       json(
