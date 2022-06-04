@@ -1,6 +1,7 @@
 buildscript {
     val kotlinVersion = "1.6.21"
     val sqlDelightVersion: String by project
+    val buildKonfigVersion = "0.12.0"
 
     repositories {
         gradlePluginPortal()
@@ -10,9 +11,10 @@ buildscript {
     dependencies {
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
         classpath("org.jetbrains.kotlin:kotlin-serialization:$kotlinVersion")
-        classpath("com.android.tools.build:gradle:7.1.2")
+        classpath("com.android.tools.build:gradle:7.1.3")
         classpath("com.google.gms:google-services:4.3.10")
         classpath("com.squareup.sqldelight:gradle-plugin:$sqlDelightVersion")
+        classpath("com.codingfeline.buildkonfig:buildkonfig-gradle-plugin:$buildKonfigVersion")
     }
 }
 

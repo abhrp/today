@@ -1,9 +1,17 @@
+import com.android.build.gradle.internal.cxx.configure.gradleLocalProperties
+import com.codingfeline.buildkonfig.compiler.FieldSpec.Type.STRING
+
 plugins {
     kotlin("multiplatform")
     id("com.android.library")
     kotlin("plugin.serialization")
     id("com.squareup.sqldelight")
+    id("com.codingfeline.buildkonfig")
 }
+
+val localProperties = gradleLocalProperties(rootDir)
+val apiKey: String = localProperties.getProperty("API_KEY")
+val baseURL: String = localProperties.getProperty("BASE_URL")
 
 kotlin {
     android()
@@ -77,5 +85,14 @@ android {
     defaultConfig {
         minSdk = 26
         targetSdk = 32
+    }
+}
+
+buildkonfig {
+    packageName = "com.abhrp.today"
+
+    defaultConfigs {
+        buildConfigField(STRING, "API_KEY", apiKey)
+        buildConfigField(STRING, "BASE_URL", baseURL)
     }
 }
