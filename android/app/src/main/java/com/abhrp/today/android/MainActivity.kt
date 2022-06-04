@@ -3,13 +3,14 @@ package com.abhrp.today.android
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
-import com.abhrp.today.remote.di.Injector
+import com.abhrp.today.domain.usecase.get_news.GetNewsUseCaseImpl
+import com.abhrp.today.main.SharedProvider
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
-    private val newsRepository = Injector().newsRepository
+    private val getNewsUseCase = SharedProvider.getNewsUseCase
     private val mainScope = MainScope()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -21,7 +22,7 @@ class MainActivity : AppCompatActivity() {
     private fun getAllNews() {
         mainScope.launch {
             kotlin.runCatching {
-                newsRepository.getNews()
+                getNewsUseCase.getNews()
             }.onSuccess {
                 Log.d(MainActivity::class.qualifiedName, "$it")
             }.onFailure {

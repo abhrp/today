@@ -23,7 +23,8 @@ android {
 val coroutinesVersion = "1.6.2"
 
 dependencies {
-    implementation(project(":shared:remote"))
+    implementation(project(":shared:main"))
+    implementation(project(":shared:domain"))
     implementation(project(":shared:common"))
     implementation(platform("com.google.firebase:firebase-bom:30.1.0"))
     implementation("com.google.android.material:material:1.6.1")

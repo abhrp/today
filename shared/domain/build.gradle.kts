@@ -20,6 +20,7 @@ kotlin {
         val commonMain by getting {
             dependencies {
                 implementation(project(":shared:common"))
+                implementation("org.kodein.di:kodein-di:7.12.0")
             }
         }
         val commonTest by getting {

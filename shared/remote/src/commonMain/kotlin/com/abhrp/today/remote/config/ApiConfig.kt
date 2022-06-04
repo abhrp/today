@@ -1,6 +1,7 @@
 package com.abhrp.today.remote.config
 
 import io.ktor.client.HttpClient
+import io.ktor.client.plugins.HttpResponseValidator
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
@@ -13,6 +14,7 @@ import kotlinx.serialization.json.Json
 
 internal class ApiConfig {
   private val _httpClient = HttpClient {
+    expectSuccess = true
     install(ContentNegotiation) {
       json(
         Json {
@@ -20,6 +22,9 @@ internal class ApiConfig {
           isLenient = true
         }
       )
+    }
+    HttpResponseValidator {
+
     }
     install(Logging) {
         level = LogLevel.INFO
