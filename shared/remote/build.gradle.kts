@@ -95,7 +95,7 @@ android {
 }
 
 buildkonfig {
-    packageName = "com.abhrp.today"
+    packageName = "com.abhrp.today.remote"
 
     defaultConfigs {
         buildConfigField(STRING, "API_KEY", apiKey)

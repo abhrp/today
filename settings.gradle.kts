@@ -9,3 +9,4 @@ pluginManagement {
 rootProject.name = "Today"
 include(":android:app")
 include(":shared:remote")
+include(":shared:data")
