@@ -1,6 +1,7 @@
 package com.abhrp.today.android
 
 import android.app.Application
+import dagger.hilt.android.HiltAndroidApp
 
-class TodayApplication: Application() {
-}
+@HiltAndroidApp
+class TodayApplication: Application()

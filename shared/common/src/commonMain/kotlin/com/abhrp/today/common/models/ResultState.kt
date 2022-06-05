@@ -1,6 +1,6 @@
 package com.abhrp.today.common.models
 
-sealed interface ResultState<T> {
-  data class Success<T>(val data: T?): ResultState<T>
-  data class Error<T>(val error: String?): ResultState<T>
+sealed class ResultState<T>(val data: T? = null, val error: String? = null) {
+  class Success<T>(data: T): ResultState<T>(data = data)
+  class Error<T>(error: String?): ResultState<T>(error = error)
 }
