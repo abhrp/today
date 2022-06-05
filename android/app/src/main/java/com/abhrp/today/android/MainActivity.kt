@@ -3,9 +3,9 @@ package com.abhrp.today.android
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
-import com.abhrp.today.domain.usecase.get_news.GetNewsUseCaseImpl
 import com.abhrp.today.main.SharedProvider
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -29,5 +29,10 @@ class MainActivity : AppCompatActivity() {
                 Log.e(MainActivity::class.qualifiedName, "$it")
             }
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        mainScope.cancel()
     }
 }
