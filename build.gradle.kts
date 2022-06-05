@@ -1,8 +1,4 @@
 buildscript {
-    val sqlDelightVersion: String by project
-    val daggerHiltVersion: String by project
-    val buildKonfigVersion = "0.12.0"
-
     repositories {
         gradlePluginPortal()
         google()
@@ -11,11 +7,11 @@ buildscript {
     dependencies {
         classpath(kotlin("gradle-plugin", version = PluginVersions.kotlinVersion))
         classpath(kotlin("serialization", version = PluginVersions.kotlinVersion))
-        classpath("com.android.tools.build:gradle:7.2.1")
-        classpath("com.google.gms:google-services:4.3.10")
-        classpath("com.squareup.sqldelight:gradle-plugin:$sqlDelightVersion")
-        classpath("com.codingfeline.buildkonfig:buildkonfig-gradle-plugin:$buildKonfigVersion")
-        classpath("com.google.dagger:hilt-android-gradle-plugin:$daggerHiltVersion")
+        classpath("com.android.tools.build:gradle:${PluginVersions.gradleVersion}")
+        classpath("com.google.gms:google-services:${PluginVersions.googleServicesVersion}")
+        classpath("com.squareup.sqldelight:gradle-plugin:${PluginVersions.sqlDelightVersion}")
+        classpath("com.codingfeline.buildkonfig:buildkonfig-gradle-plugin:${PluginVersions.buildKonfigVersion}")
+        classpath("com.google.dagger:hilt-android-gradle-plugin:${PluginVersions.daggerHiltVersion}")
     }
 }
 

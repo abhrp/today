@@ -20,7 +20,7 @@ kotlin {
         val commonMain by getting {
             dependencies {
                 implementation(project(":shared:common"))
-                implementation("org.kodein.di:kodein-di:7.12.0")
+                implementation(Deps.kodeinDI)
             }
         }
         val commonTest by getting {
@@ -52,10 +52,10 @@ kotlin {
 }
 
 android {
-    compileSdk = 32
+    compileSdk = AppConfig.compileSdk
     sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
     defaultConfig {
-        minSdk = 26
-        targetSdk = 32
+        minSdk = AppConfig.minSdk
+        targetSdk = AppConfig.targetSdk
     }
 }

@@ -17,12 +17,10 @@ kotlin {
         }
     }
 
-    val serializationVersion = "1.3.3"
-
     sourceSets {
         val commonMain by getting {
             dependencies {
-                implementation("org.jetbrains.kotlinx:kotlinx-serialization-core:$serializationVersion")
+                implementation(Deps.kotlinSerialization)
             }
         }
         val commonTest by getting {
@@ -54,10 +52,10 @@ kotlin {
 }
 
 android {
-    compileSdk = 32
+    compileSdk = AppConfig.compileSdk
     sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
     defaultConfig {
-        minSdk = 26
-        targetSdk = 32
+        minSdk = AppConfig.minSdk
+        targetSdk = AppConfig.targetSdk
     }
 }
