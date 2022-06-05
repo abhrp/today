@@ -12,3 +12,5 @@ local.properties
 
 /shared/*/build
 /android/*/build
+
+/android/*/google-services.json
