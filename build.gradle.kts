@@ -11,7 +11,7 @@ buildscript {
     dependencies {
         classpath(kotlin("gradle-plugin", version = PluginVersions.kotlinVersion))
         classpath(kotlin("serialization", version = PluginVersions.kotlinVersion))
-        classpath("com.android.tools.build:gradle:7.1.3")
+        classpath("com.android.tools.build:gradle:7.2.1")
         classpath("com.google.gms:google-services:4.3.10")
         classpath("com.squareup.sqldelight:gradle-plugin:$sqlDelightVersion")
         classpath("com.codingfeline.buildkonfig:buildkonfig-gradle-plugin:$buildKonfigVersion")
