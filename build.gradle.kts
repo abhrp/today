@@ -1,6 +1,7 @@
 buildscript {
     val kotlinVersion = "1.6.21"
     val sqlDelightVersion: String by project
+    val daggerHiltVersion: String by project
     val buildKonfigVersion = "0.12.0"
 
     repositories {
@@ -15,6 +16,7 @@ buildscript {
         classpath("com.google.gms:google-services:4.3.10")
         classpath("com.squareup.sqldelight:gradle-plugin:$sqlDelightVersion")
         classpath("com.codingfeline.buildkonfig:buildkonfig-gradle-plugin:$buildKonfigVersion")
+        classpath("com.google.dagger:hilt-android-gradle-plugin:$daggerHiltVersion")
     }
 }
 
