@@ -9,7 +9,7 @@ import dagger.hilt.android.components.ViewModelComponent
 
 @InstallIn(ViewModelComponent::class)
 @Module
-class FeedModule {
+internal class FeedModule {
   @Provides
   fun getNewsInteractor(): GetNewsInteractor = SharedProvider.getNewsInteractor
 }

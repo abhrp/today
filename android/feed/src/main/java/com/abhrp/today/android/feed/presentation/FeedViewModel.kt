@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
 @HiltViewModel
-class FeedViewModel @Inject constructor(
+internal class FeedViewModel @Inject constructor(
   private val dispatcher: AppDispatcher,
   private val getNewsInteractor: GetNewsInteractor,
   private val newsFeedMapper: NewsFeedMapper,
