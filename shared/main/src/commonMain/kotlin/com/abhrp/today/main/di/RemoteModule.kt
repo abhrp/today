@@ -1,6 +1,5 @@
-package com.abhrp.today.remote.di
+package com.abhrp.today.main.di
 
-import com.abhrp.today.data.repository.NewsRepositoryImpl
 import com.abhrp.today.data.store.NewsRemote
 import com.abhrp.today.remote.config.ApiConfig
 import com.abhrp.today.remote.config.NewsApi

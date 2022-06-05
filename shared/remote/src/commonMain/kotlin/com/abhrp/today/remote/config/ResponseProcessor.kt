@@ -4,7 +4,7 @@ import com.abhrp.today.common.models.ResultState
 import io.ktor.client.call.body
 import io.ktor.client.statement.HttpResponse
 
-internal class ResponseProcessor {
+class ResponseProcessor {
 
   suspend inline fun<reified T> process(response: HttpResponse): ResultState<T> {
     try {

@@ -12,7 +12,7 @@ import io.ktor.http.path
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
-internal class ApiConfig {
+class ApiConfig {
   private val _httpClient = HttpClient {
     expectSuccess = true
     install(ContentNegotiation) {

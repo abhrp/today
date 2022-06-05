@@ -10,7 +10,7 @@ import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
-    private val getNewsUseCase = SharedProvider.getNewsUseCase
+    private val getNewsInteractor = SharedProvider.getNewsInteractor
     private val mainScope = MainScope()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -22,7 +22,7 @@ class MainActivity : AppCompatActivity() {
     private fun getAllNews() {
         mainScope.launch {
             kotlin.runCatching {
-                getNewsUseCase.getNews()
+                getNewsInteractor.getNews()
             }.onSuccess {
                 Log.d(MainActivity::class.qualifiedName, "$it")
             }.onFailure {
