@@ -35,4 +35,4 @@ jobs:
         BASE_PATH: ${{ secrets.BASE_PATH }}
       run: echo BASE_PATH=\"$BASE_PATH\" > ./local.properties
     - name: Build with Gradle
-      run: ./gradlew :android:app:assembleDebug
+      run: ./gradlew :android:app:assembleDebug --stacktrace
