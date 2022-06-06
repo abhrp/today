@@ -24,6 +24,9 @@ android {
 
   kotlinOptions {
     jvmTarget = JavaVersion.VERSION_11.toString()
+    freeCompilerArgs = listOf(
+      "-opt-in=kotlin.RequiresOptIn"
+    )
   }
 
   compileOptions {
@@ -36,4 +39,10 @@ dependencies {
   implementation(project(":shared:common"))
   implementation(Deps.javaxInject)
   implementation(Deps.Coroutines.android)
+
+  implementation(Deps.Compose.ui)
+  implementation(Deps.Compose.foundation)
+  implementation(Deps.Compose.material)
+  implementation(Deps.Compose.googleFonts)
+  implementation(Deps.Compose.compiler)
 }

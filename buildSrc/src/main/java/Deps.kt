@@ -63,7 +63,7 @@ object Deps {
     val activity by lazy { "androidx.activity:activity-compose:1.4.0" }
     val navigation by lazy { "androidx.navigation:navigation-compose:2.4.2" }
     val hiltNavigation by lazy { "androidx.hilt:hilt-navigation-compose:1.0.0" }
-
+    val googleFonts by lazy { "androidx.compose.ui:ui-text-google-fonts:$composeVersion" }
   }
 
   object Testing {
