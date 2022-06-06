@@ -5,6 +5,7 @@ import Versions.coroutinesVersion
 import Versions.kodeInVersion
 import Versions.kotlinSerializationVersion
 import Versions.ktorVersion
+import Versions.loggingLibVersion
 
 object Deps {
   val javaxInject by lazy { "javax.inject:javax.inject:1" }
@@ -14,6 +15,10 @@ object Deps {
   object Coroutines {
     val core by lazy { "org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutinesVersion" }
     val android by lazy { "org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutinesVersion" }
+  }
+
+  object Tools {
+    val logging by lazy { "co.touchlab:kermit:$loggingLibVersion" }
   }
 
   object KtorClient {

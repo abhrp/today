@@ -1,13 +1,18 @@
 package com.abhrp.today.remote.config
 
+import com.abhrp.today.common.AppLogger
+import com.abhrp.today.remote.config.NetworkConstants.API_KEY
+import com.abhrp.today.remote.config.NetworkConstants.API_KEY_PARAM
+import com.abhrp.today.remote.config.NetworkConstants.BASE_PATH
+import com.abhrp.today.remote.config.NetworkConstants.BASE_URL
 import io.ktor.client.HttpClient
-import io.ktor.client.plugins.HttpResponseValidator
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.plugins.logging.LogLevel
+import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
-import io.ktor.http.URLProtocol
+import io.ktor.http.URLProtocol.Companion.HTTPS
 import io.ktor.http.path
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
@@ -23,24 +28,26 @@ class ApiConfig {
         }
       )
     }
-    HttpResponseValidator {
-
-    }
     install(Logging) {
-        level = LogLevel.INFO
+        level = LogLevel.BODY
+        logger = object : Logger {
+          override fun log(message: String) {
+            AppLogger.v(message)
+          }
+        }
     }
     install(HttpTimeout) {
-      val timeout = 10000L
+      val timeout = 30000L
       connectTimeoutMillis = timeout
       requestTimeoutMillis = timeout
       socketTimeoutMillis = timeout
     }
     defaultRequest {
       url {
-        protocol = URLProtocol.HTTPS
-        host = NetworkConstants.BASE_URL
-        path(NetworkConstants.BASE_PATH)
-        parameters.append("api_key", NetworkConstants.API_KEY)
+        protocol = HTTPS
+        host = BASE_URL
+        path(BASE_PATH)
+        parameters.append(API_KEY_PARAM, API_KEY)
       }
     }
   }

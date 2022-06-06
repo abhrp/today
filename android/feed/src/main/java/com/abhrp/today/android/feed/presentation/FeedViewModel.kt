@@ -1,5 +1,6 @@
 package com.abhrp.today.android.feed.presentation
 
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.abhrp.today.android.core.dispatchers.AppDispatcher
@@ -7,6 +8,7 @@ import com.abhrp.today.android.core.resource.ViewState
 import com.abhrp.today.android.core.resource.ViewState.Empty
 import com.abhrp.today.android.core.resource.ViewState.Loading
 import com.abhrp.today.android.feed.mapper.NewsFeedMapper
+import com.abhrp.today.common.AppLogger
 import com.abhrp.today.common.models.NewsItem
 import com.abhrp.today.common.models.ResultState
 import com.abhrp.today.main.interactors.get_news.GetNewsInteractor
@@ -41,4 +43,8 @@ internal class FeedViewModel @Inject constructor(
           }
       }
     }
+
+  override fun onCleared() {
+    super.onCleared()
+  }
 }

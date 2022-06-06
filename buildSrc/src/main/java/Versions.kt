@@ -5,4 +5,5 @@ object Versions {
   const val ktorVersion = "2.0.2"
   const val androidLifecycleVersion = "2.4.1"
   const val composeVersion = "1.2.0-beta03"
+  const val loggingLibVersion = "1.1.2"
 }

@@ -6,7 +6,7 @@ plugins {
 
 kotlin {
     android()
-    
+
     listOf(
         iosX64(),
         iosArm64(),
@@ -21,6 +21,8 @@ kotlin {
         val commonMain by getting {
             dependencies {
                 implementation(Deps.kotlinSerialization)
+                implementation(kotlin("stdlib-common"))
+                implementation(Deps.Tools.logging)
             }
         }
         val commonTest by getting {
@@ -28,8 +30,12 @@ kotlin {
                 implementation(kotlin("test"))
             }
         }
-        val androidMain by getting
-        val androidTest by getting
+        val androidMain by getting {
+            dependsOn(commonMain)
+        }
+        val androidTest by getting {
+            dependsOn(commonTest)
+        }
         val iosX64Main by getting
         val iosArm64Main by getting
         val iosSimulatorArm64Main by getting

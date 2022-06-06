@@ -1,5 +1,6 @@
 package com.abhrp.today.remote.config
 
+import com.abhrp.today.common.AppLogger
 import com.abhrp.today.common.models.ResultState
 import io.ktor.client.call.body
 import io.ktor.client.statement.HttpResponse
@@ -13,10 +14,12 @@ class ResponseProcessor {
       }
     } catch (e: Exception) {
       val error = e.message
+      AppLogger.e("Error while processing response ", e)
       return ResultState.Error(error)
     }
 
     val error: Error = response.body()
+    AppLogger.e("Error in network response: ${error.message ?: ""}")
     return ResultState.Error(error.message)
   }
 
