@@ -7,32 +7,40 @@ plugins {
 }
 val composeVersion: String by project
 android {
-    compileSdk = 32
+    compileSdk = AppConfig.compileSdk
+    buildToolsVersion = AppConfig.buildToolsVersion
+
     defaultConfig {
-        applicationId = "com.abhrp.today.android"
-        minSdk = 26
-        targetSdk = 32
-        versionCode = 1
-        versionName = "1.0"
+        applicationId = AppConfig.applicationId
+        minSdk = AppConfig.minSdk
+        targetSdk = AppConfig.targetSdk
+        versionCode = AppConfig.versionCode
+        versionName = AppConfig.versionName
     }
+
     buildTypes {
         getByName("release") {
             isMinifyEnabled = true
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
     buildFeatures {
         compose = true
     }
+
     composeOptions {
         kotlinCompilerExtensionVersion = composeVersion
     }
+
     kotlinOptions {
         jvmTarget = JavaVersion.VERSION_11.toString()
     }
+
     kapt {
         correctErrorTypes = true
     }
@@ -43,34 +51,39 @@ val daggerHiltVersion: String by project
 
 dependencies {
     implementation(project(":android:feed"))
-    implementation(platform("com.google.firebase:firebase-bom:30.1.0"))
-    implementation("com.google.android.material:material:1.6.1")
-    implementation("androidx.appcompat:appcompat:1.4.2")
-    implementation("androidx.constraintlayout:constraintlayout:2.1.4")
-    implementation("com.google.firebase:firebase-analytics-ktx")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutinesVersion")
-    implementation("androidx.core:core-ktx:1.8.0")
-    implementation("com.google.dagger:hilt-android:$daggerHiltVersion")
-    kapt("com.google.dagger:hilt-android-compiler:$daggerHiltVersion")
 
-    implementation("androidx.compose.ui:ui:$composeVersion")
-    // Tooling support (Previews, etc.)
-    implementation("androidx.compose.ui:ui-tooling:$composeVersion")
-    // Foundation (Border, Background, Box, Image, Scroll, shapes, animations, etc.)
-    implementation("androidx.compose.foundation:foundation:$composeVersion")
-    // Material Design
-    implementation("androidx.compose.material:material:$composeVersion")
-    // Material design icons
-    implementation("androidx.compose.material:material-icons-core:$composeVersion")
-    implementation("androidx.compose.material:material-icons-extended:$composeVersion")
-    debugImplementation("androidx.compose.ui:ui-tooling:$composeVersion")
-    implementation("androidx.compose.ui:ui-tooling-preview:$composeVersion")
-    implementation("androidx.compose.compiler:compiler:$composeVersion")
-    implementation("androidx.compose.runtime:runtime:$composeVersion")
+    implementation(platform(Deps.Firebase.bom))
 
-    // UI Tests
-    androidTestImplementation("androidx.compose.ui:ui-test-junit4:$composeVersion")
-    implementation("androidx.activity:activity-compose:1.4.0")
-    implementation("androidx.hilt:hilt-navigation-compose:1.0.0")
-    implementation("androidx.navigation:navigation-compose:2.4.2")
+    implementation(Deps.AndroidX.coreKtx)
+    implementation(Deps.AndroidX.appCompat)
+
+    implementation(Deps.Lifecycle.livedata)
+    implementation(Deps.Lifecycle.viewModel)
+    implementation(Deps.Lifecycle.runtime)
+
+    implementation(Deps.Google.material)
+
+    implementation(Deps.Coroutines.android)
+
+    implementation(Deps.DaggerHilt.android)
+    kapt(Deps.DaggerHilt.compiler)
+
+    implementation(Deps.Compose.ui)
+    implementation(Deps.Compose.uiTooling)
+    implementation(Deps.Compose.uiToolingPreview)
+    implementation(Deps.Compose.foundation)
+    implementation(Deps.Compose.material)
+    implementation(Deps.Compose.materialIconsCore)
+    implementation(Deps.Compose.materialIconsExt)
+    implementation(Deps.Compose.compiler)
+    implementation(Deps.Compose.runtime)
+    implementation(Deps.Compose.activity)
+    implementation(Deps.Compose.navigation)
+    implementation(Deps.Compose.hiltNavigation)
+
+    testImplementation(Deps.Testing.junit)
+
+    androidTestImplementation(Deps.AndroidTest.junit)
+    androidTestImplementation(Deps.AndroidTest.espressoCore)
+    androidTestImplementation(Deps.AndroidTest.composeUITest)
 }

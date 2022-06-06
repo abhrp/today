@@ -4,11 +4,12 @@ plugins {
 }
 
 android {
-  compileSdk = 32
+  compileSdk = AppConfig.compileSdk
+  buildToolsVersion = AppConfig.buildToolsVersion
 
   defaultConfig {
-    minSdk = 26
-    targetSdk = 32
+    minSdk = AppConfig.minSdk
+    targetSdk = AppConfig.targetSdk
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     consumerProguardFiles("consumer-rules.pro")
@@ -20,9 +21,11 @@ android {
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
   }
+
   kotlinOptions {
     jvmTarget = JavaVersion.VERSION_11.toString()
   }
+
   compileOptions {
     sourceCompatibility = JavaVersion.VERSION_11
     targetCompatibility = JavaVersion.VERSION_11
@@ -31,6 +34,6 @@ android {
 
 dependencies {
   implementation(project(":shared:common"))
-  implementation("javax.inject:javax.inject:1")
-  implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.2")
+  implementation(Deps.javaxInject)
+  implementation(Deps.Coroutines.android)
 }

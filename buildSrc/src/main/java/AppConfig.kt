@@ -6,4 +6,6 @@ object AppConfig {
 
   const val versionName = "1.0"
   const val versionCode = 1
+
+  const val applicationId = "com.abhrp.today.android"
 }

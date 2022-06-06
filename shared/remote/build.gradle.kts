@@ -37,6 +37,7 @@ kotlin {
                 implementation(Deps.kotlinSerialization)
 
                 implementation(Deps.KtorClient.core)
+                implementation(Deps.KtorClient.okhttpEngine)
                 implementation(Deps.KtorClient.serialization)
                 implementation(Deps.KtorClient.serializationJson)
                 implementation(Deps.KtorClient.contentNegotiation)
