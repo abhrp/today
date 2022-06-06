@@ -1,6 +1,6 @@
 package com.abhrp.today.remote.config
 
-import com.abhrp.today.common.AppLogger
+import com.abhrp.today.common.logging.AppLogger
 import com.abhrp.today.remote.config.NetworkConstants.API_KEY
 import com.abhrp.today.remote.config.NetworkConstants.API_KEY_PARAM
 import com.abhrp.today.remote.config.NetworkConstants.BASE_PATH

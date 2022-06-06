@@ -1,4 +1,4 @@
-package com.abhrp.today.common
+package com.abhrp.today.common.platform
 
 enum class Platforms {
   Android,

@@ -1,4 +1,4 @@
-package com.abhrp.today.common.models
+package com.abhrp.today.common.entities
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

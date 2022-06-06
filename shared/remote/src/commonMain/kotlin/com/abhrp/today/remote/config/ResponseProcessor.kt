@@ -1,7 +1,7 @@
 package com.abhrp.today.remote.config
 
-import com.abhrp.today.common.AppLogger
-import com.abhrp.today.common.models.ResultState
+import com.abhrp.today.common.logging.AppLogger
+import com.abhrp.today.common.entities.ResultState
 import io.ktor.client.call.body
 import io.ktor.client.statement.HttpResponse
 

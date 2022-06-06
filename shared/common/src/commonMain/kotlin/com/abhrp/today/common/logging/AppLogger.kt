@@ -1,4 +1,4 @@
-package com.abhrp.today.common
+package com.abhrp.today.common.logging
 
 import co.touchlab.kermit.Logger
 import co.touchlab.kermit.StaticConfig
