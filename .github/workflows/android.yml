@@ -34,5 +34,12 @@ jobs:
       env:
         BASE_PATH: ${{ secrets.BASE_PATH }}
       run: echo BASE_PATH=\"$BASE_PATH\" > ./local.properties
+    - name: Reading local.properties
+      id: properties
+      uses: juliangruber/read-file-action@v1
+      with:
+        path: ./local.properties
+    - name: Echo local.properties
+      run: echo "${{ steps.properties.outputs.content }}"
     - name: Build with Gradle
       run: ./gradlew :android:app:assembleDebug --stacktrace
