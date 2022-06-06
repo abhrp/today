@@ -70,7 +70,7 @@ dependencies {
     kapt(Deps.DaggerHilt.compiler)
 
     implementation(Deps.Compose.ui)
-    implementation(Deps.Compose.uiTooling)
+    debugImplementation(Deps.Compose.uiTooling)
     implementation(Deps.Compose.uiToolingPreview)
     implementation(Deps.Compose.foundation)
     implementation(Deps.Compose.material)
@@ -82,6 +82,8 @@ dependencies {
     implementation(Deps.Compose.activity)
     implementation(Deps.Compose.navigation)
     implementation(Deps.Compose.hiltNavigation)
+
+    implementation(Deps.Accompanist.systemUiController)
 
     testImplementation(Deps.Testing.junit)
 

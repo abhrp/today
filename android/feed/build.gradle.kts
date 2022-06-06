@@ -69,7 +69,7 @@ dependencies {
   kapt(Deps.DaggerHilt.compiler)
 
   implementation(Deps.Compose.ui)
-  implementation(Deps.Compose.uiTooling)
+  debugImplementation(Deps.Compose.uiTooling)
   implementation(Deps.Compose.uiToolingPreview)
   implementation(Deps.Compose.foundation)
   implementation(Deps.Compose.material)
