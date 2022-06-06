@@ -41,5 +41,16 @@ jobs:
         path: ./local.properties
     - name: Echo local.properties
       run: echo "${{ steps.properties.outputs.content }}"
+    - name: Creating google_services.json
+      env:
+        DATA: ${{ secrets.GOOGLE_SERVICES_JSON }}
+      run: echo $DATA > /home/runner/work/today/today/android/app/google-services.json
+    - name: Reading google_services.json
+      id: google_services
+      uses: juliangruber/read-file-action@v1
+      with:
+        path: ./android/app/google-services.json
+    - name: Echo google_services
+      run: echo "${{ steps.google_services.outputs.content }}"
     - name: Build with Gradle
       run: ./gradlew :android:app:assembleDebug --stacktrace
