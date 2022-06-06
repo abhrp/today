@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -23,7 +24,7 @@ import com.abhrp.today.common.entities.NewsItem
 @Composable
 fun FeedScreen() {
   val viewModel = hiltViewModel<FeedViewModel>()
-
+  
   when(val state = viewModel.newsFeedFlow.collectAsState().value) {
     is Loading -> {
       Text(
@@ -38,8 +39,10 @@ fun FeedScreen() {
       )
     }
     is Success -> {
-      val data = state.data ?: emptyList()
-      FeedList(newsItems = data)
+      val data = remember {state.data.orEmpty()}
+      if (data.isNotEmpty()) {
+        FeedList(newsItems = data)
+      }
     }
     is Error -> {
       Text(
