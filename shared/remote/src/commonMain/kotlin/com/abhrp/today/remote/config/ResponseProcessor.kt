@@ -7,7 +7,7 @@ import io.ktor.client.statement.HttpResponse
 
 class ResponseProcessor {
 
-  suspend inline fun<reified T> process(response: HttpResponse): ResultState<T> {
+  suspend inline fun<reified T: Any> process(response: HttpResponse): ResultState<T> {
     try {
       if (response.status.value in 200..299) {
         return ResultState.Success(response.body())
