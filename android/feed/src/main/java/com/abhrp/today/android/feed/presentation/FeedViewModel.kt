@@ -31,7 +31,7 @@ internal class FeedViewModel @Inject constructor(
     private fun fetchFeed() {
       _newsFeedFlow.value = Loading()
       viewModelScope.launch(dispatcher.io()) {
-          when(val resource = getNewsInteractor.getNews()) {
+          when(val resource = getNewsInteractor.execute()) {
             is ResultState.Success -> {
               _newsFeedFlow.value = newsFeedMapper.map(resource)
             }

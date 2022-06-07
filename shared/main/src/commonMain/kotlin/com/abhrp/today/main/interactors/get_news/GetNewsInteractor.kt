@@ -4,5 +4,5 @@ import com.abhrp.today.common.entities.NewsResponse
 import com.abhrp.today.common.entities.ResultState
 
 interface GetNewsInteractor {
-  suspend fun getNews(): ResultState<NewsResponse>
+  suspend fun execute(): ResultState<NewsResponse>
 }
