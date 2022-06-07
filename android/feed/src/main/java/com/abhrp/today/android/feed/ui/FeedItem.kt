@@ -14,6 +14,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.abhrp.today.android.core.components.theme.AppTypography
 import com.abhrp.today.android.core.components.views.Divider
+import com.abhrp.today.android.core.components.views.NetworkImage
 import com.abhrp.today.common.entities.NewsItem
 
 @Composable
@@ -23,7 +24,7 @@ fun FeedItem(newsItem: NewsItem) {
       elevation = 4.dp,
       shape = RoundedCornerShape(size = 4.dp),
     ) {
-
+      NetworkImage(url = newsItem.imageUrl)
     }
     FeedItemTitle(title = newsItem.title)
     FeedItemDate(date = newsItem.date)
@@ -56,7 +57,9 @@ fun FeedItemDate(date: String) {
     Text(
       text = date,
       style = MaterialTheme.typography.caption,
-      modifier = Modifier.padding(horizontal = 12.dp).padding(bottom = 4.dp),
+      modifier = Modifier
+        .padding(horizontal = 12.dp)
+        .padding(bottom = 4.dp),
       textAlign = TextAlign.Start,
       overflow = TextOverflow.Ellipsis,
       color = MaterialTheme.colors.onSurface

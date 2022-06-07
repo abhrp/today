@@ -58,6 +58,7 @@ dependencies {
   implementation(Deps.Compose.googleFonts)
   implementation(Deps.Compose.compiler)
   implementation(Deps.Compose.runtime)
+  implementation(Deps.Compose.coil)
 
   implementation(Deps.Accompanist.systemUiController)
 

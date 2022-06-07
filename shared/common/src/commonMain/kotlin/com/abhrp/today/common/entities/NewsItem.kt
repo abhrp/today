@@ -15,4 +15,8 @@ data class NewsItem(
   val url: String,
   @SerialName("publicationDate")
   val date: String,
+  @SerialName("imageUrl")
+  val imageUrl: String,
+  @SerialName("sectionName")
+  val sectionName: String,
 )
