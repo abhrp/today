@@ -1,4 +1,4 @@
-package com.abhrp.today.android.core.components
+package com.abhrp.today.android.core.components.theme
 
 import androidx.compose.material.Typography
 

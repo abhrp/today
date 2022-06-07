@@ -12,5 +12,7 @@ data class NewsItem(
   @SerialName("title")
   val title: String,
   @SerialName("url")
-  val url: String
+  val url: String,
+  @SerialName("publicationDate")
+  val date: String,
 )

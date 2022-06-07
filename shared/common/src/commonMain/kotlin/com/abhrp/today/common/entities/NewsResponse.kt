@@ -14,5 +14,5 @@ data class NewsResponse(
   @SerialName("currentPage")
   val currentPage: Int,
   @SerialName("items")
-  val newsItems: List<NewsItem>
+  val newsItems: List<NewsItem>,
 )

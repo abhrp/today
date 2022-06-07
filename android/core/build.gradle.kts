@@ -1,3 +1,5 @@
+import Versions.composeVersion
+
 plugins {
   id("com.android.library")
   id("org.jetbrains.kotlin.android")
@@ -29,6 +31,14 @@ android {
     )
   }
 
+  buildFeatures {
+    compose = true
+  }
+
+  composeOptions {
+    kotlinCompilerExtensionVersion = composeVersion
+  }
+
   compileOptions {
     sourceCompatibility = JavaVersion.VERSION_11
     targetCompatibility = JavaVersion.VERSION_11
@@ -37,12 +47,19 @@ android {
 
 dependencies {
   implementation(project(":shared:common"))
+
   implementation(Deps.javaxInject)
   implementation(Deps.Coroutines.android)
 
   implementation(Deps.Compose.ui)
+  implementation(Deps.Compose.uiToolingPreview)
   implementation(Deps.Compose.foundation)
   implementation(Deps.Compose.material)
   implementation(Deps.Compose.googleFonts)
   implementation(Deps.Compose.compiler)
+  implementation(Deps.Compose.runtime)
+
+  implementation(Deps.Accompanist.systemUiController)
+
+  debugImplementation(Deps.Compose.uiTooling)
 }
