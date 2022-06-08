@@ -2,7 +2,9 @@ package com.abhrp.today.android.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.BottomAppBar
 import androidx.compose.material.BottomNavigationItem
@@ -21,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -34,27 +37,41 @@ fun NewsApp() {
     AppRoutes.Home
   }
   NewsAppTheme(
-    useDarkTheme = isSystemInDarkTheme()
+    useDarkTheme = false
   ) {
-    val primaryColor = MaterialTheme.colors.primary
-    val onPrimaryColor = MaterialTheme.colors.onPrimary
+    val barBackgroundColor = MaterialTheme.colors.background
+    val onBarBackgroundColor = MaterialTheme.colors.onBackground
     Scaffold(
       topBar = {
         TopAppBar(
           title = {
-            Text(
-              text = "Today",
-              color = onPrimaryColor
-            )
+            Column {
+              Text(
+                text = "Today",
+                color = onBarBackgroundColor,
+                fontSize = 24.sp,
+              )
+              Text(
+                text = "Date",
+                fontSize = 14.sp,
+                color = onBarBackgroundColor.copy(
+                  alpha = 0.8f,
+                ),
+                modifier = Modifier.padding(horizontal = 4.dp)
+              )
+            }
           },
-          backgroundColor = primaryColor,
-          elevation = 8.dp
+          backgroundColor = barBackgroundColor,
+          elevation = 0.dp,
+          modifier = Modifier
+            .height(80.dp)
+            .padding(0.dp)
         )
       },
       bottomBar = {
         BottomAppBar(
           elevation = 8.dp,
-          backgroundColor = primaryColor,
+          backgroundColor = barBackgroundColor,
         ) {
           BottomAppBarItem(
             icon = Icons.Sharp.Home,
@@ -110,8 +127,8 @@ fun RowScope.BottomAppBarItem(
     icon = {
       Icon(icon, appRoute.name)
     },
-    selectedContentColor = MaterialTheme.colors.onPrimary,
-    unselectedContentColor = MaterialTheme.colors.onPrimary.copy(alpha = 0.4f),
+    selectedContentColor = MaterialTheme.colors.onBackground,
+    unselectedContentColor = MaterialTheme.colors.onBackground.copy(alpha = 0.4f),
     selected = selectedState == appRoute,
     onClick = onClick
   )

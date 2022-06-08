@@ -29,17 +29,17 @@ fun FeedItem(newsItem: NewsItem) {
     val cardWidth = current.screenWidthDp.minus(16)
     val cardHeight = (cardWidth * 0.5).toInt()
     Card(
-      elevation = 4.dp,
-      shape = RoundedCornerShape(size = 4.dp),
+      elevation = 8.dp,
+      shape = RoundedCornerShape(size = 8.dp),
       modifier = Modifier.width(cardWidth.dp).height(cardHeight.dp)
     ) {
       NetworkImage(url = newsItem.imageUrl, contentScale = ContentScale.FillBounds, modifier = Modifier.fillMaxWidth().fillMaxHeight())
     }
     FeedItemTitle(title = newsItem.title)
     FeedItemDate(date = newsItem.date)
-    val dividerColor = MaterialTheme.colors.onBackground.copy(alpha = 0.8f)
+    val dividerColor = MaterialTheme.colors.onBackground.copy(alpha = 0.5f)
     Divider(
-      thickness = 1.dp,
+      thickness = 2.dp,
       color = dividerColor,
       modifier = Modifier.padding(top = 4.dp, bottom = 12.dp)
     )
@@ -72,7 +72,7 @@ fun FeedItemDate(date: String) {
         .padding(top = 4.dp),
       textAlign = TextAlign.Start,
       overflow = TextOverflow.Ellipsis,
-      color = MaterialTheme.colors.onSurface
+      color = MaterialTheme.colors.onSurface.copy(alpha = 0.8f)
     )
   }
 }

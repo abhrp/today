@@ -55,14 +55,12 @@ fun NewsAppTheme(
     systemUiController.setSystemBarsColor(
         color = systemBarColor,
     )
-    val backgroundColor = if(useDarkTheme) DarkColors.background else LightColors.background
-
     MaterialTheme(
         colors = colors,
         typography = AppTypography,
         shapes = Shapes,
     ) {
-        Box(modifier = Modifier.background(color = backgroundColor).fillMaxWidth().fillMaxHeight()) {
+        Box(modifier = Modifier.fillMaxWidth().fillMaxHeight()) {
             content()
         }
     }

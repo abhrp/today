@@ -25,7 +25,6 @@ import com.abhrp.today.common.entities.NewsItem
 @Composable
 fun HomeScreen() {
   val viewModel = hiltViewModel<FeedViewModel>()
-
   when(val state = viewModel.newsFeedFlow.collectAsState().value) {
     is Loading -> {
       Text(
