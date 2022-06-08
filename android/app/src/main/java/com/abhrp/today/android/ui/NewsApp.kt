@@ -1,6 +1,5 @@
 package com.abhrp.today.android.ui
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
@@ -14,8 +13,8 @@ import androidx.compose.material.Scaffold
 import androidx.compose.material.Text
 import androidx.compose.material.TopAppBar
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.sharp.AccountCircle
-import androidx.compose.material.icons.sharp.Download
 import androidx.compose.material.icons.sharp.Home
 import androidx.compose.material.icons.sharp.Search
 import androidx.compose.runtime.Composable
@@ -64,7 +63,7 @@ fun NewsApp() {
           backgroundColor = barBackgroundColor,
           elevation = 0.dp,
           modifier = Modifier
-            .height(80.dp)
+            .height(72.dp)
             .padding(0.dp)
         )
       },
@@ -88,7 +87,7 @@ fun NewsApp() {
             selectedState = AppRoutes.Search
           }
           BottomAppBarItem(
-            icon = Icons.Sharp.Download,
+            icon = Icons.Filled.Bookmark,
             appRoute = AppRoutes.Saved,
             selectedState = selectedState
           ) {
