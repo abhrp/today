@@ -37,7 +37,7 @@ android {
   composeOptions {
     kotlinCompilerExtensionVersion = composeVersion
   }
-  
+
   kotlinOptions {
     jvmTarget = JavaVersion.VERSION_11.toString()
   }

@@ -29,12 +29,12 @@ class ApiConfig {
       )
     }
     install(Logging) {
-        level = LogLevel.BODY
-        logger = object : Logger {
-          override fun log(message: String) {
-            AppLogger.v(message)
-          }
+      level = LogLevel.BODY
+      logger = object : Logger {
+        override fun log(message: String) {
+          AppLogger.v(message)
         }
+      }
     }
     install(HttpTimeout) {
       val timeout = 30000L

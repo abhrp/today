@@ -20,27 +20,27 @@ internal class FeedViewModel @Inject constructor(
   private val dispatcher: AppDispatcher,
   private val getNewsInteractor: GetNewsInteractor,
   private val newsFeedMapper: NewsFeedMapper,
-): ViewModel() {
-    private val _newsFeedFlow = MutableStateFlow<ViewState<List<NewsItem>>>(Empty())
-    val newsFeedFlow = _newsFeedFlow
+) : ViewModel() {
+  private val _newsFeedFlow = MutableStateFlow<ViewState<List<NewsItem>>>(Empty())
+  val newsFeedFlow = _newsFeedFlow
 
-    init {
-      fetchFeed()
-    }
+  init {
+    fetchFeed()
+  }
 
-    private fun fetchFeed() {
-      _newsFeedFlow.value = Loading()
-      viewModelScope.launch(dispatcher.io()) {
-          when(val resource = getNewsInteractor.execute()) {
-            is ResultState.Success -> {
-              _newsFeedFlow.value = newsFeedMapper.map(resource)
-            }
-            else -> {
-              _newsFeedFlow.value = ViewState.Error(resource.error)
-            }
-          }
+  private fun fetchFeed() {
+    _newsFeedFlow.value = Loading()
+    viewModelScope.launch(dispatcher.io()) {
+      when (val resource = getNewsInteractor.execute()) {
+        is ResultState.Success -> {
+          _newsFeedFlow.value = newsFeedMapper.map(resource)
+        }
+        else -> {
+          _newsFeedFlow.value = ViewState.Error(resource.error)
+        }
       }
     }
+  }
 
   override fun onCleared() {
     super.onCleared()

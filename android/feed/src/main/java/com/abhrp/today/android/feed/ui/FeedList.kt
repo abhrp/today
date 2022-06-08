@@ -1,0 +1,26 @@
+package com.abhrp.today.android.feed.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.abhrp.today.common.entities.NewsItem
+
+@Composable
+fun FeedList(newsItems: List<NewsItem>) {
+  val rememberState = rememberLazyListState()
+  LazyColumn(
+    contentPadding = PaddingValues(8.dp),
+    state = rememberState,
+    verticalArrangement = Arrangement.spacedBy(8.dp),
+    modifier = Modifier.padding(horizontal = 8.dp)
+  ) {
+    items(count = newsItems.count()) {
+      FeedItem(newsItem = newsItems[it])
+    }
+  }
+}

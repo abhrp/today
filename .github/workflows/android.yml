@@ -12,45 +12,45 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v3
-    - name: set up JDK 11
-      uses: actions/setup-java@v3
-      with:
-        java-version: '11'
-        distribution: 'temurin'
-        cache: gradle
+      - uses: actions/checkout@v3
+      - name: set up JDK 11
+        uses: actions/setup-java@v3
+        with:
+          java-version: '11'
+          distribution: 'temurin'
+          cache: gradle
 
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
-    - name: Access API_KEY
-      env:
-        API_KEY: ${{ secrets.API_KEY }}
-      run: echo API_KEY=\"$API_KEY\" >> ./local.properties
-    - name: Access BASE_URL
-      env:
-        BASE_URL: ${{ secrets.BASE_URL }}
-      run: echo BASE_URL=\"$BASE_URL\" >> ./local.properties
-    - name: Access BASE_PATH
-      env:
-        BASE_PATH: ${{ secrets.BASE_PATH }}
-      run: echo BASE_PATH=\"$BASE_PATH\" >> ./local.properties
-    - name: Reading local.properties
-      id: properties
-      uses: juliangruber/read-file-action@v1
-      with:
-        path: ./local.properties
-    - name: Echo local.properties
-      run: echo "${{ steps.properties.outputs.content }}"
-    - name: Creating google_services.json
-      env:
-        DATA: ${{ secrets.GOOGLE_SERVICES_JSON }}
-      run: echo $DATA > /home/runner/work/today/today/android/app/google-services.json
-    - name: Reading google_services.json
-      id: google_services
-      uses: juliangruber/read-file-action@v1
-      with:
-        path: ./android/app/google-services.json
-    - name: Echo google_services
-      run: echo "${{ steps.google_services.outputs.content }}"
-    - name: Build with Gradle
-      run: ./gradlew :android:app:assembleDebug --stacktrace
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+      - name: Access API_KEY
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
+        run: echo API_KEY=\"$API_KEY\" >> ./local.properties
+      - name: Access BASE_URL
+        env:
+          BASE_URL: ${{ secrets.BASE_URL }}
+        run: echo BASE_URL=\"$BASE_URL\" >> ./local.properties
+      - name: Access BASE_PATH
+        env:
+          BASE_PATH: ${{ secrets.BASE_PATH }}
+        run: echo BASE_PATH=\"$BASE_PATH\" >> ./local.properties
+      - name: Reading local.properties
+        id: properties
+        uses: juliangruber/read-file-action@v1
+        with:
+          path: ./local.properties
+      - name: Echo local.properties
+        run: echo "${{ steps.properties.outputs.content }}"
+      - name: Creating google_services.json
+        env:
+          DATA: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: echo $DATA > /home/runner/work/today/today/android/app/google-services.json
+      - name: Reading google_services.json
+        id: google_services
+        uses: juliangruber/read-file-action@v1
+        with:
+          path: ./android/app/google-services.json
+      - name: Echo google_services
+        run: echo "${{ steps.google_services.outputs.content }}"
+      - name: Build with Gradle
+        run: ./gradlew :android:app:assembleDebug --stacktrace

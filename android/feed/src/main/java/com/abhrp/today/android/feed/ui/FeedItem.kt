@@ -45,7 +45,12 @@ fun FeedItem(newsItem: NewsItem) {
         .height(cardHeight.dp)
     ) {
       FeedImage(cardWidth = cardWidth, cardHeight = cardHeight, newsItem = newsItem)
-      FeedTag(tagName = newsItem.sectionName, tagWidth = tagWidth, tagHeight = tagHeight, modifier = Modifier.align(Alignment.TopEnd))
+      FeedTag(
+        tagName = newsItem.sectionName,
+        tagWidth = tagWidth,
+        tagHeight = tagHeight,
+        modifier = Modifier.align(Alignment.TopEnd)
+      )
     }
     FeedItemTitle(title = newsItem.title)
     FeedItemDate(date = newsItem.date)
@@ -74,7 +79,7 @@ private fun FeedTag(tagName: String, tagWidth: Int, tagHeight: Dp, modifier: Mod
       .height(tagHeight)
       .background(color = MaterialTheme.colors.primary),
     horizontalArrangement = Arrangement.Center,
-    verticalAlignment = Alignment.CenterVertically
+    verticalAlignment = Alignment.CenterVertically,
   ) {
     Text(
       text = tagName,

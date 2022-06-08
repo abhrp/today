@@ -7,7 +7,8 @@ import com.abhrp.today.common.entities.NewsResponse
 import com.abhrp.today.common.entities.ResultState
 import javax.inject.Inject
 
-internal class NewsFeedMapper @Inject constructor(): ResourceMapper<ResultState<NewsResponse>, ViewState<List<NewsItem>>> {
+internal class NewsFeedMapper @Inject constructor() :
+  ResourceMapper<ResultState<NewsResponse>, ViewState<List<NewsItem>>> {
   override suspend fun map(resource: ResultState<NewsResponse>): ViewState<List<NewsItem>> {
     val data = resource.data
     if (data != null) {

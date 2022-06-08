@@ -10,5 +10,5 @@ import kotlin.native.concurrent.SharedImmutable
 
 @SharedImmutable
 internal val interactorModule = DI.Module("Shared/Interactor") {
-  bind<GetNewsInteractor>() with singleton{GetNewsInteractorImpl(instance())}
+  bind<GetNewsInteractor>() with singleton { GetNewsInteractorImpl(instance()) }
 }

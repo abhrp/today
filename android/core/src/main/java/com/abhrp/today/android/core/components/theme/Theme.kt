@@ -1,6 +1,5 @@
 package com.abhrp.today.android.core.components.theme
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -14,55 +13,57 @@ import androidx.compose.ui.graphics.Color
 import com.google.accompanist.systemuicontroller.rememberSystemUiController
 
 val LightColors = lightColors(
-    primary = md_theme_light_primary,
-    onPrimary = md_theme_light_onPrimary,
-    secondary = md_theme_light_secondary,
-    onSecondary = md_theme_light_onSecondary,
-    error = md_theme_light_error,
-    onError = md_theme_light_onError,
-    background = md_theme_light_background,
-    onBackground = md_theme_light_onBackground,
-    surface = md_theme_light_surface,
-    onSurface = md_theme_light_onSurface,
+  primary = md_theme_light_primary,
+  onPrimary = md_theme_light_onPrimary,
+  secondary = md_theme_light_secondary,
+  onSecondary = md_theme_light_onSecondary,
+  error = md_theme_light_error,
+  onError = md_theme_light_onError,
+  background = md_theme_light_background,
+  onBackground = md_theme_light_onBackground,
+  surface = md_theme_light_surface,
+  onSurface = md_theme_light_onSurface,
 )
 
 val DarkColors = darkColors(
-    primary = md_theme_dark_primary,
-    onPrimary = md_theme_dark_onPrimary,
-    secondary = md_theme_dark_secondary,
-    onSecondary = md_theme_dark_onSecondary,
-    error = md_theme_dark_error,
-    onError = md_theme_dark_onError,
-    background = md_theme_dark_background,
-    onBackground = md_theme_dark_onBackground,
-    surface = md_theme_dark_surface,
-    onSurface = md_theme_dark_onSurface,
+  primary = md_theme_dark_primary,
+  onPrimary = md_theme_dark_onPrimary,
+  secondary = md_theme_dark_secondary,
+  onSecondary = md_theme_dark_onSecondary,
+  error = md_theme_dark_error,
+  onError = md_theme_dark_onError,
+  background = md_theme_dark_background,
+  onBackground = md_theme_dark_onBackground,
+  surface = md_theme_dark_surface,
+  onSurface = md_theme_dark_onSurface,
 )
 
 @Composable
 fun NewsAppTheme(
-    useDarkTheme: Boolean = isSystemInDarkTheme(),
-    content: @Composable () -> Unit
+  useDarkTheme: Boolean = isSystemInDarkTheme(),
+  content: @Composable () -> Unit
 ) {
-    val colors = if (!useDarkTheme) {
-        LightColors
-    } else {
-        DarkColors
-    }
+  val colors = if (!useDarkTheme) {
+    LightColors
+  } else {
+    DarkColors
+  }
 
-    val systemUiController = rememberSystemUiController()
-    val systemBarColor = if(useDarkTheme) Color.Black else LightColors.primary
-    systemUiController.setSystemBarsColor(
-        color = systemBarColor,
-    )
-    MaterialTheme(
-        colors = colors,
-        typography = AppTypography,
-        shapes = Shapes,
-    ) {
-        Box(modifier = Modifier.fillMaxWidth().fillMaxHeight()) {
-            content()
-        }
+  val systemUiController = rememberSystemUiController()
+  val systemBarColor = if (useDarkTheme) Color.Black else LightColors.primary
+  systemUiController.setSystemBarsColor(
+    color = systemBarColor,
+  )
+  MaterialTheme(
+    colors = colors,
+    typography = AppTypography,
+    shapes = Shapes,
+  ) {
+    Box(modifier = Modifier
+        .fillMaxWidth()
+        .fillMaxHeight()) {
+      content()
     }
+  }
 }
 

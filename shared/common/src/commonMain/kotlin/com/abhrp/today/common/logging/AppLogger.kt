@@ -15,5 +15,5 @@ object AppLogger {
 
   fun e(message: String) = logger.e(message)
 
-  fun e(message: String, throwable: Throwable) = logger.i(message, throwable)
+  fun e(message: String, throwable: Throwable) = logger.e(message, throwable)
 }

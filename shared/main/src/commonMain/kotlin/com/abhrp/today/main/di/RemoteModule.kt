@@ -14,7 +14,7 @@ import kotlin.native.concurrent.SharedImmutable
 @SharedImmutable
 val remoteModule = DI.Module("Shared/Remote") {
   bind<ApiConfig>() with singleton { ApiConfig() }
-  bind<ResponseProcessor>() with singleton{ResponseProcessor()}
+  bind<ResponseProcessor>() with singleton { ResponseProcessor() }
   bind<NetworkInteractor>() with singleton { NetworkInteractor(instance(), instance()) }
   bind<NewsRemote>() with singleton { NewsRemoteImpl(instance()) }
 }
