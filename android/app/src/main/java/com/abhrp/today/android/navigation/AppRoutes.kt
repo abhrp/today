@@ -1,5 +1,9 @@
 package com.abhrp.today.android.navigation
 
 enum class AppRoutes(name: String) {
-  Feed("Feed")
+  Home("Home"),
+  Search("Search"),
+  Saved("Saved"),
+  Account("Account"),
+  Details("Details"),
 }

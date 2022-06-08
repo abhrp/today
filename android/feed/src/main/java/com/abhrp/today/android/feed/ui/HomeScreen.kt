@@ -23,7 +23,7 @@ import com.abhrp.today.android.feed.presentation.FeedViewModel
 import com.abhrp.today.common.entities.NewsItem
 
 @Composable
-fun FeedScreen() {
+fun HomeScreen() {
   val viewModel = hiltViewModel<FeedViewModel>()
 
   when(val state = viewModel.newsFeedFlow.collectAsState().value) {
@@ -67,5 +67,5 @@ fun FeedList(newsItems: List<NewsItem>) {
 @Preview
 @Composable
 fun FeedScreenPreview() {
-  FeedScreen()
+  HomeScreen()
 }
