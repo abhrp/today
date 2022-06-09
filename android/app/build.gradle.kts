@@ -52,6 +52,7 @@ val daggerHiltVersion: String by project
 dependencies {
   implementation(project(":android:feed"))
   implementation(project(":android:core"))
+  implementation(project(":shared:common"))
 
   implementation(platform(Deps.Firebase.bom))
 
@@ -76,6 +77,7 @@ dependencies {
   implementation(Deps.Compose.material)
   implementation(Deps.Compose.googleFonts)
   implementation(Deps.Compose.materialIconsCore)
+  implementation(Deps.Compose.materialIconsExt)
   implementation(Deps.Compose.compiler)
   implementation(Deps.Compose.runtime)
   implementation(Deps.Compose.activity)

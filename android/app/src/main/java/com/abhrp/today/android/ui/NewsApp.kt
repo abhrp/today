@@ -30,6 +30,7 @@ import androidx.navigation.compose.rememberNavController
 import com.abhrp.today.android.core.components.theme.NewsAppTheme
 import com.abhrp.today.android.feed.ui.HomeScreen
 import com.abhrp.today.android.navigation.AppRoutes
+import com.abhrp.today.common.utils.AppDateFormatter
 
 @Composable
 fun NewsApp() {
@@ -52,7 +53,7 @@ fun NewsApp() {
                 fontSize = 24.sp,
               )
               Text(
-                text = "Date",
+                text = AppDateFormatter.getCurrentFormattedDate(),
                 fontSize = 14.sp,
                 color = onBarBackgroundColor.copy(
                   alpha = 0.8f,

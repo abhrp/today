@@ -7,4 +7,5 @@ object Versions {
   const val composeVersion = "1.2.0-beta03"
   const val loggingLibVersion = "1.1.2"
   const val accompanistVersion = "0.23.1"
+  const val dateTimeVersion = "0.3.3"
 }

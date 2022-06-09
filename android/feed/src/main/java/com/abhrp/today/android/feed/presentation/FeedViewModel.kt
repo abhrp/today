@@ -6,8 +6,8 @@ import com.abhrp.today.android.core.dispatchers.AppDispatcher
 import com.abhrp.today.android.core.resource.ViewState
 import com.abhrp.today.android.core.resource.ViewState.Empty
 import com.abhrp.today.android.core.resource.ViewState.Loading
+import com.abhrp.today.android.feed.entities.FeedViewItem
 import com.abhrp.today.android.feed.mapper.NewsFeedMapper
-import com.abhrp.today.common.entities.NewsItem
 import com.abhrp.today.common.entities.ResultState
 import com.abhrp.today.main.interactors.get_news.GetNewsInteractor
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -21,7 +21,7 @@ internal class FeedViewModel @Inject constructor(
   private val getNewsInteractor: GetNewsInteractor,
   private val newsFeedMapper: NewsFeedMapper,
 ) : ViewModel() {
-  private val _newsFeedFlow = MutableStateFlow<ViewState<List<NewsItem>>>(Empty())
+  private val _newsFeedFlow = MutableStateFlow<ViewState<List<FeedViewItem>>>(Empty())
   val newsFeedFlow = _newsFeedFlow
 
   init {

@@ -23,6 +23,7 @@ kotlin {
         implementation(Deps.kotlinSerialization)
         implementation(kotlin("stdlib-common"))
         implementation(Deps.Tools.logging)
+        implementation(Deps.Tools.datetime)
       }
     }
     val commonTest by getting {

@@ -8,10 +8,10 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.abhrp.today.common.entities.NewsItem
+import com.abhrp.today.android.feed.entities.FeedViewItem
 
 @Composable
-fun FeedList(newsItems: List<NewsItem>) {
+fun FeedList(newsItems: List<FeedViewItem>) {
   val rememberState = rememberLazyListState()
   LazyColumn(
     contentPadding = PaddingValues(8.dp),
@@ -20,7 +20,7 @@ fun FeedList(newsItems: List<NewsItem>) {
     modifier = Modifier.padding(horizontal = 8.dp)
   ) {
     items(count = newsItems.count()) {
-      FeedItem(newsItem = newsItems[it])
+      FeedItem(viewItem = newsItems[it])
     }
   }
 }

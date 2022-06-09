@@ -3,6 +3,7 @@ import Versions.accompanistVersion
 import Versions.androidLifecycleVersion
 import Versions.composeVersion
 import Versions.coroutinesVersion
+import Versions.dateTimeVersion
 import Versions.kodeInVersion
 import Versions.kotlinSerializationVersion
 import Versions.ktorVersion
@@ -20,6 +21,7 @@ object Deps {
 
   object Tools {
     val logging by lazy { "co.touchlab:kermit:$loggingLibVersion" }
+    val datetime by lazy { "org.jetbrains.kotlinx:kotlinx-datetime:$dateTimeVersion" }
   }
 
   object KtorClient {
@@ -55,7 +57,6 @@ object Deps {
     val ui by lazy { "androidx.compose.ui:ui:$composeVersion" }
     val uiTooling by lazy { "androidx.compose.ui:ui-tooling:$composeVersion" }
     val foundation by lazy { "androidx.compose.foundation:foundation:$composeVersion" }
-    val foundationLayout by lazy { "androidx.compose.foundation:foundation-layout:$composeVersion" }
     val material by lazy { "androidx.compose.material:material:$composeVersion" }
     val materialIconsCore by lazy { "androidx.compose.material:material-icons-core:$composeVersion" }
     val materialIconsExt by lazy { "androidx.compose.material:material-icons-extended:$composeVersion" }

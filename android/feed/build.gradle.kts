@@ -80,6 +80,8 @@ dependencies {
   implementation(Deps.Compose.navigation)
   implementation(Deps.Compose.hiltNavigation)
 
+  implementation(Deps.Tools.datetime)
+
   testImplementation(Deps.Testing.junit)
 
   androidTestImplementation(Deps.AndroidTest.junit)

@@ -29,10 +29,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.abhrp.today.android.core.components.views.Divider
 import com.abhrp.today.android.core.components.views.NetworkImage
-import com.abhrp.today.common.entities.NewsItem
+import com.abhrp.today.android.core.utils.UiDateFormatter
+import com.abhrp.today.android.feed.entities.FeedViewItem
+import kotlinx.datetime.Instant
 
 @Composable
-fun FeedItem(newsItem: NewsItem) {
+fun FeedItem(viewItem: FeedViewItem) {
   Column {
     val current = LocalConfiguration.current
     val cardWidth = current.screenWidthDp.minus(16)
@@ -44,21 +46,29 @@ fun FeedItem(newsItem: NewsItem) {
         .width(cardWidth.dp)
         .height(cardHeight.dp)
     ) {
-      FeedImage(cardWidth = cardWidth, cardHeight = cardHeight, newsItem = newsItem)
+      FeedImage(
+        cardWidth = cardWidth,
+        cardHeight = cardHeight,
+        imageUrl = viewItem.imageUrl,
+      )
       FeedTag(
-        tagName = newsItem.sectionName,
+        tagName = viewItem.sectionName,
         tagWidth = tagWidth,
         tagHeight = tagHeight,
-        modifier = Modifier.align(Alignment.TopEnd)
+        modifier = Modifier.align(Alignment.TopEnd),
       )
     }
-    FeedItemTitle(title = newsItem.title)
-    FeedItemDate(date = newsItem.date)
+    FeedItemTitle(
+      title = viewItem.title,
+    )
+    FeedItemDate(
+      date = viewItem.date,
+    )
     val dividerColor = MaterialTheme.colors.onBackground.copy(alpha = 0.5f)
     Divider(
       thickness = 2.dp,
       color = dividerColor,
-      modifier = Modifier.padding(top = 4.dp, bottom = 12.dp)
+      modifier = Modifier.padding(top = 4.dp, bottom = 12.dp),
     )
   }
 }
@@ -98,7 +108,7 @@ private fun FeedTag(tagName: String, tagWidth: Int, tagHeight: Dp, modifier: Mod
 private fun FeedImage(
   cardWidth: Int,
   cardHeight: Int,
-  newsItem: NewsItem,
+  imageUrl: String,
   modifier: Modifier = Modifier
 ) {
   Card(
@@ -109,7 +119,7 @@ private fun FeedImage(
       .height(cardHeight.dp)
   ) {
     NetworkImage(
-      url = newsItem.imageUrl,
+      url = imageUrl,
       contentScale = ContentScale.FillBounds,
       modifier = modifier
         .fillMaxWidth()
@@ -133,10 +143,10 @@ fun FeedItemTitle(title: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun FeedItemDate(date: String, modifier: Modifier = Modifier) {
+fun FeedItemDate(date: Instant, modifier: Modifier = Modifier) {
   Row {
     Text(
-      text = date,
+      text = UiDateFormatter.getElapsedTime(date),
       style = MaterialTheme.typography.caption,
       modifier = modifier
         .padding(vertical = 4.dp),

@@ -1,8 +1,11 @@
 import Versions.composeVersion
+import org.jetbrains.kotlin.kapt3.base.Kapt.kapt
 
 plugins {
   id("com.android.library")
   id("org.jetbrains.kotlin.android")
+  kotlin("kapt")
+  id("dagger.hilt.android.plugin")
 }
 
 android {
@@ -43,6 +46,10 @@ android {
     sourceCompatibility = JavaVersion.VERSION_11
     targetCompatibility = JavaVersion.VERSION_11
   }
+
+  kapt {
+    correctErrorTypes = true
+  }
 }
 
 dependencies {
@@ -61,6 +68,11 @@ dependencies {
   implementation(Deps.Compose.compiler)
   implementation(Deps.Compose.runtime)
   implementation(Deps.Compose.coil)
+
+  implementation(Deps.DaggerHilt.android)
+  kapt(Deps.DaggerHilt.compiler)
+
+  implementation(Deps.Tools.datetime)
 
   implementation(Deps.Accompanist.systemUiController)
 
