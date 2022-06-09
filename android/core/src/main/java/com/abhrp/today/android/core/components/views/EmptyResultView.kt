@@ -7,6 +7,9 @@ import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.material.Icon
 import androidx.compose.material.MaterialTheme
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.HourglassEmpty
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,7 +26,7 @@ fun EmptyResultView(imageVector: ImageVector, modifier: Modifier = Modifier) {
     val current = LocalConfiguration.current
     val width = current.screenWidthDp.minus(40).dp
     Icon(
-      imageVector = imageVector,
+      imageVector = Icons.Filled.HourglassEmpty,
       contentDescription = null,
       modifier = Modifier
         .requiredWidth(width)

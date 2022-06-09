@@ -12,14 +12,14 @@ import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.material.Icon
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.abhrp.today.android.core.components.AppIcons
-import com.abhrp.today.android.core.components.appicons.Error
 
 @Composable
 fun ErrorView(error: String, modifier: Modifier = Modifier) {
@@ -35,7 +35,7 @@ fun ErrorView(error: String, modifier: Modifier = Modifier) {
       horizontalAlignment = Alignment.CenterHorizontally,
     ) {
       Icon(
-        imageVector = AppIcons.Error,
+        imageVector = Icons.Filled.Warning,
         contentDescription = null,
         tint = MaterialTheme.colors.onError,
         modifier = Modifier

@@ -74,7 +74,6 @@ dependencies {
   implementation(Deps.Compose.foundation)
   implementation(Deps.Compose.material)
   implementation(Deps.Compose.materialIconsCore)
-  implementation(Deps.Compose.materialIconsExt)
   implementation(Deps.Compose.compiler)
   implementation(Deps.Compose.runtime)
   implementation(Deps.Compose.activity)
