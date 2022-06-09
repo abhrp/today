@@ -29,12 +29,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.abhrp.today.android.core.components.views.Divider
 import com.abhrp.today.android.core.components.views.NetworkImage
-import com.abhrp.today.android.core.utils.UiDateFormatter
-import com.abhrp.today.android.feed.entities.FeedViewItem
+import com.abhrp.today.android.core.utils.elapsedTime
+import com.abhrp.today.common.entities.NewsItem
 import kotlinx.datetime.Instant
 
 @Composable
-fun FeedItem(viewItem: FeedViewItem) {
+fun FeedItem(viewItem: NewsItem) {
   Column {
     val current = LocalConfiguration.current
     val cardWidth = current.screenWidthDp.minus(16)
@@ -146,7 +146,7 @@ fun FeedItemTitle(title: String, modifier: Modifier = Modifier) {
 fun FeedItemDate(date: Instant, modifier: Modifier = Modifier) {
   Row {
     Text(
-      text = UiDateFormatter.getElapsedTime(date),
+      text = elapsedTime(instant = date),
       style = MaterialTheme.typography.caption,
       modifier = modifier
         .padding(vertical = 4.dp),
