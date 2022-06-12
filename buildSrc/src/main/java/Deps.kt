@@ -1,4 +1,5 @@
 import PluginVersions.daggerHiltVersion
+import PluginVersions.sqlDelightVersion
 import Versions.accompanistVersion
 import Versions.androidLifecycleVersion
 import Versions.composeVersion
@@ -31,6 +32,12 @@ object Deps {
     val serializationJson by lazy { "io.ktor:ktor-serialization-kotlinx-json:$ktorVersion" }
     val contentNegotiation by lazy { "io.ktor:ktor-client-content-negotiation:$ktorVersion" }
     val logging by lazy { "io.ktor:ktor-client-logging:$ktorVersion" }
+  }
+
+  object Sql {
+    val runtime by lazy { "com.squareup.sqldelight:runtime:$sqlDelightVersion" }
+    val android by lazy { "com.squareup.sqldelight:android-driver:$sqlDelightVersion" }
+    val ios by lazy { "com.squareup.sqldelight:native-driver:$sqlDelightVersion" }
   }
 
   object AndroidX {

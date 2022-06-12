@@ -5,7 +5,6 @@ plugins {
   kotlin("multiplatform")
   id("com.android.library")
   kotlin("plugin.serialization")
-  id("com.squareup.sqldelight")
   id("com.codingfeline.buildkonfig")
 }
 
@@ -42,8 +41,6 @@ kotlin {
         implementation(Deps.KtorClient.serializationJson)
         implementation(Deps.KtorClient.contentNegotiation)
         implementation(Deps.KtorClient.logging)
-
-        implementation(Deps.kodeinDI)
       }
     }
     val commonTest by getting {
