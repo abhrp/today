@@ -1,11 +1,11 @@
+import Versions.composeVersion
+
 plugins {
   id("com.android.library")
   id("kotlin-android")
   kotlin("kapt")
   id("dagger.hilt.android.plugin")
 }
-
-val composeVersion: String by project
 
 android {
   compileSdk = AppConfig.compileSdk
@@ -46,8 +46,6 @@ android {
     correctErrorTypes = true
   }
 }
-
-val daggerHiltVersion: String by project
 
 dependencies {
   implementation(project(":shared:common"))

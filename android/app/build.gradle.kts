@@ -1,3 +1,5 @@
+import Versions.composeVersion
+
 plugins {
   id("com.android.application")
   id("com.google.gms.google-services")
@@ -5,7 +7,7 @@ plugins {
   kotlin("kapt")
   id("dagger.hilt.android.plugin")
 }
-val composeVersion: String by project
+
 android {
   compileSdk = AppConfig.compileSdk
   buildToolsVersion = AppConfig.buildToolsVersion
@@ -45,9 +47,6 @@ android {
     correctErrorTypes = true
   }
 }
-
-val coroutinesVersion = "1.6.2"
-val daggerHiltVersion: String by project
 
 dependencies {
   implementation(project(":android:feed"))
