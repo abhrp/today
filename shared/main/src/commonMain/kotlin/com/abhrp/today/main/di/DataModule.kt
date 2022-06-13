@@ -10,5 +10,5 @@ import kotlin.native.concurrent.SharedImmutable
 
 @SharedImmutable
 internal val dataModule = DI.Module("Shared/Data") {
-  bind<NewsRepository>() with singleton { NewsRepositoryImpl(instance()) }
+  bind<NewsRepository>() with singleton { NewsRepositoryImpl(instance(), instance()) }
 }

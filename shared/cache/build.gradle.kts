@@ -2,6 +2,8 @@ plugins {
     kotlin("multiplatform")
     id("com.android.library")
     id("com.squareup.sqldelight")
+    kotlin("kapt")
+    id("dagger.hilt.android.plugin")
 }
 
 kotlin {
@@ -24,6 +26,7 @@ kotlin {
                 implementation(project(":shared:data"))
 
                 implementation(Deps.kotlinSerialization)
+                implementation(Deps.Tools.datetime)
                 implementation(Deps.Sql.runtime)
             }
         }
@@ -35,6 +38,8 @@ kotlin {
         val androidMain by getting {
             dependencies {
                 implementation(Deps.Sql.android)
+                implementation(Deps.DaggerHilt.android)
+                configurations.get("kapt").dependencies.add(project.dependencies.create(Deps.DaggerHilt.compiler))
             }
         }
         val androidTest by getting
@@ -69,5 +74,11 @@ android {
     defaultConfig {
         minSdk = 26
         targetSdk = 32
+    }
+}
+
+sqldelight {
+    database("TodayDatabase") {
+        packageName = "com.abhrp.today.cache"
     }
 }

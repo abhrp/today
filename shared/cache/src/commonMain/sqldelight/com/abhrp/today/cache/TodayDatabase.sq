@@ -1,0 +1,20 @@
+CREATE TABLE NewsItem (
+id TEXT NOT NULL,
+type TEXT NOT NULL,
+title TEXT NOT NULL,
+url TEXT NOT NULL,
+date TEXT NOT NULL,
+imageUrl TEXT  NOT NULL,
+sectionName TEXT  NOT NULL,
+pageNo INTEGER AS Int NOT NULL DEFAULT 1
+);
+
+insertNewsItem:
+INSERT INTO NewsItem(id, type, title, url, date, imageUrl, sectionName, pageNo)
+VALUES(?, ?, ?, ?, ?, ?, ?, ?);
+
+removeAllNewsItem:
+DELETE FROM NewsItem;
+
+selectAllNewsItem:
+SELECT * FROM NewsItem;
