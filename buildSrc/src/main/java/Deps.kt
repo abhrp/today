@@ -13,7 +13,11 @@ import Versions.loggingLibVersion
 object Deps {
   val javaxInject by lazy { "javax.inject:javax.inject:1" }
   val kotlinSerialization by lazy { "org.jetbrains.kotlinx:kotlinx-serialization-core:$kotlinSerializationVersion" }
-  val kodeinDI by lazy { "org.kodein.di:kodein-di:$kodeInVersion" }
+
+  object DI {
+    val kodeInCore by lazy { "org.kodein.di:kodein-di:$kodeInVersion" }
+    val kodeInAndroidCore by lazy { "org.kodein.di:kodein-di-framework-android-core:$kodeInVersion" }
+  }
 
   object Coroutines {
     val core by lazy { "org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutinesVersion" }

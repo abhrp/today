@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.abhrp.today.android.core.components.views.Divider
 import com.abhrp.today.android.core.components.views.NetworkImage
-import com.abhrp.today.android.core.utils.elapsedTime
+import com.abhrp.today.android.core.components.utils.elapsedTime
 import com.abhrp.today.common.entities.NewsItem
 import kotlinx.datetime.Instant
 

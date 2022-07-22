@@ -1,4 +1,4 @@
-package com.abhrp.today.android.core.utils
+package com.abhrp.today.android.core.components.utils
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable

@@ -1,8 +1,7 @@
 buildscript {
   repositories {
-    gradlePluginPortal()
-    google()
     mavenCentral()
+    google()
   }
   dependencies {
     classpath(kotlin("gradle-plugin", version = PluginVersions.kotlinVersion))
@@ -17,9 +16,8 @@ buildscript {
 
 allprojects {
   repositories {
-    google()
     mavenCentral()
-    gradlePluginPortal()
+    google()
   }
 }
 

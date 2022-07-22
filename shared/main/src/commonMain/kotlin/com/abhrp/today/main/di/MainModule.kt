@@ -10,5 +10,7 @@ internal val mainDI = DI {
     dataModule,
     domainModule,
     interactorModule,
+    platformCacheModule,
+    cacheModule,
   )
 }

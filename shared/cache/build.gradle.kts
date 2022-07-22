@@ -2,8 +2,6 @@ plugins {
     kotlin("multiplatform")
     id("com.android.library")
     id("com.squareup.sqldelight")
-    kotlin("kapt")
-    id("dagger.hilt.android.plugin")
 }
 
 kotlin {
@@ -38,8 +36,6 @@ kotlin {
         val androidMain by getting {
             dependencies {
                 implementation(Deps.Sql.android)
-                implementation(Deps.DaggerHilt.android)
-                configurations.get("kapt").dependencies.add(project.dependencies.create(Deps.DaggerHilt.compiler))
             }
         }
         val androidTest by getting

@@ -15,16 +15,16 @@ class NetworkInteractor(
     request: String,
     query: Map<String, String>? = null,
   ): ResultState<T> {
-    try {
+    return try {
       val response = client.get(request) {
         query?.forEach {
           parametersOf(it.key, it.value)
         }
       }
-      return responseProcessor.process(response)
+      responseProcessor.process(response)
     } catch (e: Exception) {
       AppLogger.e("GET request failed", e)
-      return ResultState.Error(e.message)
+      ResultState.Error(e.message)
     }
   }
 }

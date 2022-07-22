@@ -23,7 +23,8 @@ kotlin {
         implementation(project(":shared:domain"))
         implementation(project(":shared:data"))
         implementation(project(":shared:remote"))
-        implementation(Deps.kodeinDI)
+        implementation(project(":shared:cache"))
+        implementation(Deps.DI.kodeInCore)
       }
     }
     val commonTest by getting {
@@ -31,7 +32,11 @@ kotlin {
         implementation(kotlin("test"))
       }
     }
-    val androidMain by getting
+    val androidMain by getting {
+      dependencies {
+        implementation(Deps.DI.kodeInAndroidCore)
+      }
+    }
     val androidTest by getting
     val iosX64Main by getting
     val iosArm64Main by getting

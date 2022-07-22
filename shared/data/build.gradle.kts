@@ -21,7 +21,6 @@ kotlin {
       dependencies {
         implementation(project(":shared:domain"))
         implementation(project(":shared:common"))
-        implementation(Deps.kodeinDI)
       }
     }
     val commonTest by getting {
