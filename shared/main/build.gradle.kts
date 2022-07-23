@@ -1,6 +1,10 @@
+import org.jetbrains.kotlin.kapt3.base.Kapt.kapt
+
 plugins {
   kotlin("multiplatform")
   id("com.android.library")
+  kotlin("kapt")
+  id("dagger.hilt.android.plugin")
 }
 
 kotlin {
@@ -34,7 +38,10 @@ kotlin {
     }
     val androidMain by getting {
       dependencies {
+        configurations["kapt"].dependencies.add(project.dependencies.create(Deps.DaggerHilt.compiler))
         implementation(Deps.DI.kodeInAndroidCore)
+        implementation(Deps.DaggerHilt.android)
+
       }
     }
     val androidTest by getting
