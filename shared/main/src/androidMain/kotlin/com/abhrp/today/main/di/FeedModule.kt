@@ -28,11 +28,7 @@ object FeedModule {
 
   @Provides
   @Reusable
-  fun provideNewsCache(database: Database): NewsCache = NewsCacheImpl(database)
-
-  @Provides
-  @Reusable
-  fun provideNewsRepository(newsRemote: NewsRemote, newsCache: NewsCache): NewsRepository = NewsRepositoryImpl(newsRemote, newsCache)
+  fun provideNewsRepository(newsRemote: NewsRemote): NewsRepository = NewsRepositoryImpl(newsRemote)
 
   @Provides
   @Reusable

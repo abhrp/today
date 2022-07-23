@@ -7,6 +7,7 @@ import com.abhrp.today.remote.config.NetworkConstants.BASE_PATH
 import com.abhrp.today.remote.config.NetworkConstants.BASE_URL
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.plugins.cache.HttpCache
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.plugins.logging.LogLevel
@@ -20,6 +21,7 @@ import kotlinx.serialization.json.Json
 class ApiConfig {
   private val _httpClient = HttpClient {
     expectSuccess = true
+    install(HttpCache)
     install(ContentNegotiation) {
       json(
         Json {
