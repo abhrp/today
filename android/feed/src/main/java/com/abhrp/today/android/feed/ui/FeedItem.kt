@@ -34,7 +34,7 @@ import com.abhrp.today.common.entities.NewsItem
 import kotlinx.datetime.Instant
 
 @Composable
-fun FeedItem(viewItem: NewsItem) {
+fun FeedItem(viewItem: NewsItem, isLast: Boolean) {
   Column {
     val current = LocalConfiguration.current
     val cardWidth = current.screenWidthDp.minus(16)
@@ -64,12 +64,14 @@ fun FeedItem(viewItem: NewsItem) {
     FeedItemDate(
       date = viewItem.date,
     )
-    val dividerColor = MaterialTheme.colors.onBackground.copy(alpha = 0.5f)
-    Divider(
-      thickness = 2.dp,
-      color = dividerColor,
-      modifier = Modifier.padding(top = 4.dp, bottom = 12.dp),
-    )
+    if (!isLast) {
+      val dividerColor = MaterialTheme.colors.onBackground.copy(alpha = 0.5f)
+      Divider(
+        thickness = 2.dp,
+        color = dividerColor,
+        modifier = Modifier.padding(top = 4.dp, bottom = 12.dp),
+      )
+    }
   }
 }
 

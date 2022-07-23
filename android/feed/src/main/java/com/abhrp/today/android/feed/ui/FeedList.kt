@@ -20,7 +20,8 @@ fun FeedList(newsItems: List<NewsItem>) {
     modifier = Modifier.padding(horizontal = 8.dp)
   ) {
     items(count = newsItems.count()) {
-      FeedItem(viewItem = newsItems[it])
+      val isLast = newsItems.lastIndex == it
+      FeedItem(viewItem = newsItems[it], isLast = isLast)
     }
   }
 }
