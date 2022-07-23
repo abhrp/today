@@ -5,10 +5,12 @@ import Versions.androidLifecycleVersion
 import Versions.composeVersion
 import Versions.coroutinesVersion
 import Versions.dateTimeVersion
+import Versions.flipperVersion
 import Versions.kodeInVersion
 import Versions.kotlinSerializationVersion
 import Versions.ktorVersion
 import Versions.loggingLibVersion
+import Versions.soloaderVersion
 
 object Deps {
   val javaxInject by lazy { "javax.inject:javax.inject:1" }
@@ -27,6 +29,10 @@ object Deps {
   object Tools {
     val logging by lazy { "co.touchlab:kermit:$loggingLibVersion" }
     val datetime by lazy { "org.jetbrains.kotlinx:kotlinx-datetime:$dateTimeVersion" }
+    val flipper by lazy { "com.facebook.flipper:flipper:$flipperVersion" }
+    val flipperNetwork by lazy { "com.facebook.flipper:flipper-network-plugin:$flipperVersion" }
+    val flipperNoop by lazy { "com.facebook.flipper:flipper-noop:$flipperVersion" }
+    val soloader by lazy { "com.facebook.soloader:soloader:$soloaderVersion" }
   }
 
   object KtorClient {
