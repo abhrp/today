@@ -2,6 +2,9 @@ package com.abhrp.today.android.feed.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
+import androidx.paging.PagingData
 import com.abhrp.today.android.core.dispatchers.AppDispatcher
 import com.abhrp.today.android.core.resource.ViewState
 import com.abhrp.today.android.core.resource.ViewState.Empty
@@ -12,6 +15,7 @@ import com.abhrp.today.common.entities.ResultState
 import com.abhrp.today.main.interactors.get_news.GetNewsInteractor
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
@@ -23,6 +27,10 @@ internal class FeedViewModel @Inject constructor(
 ) : ViewModel() {
   private val _newsFeedFlow = MutableStateFlow<ViewState<List<NewsItem>>>(Empty())
   val newsFeedFlow = _newsFeedFlow
+
+  val newsItems: Flow<PagingData<NewsItem>> = Pager(PagingConfig(pageSize = 20)) {
+    NewsItemsSource(getNewsInteractor)
+  }.flow
 
   init {
     fetchFeed()

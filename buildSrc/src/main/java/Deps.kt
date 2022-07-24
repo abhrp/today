@@ -85,6 +85,7 @@ object Deps {
     val hiltNavigation by lazy { "androidx.hilt:hilt-navigation-compose:1.0.0" }
     val googleFonts by lazy { "androidx.compose.ui:ui-text-google-fonts:$composeVersion" }
     val coil by lazy { "io.coil-kt:coil-compose:2.1.0" }
+    val paging by lazy { "androidx.paging:paging-compose:1.0.0-alpha15" }
   }
 
   object Accompanist {
