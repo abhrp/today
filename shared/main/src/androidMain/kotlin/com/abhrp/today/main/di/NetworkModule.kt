@@ -1,11 +1,14 @@
 package com.abhrp.today.main.di
 
+import android.content.Context
 import com.abhrp.today.remote.config.ApiConfig
+import com.abhrp.today.remote.config.Identity
 import com.abhrp.today.remote.config.NetworkInteractor
 import com.abhrp.today.remote.config.ResponseProcessor
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
@@ -15,7 +18,11 @@ object NetworkModule {
 
   @Singleton
   @Provides
-  fun provideApiConfig(): ApiConfig = ApiConfig()
+  fun provideIdentity(@ApplicationContext context: Context) = Identity(context)
+
+  @Singleton
+  @Provides
+  fun provideApiConfig(identity: Identity): ApiConfig = ApiConfig(identity)
 
   @Singleton
   @Provides

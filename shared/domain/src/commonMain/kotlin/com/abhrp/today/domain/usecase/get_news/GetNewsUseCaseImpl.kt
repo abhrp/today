@@ -11,8 +11,8 @@ class GetNewsUseCaseImpl(private val repository: NewsRepository) : GetNewsUseCas
     val dateFormat = "YYYY-MM-dd"
     val request = NewsRequest(
       pageNo = pageNo,
-      fromDate = getPastDateInDays(0, dateFormat),
-      toDate = getPastDateInDays(5, dateFormat),
+      fromDate = getPastDateInDays(5, dateFormat),
+      toDate = getPastDateInDays(0, dateFormat),
     )
     return repository.getNews(request)
   }

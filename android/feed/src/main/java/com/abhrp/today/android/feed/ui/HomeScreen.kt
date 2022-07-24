@@ -27,23 +27,24 @@ import com.abhrp.today.android.feed.presentation.FeedViewModel
 fun HomeScreen() {
   val viewModel = hiltViewModel<FeedViewModel>()
   val items = viewModel.newsItems.collectAsLazyPagingItems()
-  items.apply {
-    when {
-      loadState.refresh is LoadState.Loading -> {
-        ProgressLoader(
-          modifier = Modifier
-            .fillMaxWidth()
-            .fillMaxHeight()
-        )
-      }
-      loadState.append is LoadState.Error -> {
-        ErrorView(error = stringResource(id = R.string.failure_message))
-      }
-      loadState.append is LoadState.Loading -> {
-
-      }
-    }
-  }
+  FeedList(newsItems = items)
+//  items.apply {
+//    when {
+//      loadState.refresh is LoadState.Loading -> {
+//        ProgressLoader(
+//          modifier = Modifier
+//            .fillMaxWidth()
+//            .fillMaxHeight()
+//        )
+//      }
+//      loadState.append is LoadState.Error -> {
+//        ErrorView(error = stringResource(id = R.string.failure_message))
+//      }
+//      loadState.append is LoadState.Loading -> {
+//
+//      }
+//    }
+//  }
 }
 
 @Preview
