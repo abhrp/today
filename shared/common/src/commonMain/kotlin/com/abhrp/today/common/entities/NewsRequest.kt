@@ -5,7 +5,7 @@ data class NewsRequest(
   val pageSize: Int = 20,
   val fromDate: String,
   val toDate: String,
-): Request {
+) : Request {
   override fun toQueryMap(): Map<String, String> =
     mapOf(
       "pageNo" to pageNo.toString(),

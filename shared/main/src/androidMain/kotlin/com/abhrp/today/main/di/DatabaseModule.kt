@@ -12,11 +12,13 @@ import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-object DatabaseModule {
+internal object DatabaseModule {
   @Singleton
   @Provides
-  fun provideDatabaseFactory(@ApplicationContext context: Context): DatabaseDriverFactory = DatabaseDriverFactory(context)
+  fun provideDatabaseFactory(@ApplicationContext context: Context): DatabaseDriverFactory =
+    DatabaseDriverFactory(context)
 
   @Provides
-  fun provideDatabase(databaseDriverFactory: DatabaseDriverFactory) = Database(databaseDriverFactory)
+  fun provideDatabase(databaseDriverFactory: DatabaseDriverFactory) =
+    Database(databaseDriverFactory)
 }

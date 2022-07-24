@@ -4,10 +4,6 @@ import com.abhrp.today.common.entities.Request
 import com.abhrp.today.common.entities.ResultState
 import com.abhrp.today.common.logging.AppLogger
 import io.ktor.client.request.get
-import io.ktor.client.request.request
-import io.ktor.client.statement.request
-import io.ktor.http.HttpMethod
-import io.ktor.http.parametersOf
 
 class NetworkInteractor(
   apiConfig: ApiConfig,

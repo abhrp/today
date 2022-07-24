@@ -1,9 +1,6 @@
 package com.abhrp.today.main.di
 
-import com.abhrp.today.cache.Database
-import com.abhrp.today.cache.impl.NewsCacheImpl
 import com.abhrp.today.data.repository.NewsRepositoryImpl
-import com.abhrp.today.data.store.NewsCache
 import com.abhrp.today.data.store.NewsRemote
 import com.abhrp.today.domain.repository.NewsRepository
 import com.abhrp.today.domain.usecase.get_news.GetNewsUseCase
@@ -20,11 +17,12 @@ import dagger.hilt.android.components.ViewModelComponent
 
 @Module
 @InstallIn(ViewModelComponent::class)
-object FeedModule {
+internal object FeedModule {
 
   @Provides
   @Reusable
-  fun provideNewsRemote(networkInteractor: NetworkInteractor): NewsRemote = NewsRemoteImpl(networkInteractor)
+  fun provideNewsRemote(networkInteractor: NetworkInteractor): NewsRemote =
+    NewsRemoteImpl(networkInteractor)
 
   @Provides
   @Reusable
@@ -32,9 +30,11 @@ object FeedModule {
 
   @Provides
   @Reusable
-  fun provideGetNewsUseCase(repository: NewsRepository): GetNewsUseCase = GetNewsUseCaseImpl(repository)
+  fun provideGetNewsUseCase(repository: NewsRepository): GetNewsUseCase =
+    GetNewsUseCaseImpl(repository)
 
   @Provides
   @Reusable
-  fun provideGetNewsInteractor(getNewsUseCase: GetNewsUseCase): GetNewsInteractor = GetNewsInteractorImpl(getNewsUseCase = getNewsUseCase)
+  fun provideGetNewsInteractor(getNewsUseCase: GetNewsUseCase): GetNewsInteractor =
+    GetNewsInteractorImpl(getNewsUseCase = getNewsUseCase)
 }

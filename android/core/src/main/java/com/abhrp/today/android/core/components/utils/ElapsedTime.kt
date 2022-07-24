@@ -16,7 +16,8 @@ import kotlinx.datetime.toJavaInstant
 @Composable
 @ReadOnlyComposable
 fun elapsedTime(instant: Instant): String {
-  val durationBetween = Duration.between(instant.toJavaInstant(), Clock.System.now().toJavaInstant())
+  val durationBetween =
+    Duration.between(instant.toJavaInstant(), Clock.System.now().toJavaInstant())
   val daysDiff = durationBetween.toDays().toInt()
   val formattedDate = AppDateFormatter.getFormattedDate(instant)
   return when {
@@ -36,7 +37,7 @@ fun elapsedTime(instant: Instant): String {
       }
     }
     daysDiff > 0 -> {
-      if(daysDiff == 1) {
+      if (daysDiff == 1) {
         stringResource(id = R.string.day_ago)
       } else {
         formattedDate

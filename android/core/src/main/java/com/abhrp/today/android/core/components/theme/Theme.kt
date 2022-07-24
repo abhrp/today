@@ -59,9 +59,11 @@ fun NewsAppTheme(
     typography = AppTypography,
     shapes = Shapes,
   ) {
-    Box(modifier = Modifier
+    Box(
+      modifier = Modifier
         .fillMaxWidth()
-        .fillMaxHeight()) {
+        .fillMaxHeight()
+    ) {
       content()
     }
   }

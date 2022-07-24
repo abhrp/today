@@ -2,16 +2,13 @@ package com.abhrp.today.android.feed.presentation
 
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
-import com.abhrp.today.android.core.dispatchers.AppDispatcher
 import com.abhrp.today.common.entities.NewsItem
-import com.abhrp.today.common.entities.NewsRequest
 import com.abhrp.today.common.entities.ResultState.Success
 import com.abhrp.today.main.interactors.get_news.GetNewsInteractor
-import java.lang.Exception
 
 class NewsItemsSource(
   private val getNewsInteractor: GetNewsInteractor,
-): PagingSource<Int, NewsItem>() {
+) : PagingSource<Int, NewsItem>() {
 
   override fun getRefreshKey(state: PagingState<Int, NewsItem>): Int? {
     return state.anchorPosition

@@ -5,7 +5,7 @@ import com.abhrp.today.common.entities.NewsItem
 import com.abhrp.today.data.store.NewsCache
 import kotlinx.datetime.Instant
 
-class NewsCacheImpl(database: Database): NewsCache {
+class NewsCacheImpl(database: Database) : NewsCache {
   private val query = database.dbQuery
 
   override suspend fun saveAllNewsItem(list: List<NewsItem>) {

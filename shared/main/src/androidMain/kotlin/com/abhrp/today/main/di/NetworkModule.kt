@@ -14,7 +14,7 @@ import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-object NetworkModule {
+internal object NetworkModule {
 
   @Singleton
   @Provides
@@ -30,5 +30,8 @@ object NetworkModule {
 
   @Singleton
   @Provides
-  fun provideNetworkInteractor(apiConfig: ApiConfig, responseProcessor: ResponseProcessor): NetworkInteractor = NetworkInteractor(apiConfig, responseProcessor)
+  fun provideNetworkInteractor(
+    apiConfig: ApiConfig,
+    responseProcessor: ResponseProcessor
+  ): NetworkInteractor = NetworkInteractor(apiConfig, responseProcessor)
 }
