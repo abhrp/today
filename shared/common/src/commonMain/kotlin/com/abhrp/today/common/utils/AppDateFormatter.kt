@@ -6,4 +6,5 @@ import kotlinx.datetime.Instant
 expect object AppDateFormatter {
   fun getFormattedDate(instant: Instant): String
   fun getCurrentFormattedDate(): String
+  fun getPastDateInDays(days: Int, format: String): String
 }

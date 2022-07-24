@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.abhrp.today.android.core.components.AppIcons
 import com.abhrp.today.android.core.components.appicons.Noresult
@@ -25,25 +26,22 @@ import com.abhrp.today.android.feed.presentation.FeedViewModel
 @Composable
 fun HomeScreen() {
   val viewModel = hiltViewModel<FeedViewModel>()
-  when (val state = viewModel.newsFeedFlow.collectAsState().value) {
-    is Loading -> {
-      ProgressLoader(
-        modifier = Modifier
-          .fillMaxWidth()
-          .fillMaxHeight()
-      )
-    }
-    is Empty -> {
-      EmptyResultView(imageVector = AppIcons.Noresult)
-    }
-    is Success -> {
-      val data = remember { state.data.orEmpty() }
-      if (data.isNotEmpty()) {
-        FeedList(newsItems = data)
+  val items = viewModel.newsItems.collectAsLazyPagingItems()
+  items.apply {
+    when {
+      loadState.refresh is LoadState.Loading -> {
+        ProgressLoader(
+          modifier = Modifier
+            .fillMaxWidth()
+            .fillMaxHeight()
+        )
       }
-    }
-    is Error -> {
-      ErrorView(error = state.error ?: stringResource(id = R.string.failure_message))
+      loadState.append is LoadState.Error -> {
+        ErrorView(error = stringResource(id = R.string.failure_message))
+      }
+      loadState.append is LoadState.Loading -> {
+
+      }
     }
   }
 }
