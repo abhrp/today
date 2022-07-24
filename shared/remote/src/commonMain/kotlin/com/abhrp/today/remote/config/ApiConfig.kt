@@ -37,7 +37,7 @@ class ApiConfig(private val identity: Identity) {
       )
     }
     install(Logging) {
-      level = LogLevel.BODY
+      level = LogLevel.ALL
       logger = object : Logger {
         override fun log(message: String) {
           AppLogger.v(message)

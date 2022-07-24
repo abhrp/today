@@ -2,9 +2,12 @@ package com.abhrp.today.android.feed.ui
 
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -28,23 +31,21 @@ fun HomeScreen() {
   val viewModel = hiltViewModel<FeedViewModel>()
   val items = viewModel.newsItems.collectAsLazyPagingItems()
   FeedList(newsItems = items)
-//  items.apply {
-//    when {
-//      loadState.refresh is LoadState.Loading -> {
-//        ProgressLoader(
-//          modifier = Modifier
-//            .fillMaxWidth()
-//            .fillMaxHeight()
-//        )
-//      }
-//      loadState.append is LoadState.Error -> {
-//        ErrorView(error = stringResource(id = R.string.failure_message))
-//      }
-//      loadState.append is LoadState.Loading -> {
-//
-//      }
-//    }
-//  }
+  items.apply {
+    when {
+      loadState.refresh is LoadState.Loading -> {
+        ProgressLoader(
+          modifier = Modifier
+            .fillMaxWidth()
+            .fillMaxHeight()
+        )
+      }
+      loadState.append is LoadState.Error -> {
+        val e = items.loadState.append as LoadState.Error
+        ErrorView(error = stringResource(id = R.string.failure_message, e.error.toString()))
+      }
+    }
+  }
 }
 
 @Preview
