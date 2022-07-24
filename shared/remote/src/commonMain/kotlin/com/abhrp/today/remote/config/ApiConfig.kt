@@ -5,6 +5,8 @@ import com.abhrp.today.remote.config.NetworkConstants.API_KEY
 import com.abhrp.today.remote.config.NetworkConstants.API_KEY_PARAM
 import com.abhrp.today.remote.config.NetworkConstants.BASE_PATH
 import com.abhrp.today.remote.config.NetworkConstants.BASE_URL
+import com.abhrp.today.remote.config.NetworkConstants.DEVICE_IDENTIFIER
+import com.abhrp.today.remote.config.NetworkConstants.USER_AGENT
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.UserAgent
@@ -19,14 +21,13 @@ import io.ktor.http.URLProtocol.Companion.HTTPS
 import io.ktor.http.path
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
-import kotlin.random.Random
 
 class ApiConfig(private val identity: Identity) {
   private val _httpClient = HttpClient {
     expectSuccess = true
     install(HttpCache)
     install(UserAgent) {
-      agent = "TodayClient"
+      agent = USER_AGENT
     }
     install(ContentNegotiation) {
       json(
@@ -58,7 +59,7 @@ class ApiConfig(private val identity: Identity) {
         parameters.append(API_KEY_PARAM, API_KEY)
 
         headers {
-          append("device-identifier", identity.getIdentifier())
+          append(DEVICE_IDENTIFIER, identity.getIdentifier())
         }
       }
     }
