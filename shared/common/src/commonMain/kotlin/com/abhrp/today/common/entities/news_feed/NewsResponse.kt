@@ -1,4 +1,4 @@
-package com.abhrp.today.common.entities
+package com.abhrp.today.common.entities.news_feed
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

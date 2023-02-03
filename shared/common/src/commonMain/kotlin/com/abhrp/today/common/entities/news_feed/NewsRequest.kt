@@ -1,4 +1,6 @@
-package com.abhrp.today.common.entities
+package com.abhrp.today.common.entities.news_feed
+
+import com.abhrp.today.common.entities.Request
 
 data class NewsRequest(
   val pageNo: Int,

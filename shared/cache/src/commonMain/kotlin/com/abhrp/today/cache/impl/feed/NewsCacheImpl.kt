@@ -1,8 +1,8 @@
-package com.abhrp.today.cache.impl
+package com.abhrp.today.cache.impl.feed
 
 import com.abhrp.today.cache.Database
-import com.abhrp.today.common.entities.NewsItem
-import com.abhrp.today.data.store.NewsCache
+import com.abhrp.today.common.entities.news_feed.NewsItem
+import com.abhrp.today.data.store.feed.NewsCache
 import kotlinx.datetime.Instant
 
 class NewsCacheImpl(database: Database) : NewsCache {

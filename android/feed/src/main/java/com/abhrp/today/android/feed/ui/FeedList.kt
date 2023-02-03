@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemsIndexed
-import com.abhrp.today.common.entities.NewsItem
+import com.abhrp.today.common.entities.news_feed.NewsItem
 
 @Composable
 fun FeedList(newsItems: LazyPagingItems<NewsItem>) {

@@ -2,8 +2,8 @@ package com.abhrp.today.android.feed.mapper
 
 import com.abhrp.today.android.core.mapper.ResourceMapper
 import com.abhrp.today.android.core.resource.ViewState
-import com.abhrp.today.common.entities.NewsItem
-import com.abhrp.today.common.entities.NewsResponse
+import com.abhrp.today.common.entities.news_feed.NewsItem
+import com.abhrp.today.common.entities.news_feed.NewsResponse
 import com.abhrp.today.common.entities.ResultState
 import javax.inject.Inject
 

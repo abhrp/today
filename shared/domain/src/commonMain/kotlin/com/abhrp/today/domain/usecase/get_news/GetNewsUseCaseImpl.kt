@@ -1,7 +1,7 @@
 package com.abhrp.today.domain.usecase.get_news
 
-import com.abhrp.today.common.entities.NewsRequest
-import com.abhrp.today.common.entities.NewsResponse
+import com.abhrp.today.common.entities.news_feed.NewsRequest
+import com.abhrp.today.common.entities.news_feed.NewsResponse
 import com.abhrp.today.common.entities.ResultState
 import com.abhrp.today.common.utils.AppDateFormatter.getPastDateInDays
 import com.abhrp.today.domain.repository.NewsRepository

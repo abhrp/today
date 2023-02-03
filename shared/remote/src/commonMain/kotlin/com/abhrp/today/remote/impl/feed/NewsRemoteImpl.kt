@@ -1,9 +1,9 @@
-package com.abhrp.today.remote.impl
+package com.abhrp.today.remote.impl.feed
 
-import com.abhrp.today.common.entities.NewsRequest
-import com.abhrp.today.common.entities.NewsResponse
+import com.abhrp.today.common.entities.news_feed.NewsRequest
+import com.abhrp.today.common.entities.news_feed.NewsResponse
 import com.abhrp.today.common.entities.ResultState
-import com.abhrp.today.data.store.NewsRemote
+import com.abhrp.today.data.store.feed.NewsRemote
 import com.abhrp.today.remote.config.NetworkConstants
 import com.abhrp.today.remote.config.NetworkInteractor
 

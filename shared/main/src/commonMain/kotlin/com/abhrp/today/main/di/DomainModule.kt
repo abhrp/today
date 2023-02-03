@@ -1,5 +1,7 @@
 package com.abhrp.today.main.di
 
+import com.abhrp.today.domain.usecase.get_article.GetArticleUseCase
+import com.abhrp.today.domain.usecase.get_article.GetArticleUseCaseImpl
 import com.abhrp.today.domain.usecase.get_news.GetNewsUseCase
 import com.abhrp.today.domain.usecase.get_news.GetNewsUseCaseImpl
 import org.kodein.di.DI
@@ -11,4 +13,5 @@ import kotlin.native.concurrent.SharedImmutable
 @SharedImmutable
 internal val domainModule = DI.Module("Shared/Main") {
   bind<GetNewsUseCase>() with singleton { GetNewsUseCaseImpl(instance()) }
+  bind<GetArticleUseCase>() with singleton { GetArticleUseCaseImpl(instance()) }
 }

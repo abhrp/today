@@ -2,7 +2,7 @@ package com.abhrp.today.android.feed.presentation
 
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
-import com.abhrp.today.common.entities.NewsItem
+import com.abhrp.today.common.entities.news_feed.NewsItem
 import com.abhrp.today.common.entities.ResultState.Success
 import com.abhrp.today.main.interactors.get_news.GetNewsInteractor
 

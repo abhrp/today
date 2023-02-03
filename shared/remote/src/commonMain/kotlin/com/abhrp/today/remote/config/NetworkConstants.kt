@@ -7,6 +7,7 @@ object NetworkConstants {
   val BASE_URL = BuildKonfig.BASE_URL
   val BASE_PATH = BuildKonfig.BASE_PATH
   const val GET_NEWS_API = "news"
+  const val GET_ARTICLE_API = "article/"
   const val API_KEY_PARAM = "api_key"
   const val DEVICE_IDENTIFIER = "device-identifier"
   const val USER_AGENT = "TodayClient"

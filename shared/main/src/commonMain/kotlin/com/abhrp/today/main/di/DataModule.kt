@@ -1,6 +1,8 @@
 package com.abhrp.today.main.di
 
+import com.abhrp.today.data.repository.ArticleRepositoryImpl
 import com.abhrp.today.data.repository.NewsRepositoryImpl
+import com.abhrp.today.domain.repository.ArticleRepository
 import com.abhrp.today.domain.repository.NewsRepository
 import org.kodein.di.DI
 import org.kodein.di.bind
@@ -11,4 +13,5 @@ import kotlin.native.concurrent.SharedImmutable
 @SharedImmutable
 internal val dataModule = DI.Module("Shared/Data") {
   bind<NewsRepository>() with singleton { NewsRepositoryImpl(instance()) }
+  bind<ArticleRepository>() with singleton { ArticleRepositoryImpl(instance()) }
 }
