@@ -49,6 +49,7 @@ android {
 }
 
 dependencies {
+  implementation(project(":android:article"))
   implementation(project(":android:feed"))
   implementation(project(":android:core"))
   implementation(project(":shared:common"))
