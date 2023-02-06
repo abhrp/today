@@ -1,6 +1,9 @@
 package com.abhrp.today.main.di
 
+import com.abhrp.today.cache.Database
+import com.abhrp.today.cache.impl.article.ArticleCacheImpl
 import com.abhrp.today.data.repository.ArticleRepositoryImpl
+import com.abhrp.today.data.store.article.ArticleCache
 import com.abhrp.today.data.store.article.ArticleRemote
 import com.abhrp.today.domain.repository.ArticleRepository
 import com.abhrp.today.domain.usecase.get_article.GetArticleUseCase
@@ -26,8 +29,13 @@ internal object ArticleModule {
 
   @Provides
   @Reusable
-  fun providesArticleRepository(articleRemote: ArticleRemote): ArticleRepository =
-    ArticleRepositoryImpl(articleRemote)
+  fun provideArticleCache(database: Database): ArticleCache =
+    ArticleCacheImpl(database)
+
+  @Provides
+  @Reusable
+  fun providesArticleRepository(articleRemote: ArticleRemote, articleCache: ArticleCache): ArticleRepository =
+    ArticleRepositoryImpl(articleRemote, articleCache)
 
   @Provides
   @Reusable

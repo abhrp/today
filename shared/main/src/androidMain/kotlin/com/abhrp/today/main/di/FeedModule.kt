@@ -1,6 +1,9 @@
 package com.abhrp.today.main.di
 
+import com.abhrp.today.cache.Database
+import com.abhrp.today.cache.impl.feed.NewsCacheImpl
 import com.abhrp.today.data.repository.NewsRepositoryImpl
+import com.abhrp.today.data.store.feed.NewsCache
 import com.abhrp.today.data.store.feed.NewsRemote
 import com.abhrp.today.domain.repository.NewsRepository
 import com.abhrp.today.domain.usecase.get_news.GetNewsUseCase
@@ -26,7 +29,12 @@ internal object FeedModule {
 
   @Provides
   @Reusable
-  fun provideNewsRepository(newsRemote: NewsRemote): NewsRepository = NewsRepositoryImpl(newsRemote)
+  fun providesNewsCache(database: Database): NewsCache =
+    NewsCacheImpl(database = database)
+
+  @Provides
+  @Reusable
+  fun provideNewsRepository(newsRemote: NewsRemote, newsCache: NewsCache): NewsRepository = NewsRepositoryImpl(newsRemote, newsCache)
 
   @Provides
   @Reusable

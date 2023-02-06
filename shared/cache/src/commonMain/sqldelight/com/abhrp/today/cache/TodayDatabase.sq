@@ -1,4 +1,5 @@
 CREATE TABLE NewsItem (
+itemId TEXT PRIMARY KEY NOT NULL,
 id TEXT NOT NULL,
 type TEXT NOT NULL,
 title TEXT NOT NULL,
@@ -10,11 +11,14 @@ pageNo INTEGER AS Int NOT NULL DEFAULT 1
 );
 
 insertNewsItem:
-INSERT INTO NewsItem(id, type, title, url, date, imageUrl, sectionName, pageNo)
-VALUES(?, ?, ?, ?, ?, ?, ?, ?);
+INSERT INTO NewsItem(itemId, id, type, title, url, date, imageUrl, sectionName, pageNo)
+VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?);
 
 removeAllNewsItem:
 DELETE FROM NewsItem;
 
 selectAllNewsItem:
 SELECT * FROM NewsItem;
+
+selectNewsItem:
+SELECT * FROM NewsItem WHERE itemId=:itemId;

@@ -11,6 +11,7 @@ class NewsCacheImpl(database: Database) : NewsCache {
   override suspend fun saveAllNewsItem(list: List<NewsItem>) {
     list.forEach { item ->
       query.insertNewsItem(
+        itemId = item.itemId,
         id = item.id,
         type = item.type,
         title = item.title,
@@ -27,6 +28,7 @@ class NewsCacheImpl(database: Database) : NewsCache {
     query.selectAllNewsItem(::mapAllNewsItems).executeAsList()
 
   private fun mapAllNewsItems(
+    itemId: String,
     id: String,
     type: String,
     title: String,
@@ -37,6 +39,7 @@ class NewsCacheImpl(database: Database) : NewsCache {
     pageNo: Int
   ): NewsItem {
     return NewsItem(
+      itemId = itemId,
       id = id,
       type = type,
       title = title,

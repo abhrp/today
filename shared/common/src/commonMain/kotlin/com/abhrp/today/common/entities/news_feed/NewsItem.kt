@@ -7,6 +7,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class NewsItem(
+  @SerialName("itemId")
+  val itemId: String,
   @SerialName("id")
   val id: String,
   @SerialName("type")
