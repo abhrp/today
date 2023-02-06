@@ -9,21 +9,29 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.BottomAppBar
 import androidx.compose.material.BottomNavigationItem
 import androidx.compose.material.Icon
+import androidx.compose.material.IconButton
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Scaffold
 import androidx.compose.material.Text
 import androidx.compose.material.TopAppBar
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.sharp.AccountCircle
 import androidx.compose.material.icons.sharp.Home
 import androidx.compose.material.icons.sharp.Search
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -41,92 +49,96 @@ fun NewsApp() {
   var selectedState = remember {
     AppRoutes.Home
   }
+  val navController: NavHostController = rememberNavController()
+  var isBackButtonVisible by remember { mutableStateOf(false) }
+  DisposableEffect(navController) {
+    val listener = NavController.OnDestinationChangedListener { controller, _, _ ->
+      isBackButtonVisible = controller.previousBackStackEntry != null
+    }
+    navController.addOnDestinationChangedListener(listener)
+    onDispose {
+      navController.removeOnDestinationChangedListener(listener)
+    }
+  }
+  val navigationIcon: (@Composable () -> Unit)? =
+    if (isBackButtonVisible) {
+      {
+        IconButton(onClick = { navController.popBackStack() }) {
+          Icon(imageVector = Icons.Filled.ArrowBack, contentDescription = null)
+        }
+      }
+    } else {
+      null
+    }
   NewsAppTheme(
     useDarkTheme = isSystemInDarkTheme()
   ) {
     val barBackgroundColor = MaterialTheme.colors.background
     val onBarBackgroundColor = MaterialTheme.colors.onBackground
-    Scaffold(
-      topBar = {
-        TopAppBar(
-          title = {
-            Column {
-              Text(
-                text = "Today",
-                color = onBarBackgroundColor,
-                fontSize = 24.sp,
-              )
-              Text(
-                text = AppDateFormatter.getCurrentFormattedDate(),
-                fontSize = 14.sp,
-                color = onBarBackgroundColor.copy(
-                  alpha = 0.8f,
-                ),
-                modifier = Modifier.padding(horizontal = 4.dp)
-              )
-            }
-          },
-          backgroundColor = barBackgroundColor,
-          elevation = 0.dp,
-          modifier = Modifier
-            .height(72.dp)
-            .padding(0.dp)
-        )
+    Scaffold(topBar = {
+      TopAppBar(title = {
+        Column {
+          Text(
+            text = "Today",
+            color = onBarBackgroundColor,
+            fontSize = 24.sp,
+          )
+          Text(
+            text = AppDateFormatter.getCurrentFormattedDate(),
+            fontSize = 14.sp,
+            color = onBarBackgroundColor.copy(
+              alpha = 0.8f,
+            ),
+            modifier = Modifier.padding(horizontal = 4.dp)
+          )
+        }
       },
-      bottomBar = {
-        BottomAppBar(
-          elevation = 8.dp,
-          backgroundColor = barBackgroundColor,
+        backgroundColor = barBackgroundColor,
+        elevation = 0.dp,
+        navigationIcon = navigationIcon,
+        modifier = Modifier
+          .height(72.dp)
+          .padding(0.dp))
+    }, bottomBar = {
+      BottomAppBar(
+        elevation = 8.dp,
+        backgroundColor = barBackgroundColor,
+      ) {
+        BottomAppBarItem(
+          icon = Icons.Sharp.Home, appRoute = AppRoutes.Home, selectedState = selectedState
         ) {
-          BottomAppBarItem(
-            icon = Icons.Sharp.Home,
-            appRoute = AppRoutes.Home,
-            selectedState = selectedState
-          ) {
-            selectedState = AppRoutes.Home
-          }
-          BottomAppBarItem(
-            icon = Icons.Sharp.Search,
-            appRoute = AppRoutes.Search,
-            selectedState = selectedState
-          ) {
-            selectedState = AppRoutes.Search
-          }
-          BottomAppBarItem(
-            icon = Icons.Filled.Bookmark,
-            appRoute = AppRoutes.Saved,
-            selectedState = selectedState
-          ) {
-            selectedState = AppRoutes.Saved
-          }
-          BottomAppBarItem(
-            icon = Icons.Sharp.AccountCircle,
-            appRoute = AppRoutes.Account,
-            selectedState = selectedState
-          ) {
-            selectedState = AppRoutes.Account
-          }
+          selectedState = AppRoutes.Home
+        }
+        BottomAppBarItem(
+          icon = Icons.Sharp.Search, appRoute = AppRoutes.Search, selectedState = selectedState
+        ) {
+          selectedState = AppRoutes.Search
+        }
+        BottomAppBarItem(
+          icon = Icons.Filled.Bookmark, appRoute = AppRoutes.Saved, selectedState = selectedState
+        ) {
+          selectedState = AppRoutes.Saved
+        }
+        BottomAppBarItem(
+          icon = Icons.Sharp.AccountCircle,
+          appRoute = AppRoutes.Account,
+          selectedState = selectedState
+        ) {
+          selectedState = AppRoutes.Account
         }
       }
-    ) { contentPadding ->
+    }) { contentPadding ->
       Box(modifier = Modifier.padding(contentPadding)) {
-        val navController = rememberNavController()
         NavHost(navController = navController, startDestination = AppRoutes.Home.name) {
           composable(AppRoutes.Home.name) {
-            HomeScreen(
-              onNavigateToArticle = { itemId ->
-                navController.navigate("Article?itemId=$itemId")
-              }
-            )
+            HomeScreen(onNavigateToArticle = { itemId ->
+              navController.navigate("Article?itemId=$itemId")
+            })
           }
-          composable("Article?itemId={itemId}",
-            arguments = listOf(
-              navArgument("itemId") {
-                defaultValue = ""
-                type = NavType.StringType
-              }
-            )
-          ) { backStackEntry ->
+          composable("Article?itemId={itemId}", arguments = listOf(navArgument("itemId") {
+            defaultValue = ""
+            type = NavType.StringType
+          })) { backStackEntry ->
             val itemId = backStackEntry.arguments?.getString("itemId") ?: ""
             AppLogger.d("Navigation Item Parcelable $itemId")
             ArticleScreen(itemId)
@@ -139,10 +151,7 @@ fun NewsApp() {
 
 @Composable
 fun RowScope.BottomAppBarItem(
-  icon: ImageVector,
-  appRoute: AppRoutes,
-  selectedState: AppRoutes,
-  onClick: () -> Unit
+  icon: ImageVector, appRoute: AppRoutes, selectedState: AppRoutes, onClick: () -> Unit
 ) {
   BottomNavigationItem(
     icon = {

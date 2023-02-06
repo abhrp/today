@@ -8,12 +8,14 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.abhrp.today.android.article.R
 import com.abhrp.today.android.article.presentation.ArticleViewModel
 import com.abhrp.today.android.core.components.views.ErrorView
+import com.abhrp.today.android.core.components.views.NetworkImage
 import com.abhrp.today.android.core.components.views.ProgressLoader
 import com.abhrp.today.android.core.resource.ViewState.Empty
 import com.abhrp.today.android.core.resource.ViewState.Error
@@ -39,7 +41,9 @@ fun ArticleScreen(itemId: String) {
     }
     is Success -> {
       val articleView = viewState.data
-      Text(text = "Loaded")
+      if (articleView != null) {
+        ArticleLayout(data = articleView)
+      }
     }
     is Error -> {
       ErrorView(error = stringResource(id = R.string.failure_message, viewState.error.toString()))
