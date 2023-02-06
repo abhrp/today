@@ -1,6 +1,7 @@
 package com.abhrp.today.android.feed.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,12 +31,15 @@ import androidx.compose.ui.unit.dp
 import com.abhrp.today.android.core.components.utils.elapsedTime
 import com.abhrp.today.android.core.components.views.Divider
 import com.abhrp.today.android.core.components.views.NetworkImage
+import com.abhrp.today.android.core.entities.FeedNavigationItem
 import com.abhrp.today.common.entities.news_feed.NewsItem
 import kotlinx.datetime.Instant
 
 @Composable
-fun FeedItem(viewItem: NewsItem, isLast: Boolean) {
-  Column {
+fun FeedItem(viewItem: NewsItem, isLast: Boolean, onNavigateToArticle: (item: FeedNavigationItem) -> Unit) {
+  Column(modifier = Modifier.clickable {
+    onNavigateToArticle.invoke(FeedNavigationItem(viewItem.id))
+  }) {
     val current = LocalConfiguration.current
     val cardWidth = current.screenWidthDp.minus(16)
     val cardHeight = (cardWidth * 0.5).toInt()

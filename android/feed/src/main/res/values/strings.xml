@@ -3,5 +3,4 @@
     <string name="empty_message">Empty Feed</string>
     <string name="loading">Loading Feed</string>
     <string name="success_message">Success Loading items</string>
-    <string name="failure_message">Oh! Something went wrong. \n %1$s</string>
 </resources>

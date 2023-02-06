@@ -1,5 +1,6 @@
 package com.abhrp.today.android.ui
 
+import android.os.Bundle
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,9 +28,12 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.abhrp.today.android.article.ui.ArticleScreen
 import com.abhrp.today.android.core.components.theme.NewsAppTheme
+import com.abhrp.today.android.core.entities.FeedNavigationItem
 import com.abhrp.today.android.feed.ui.HomeScreen
 import com.abhrp.today.android.navigation.AppRoutes
+import com.abhrp.today.common.logging.AppLogger
 import com.abhrp.today.common.utils.AppDateFormatter
 
 @Composable
@@ -109,7 +113,20 @@ fun NewsApp() {
         val navController = rememberNavController()
         NavHost(navController = navController, startDestination = AppRoutes.Home.name) {
           composable(AppRoutes.Home.name) {
-            HomeScreen()
+            HomeScreen(
+              onNavigateToArticle = { item ->
+                AppLogger.d("Navigation Item $item")
+                navController.currentBackStackEntry?.arguments?.apply {
+                  putParcelable("item", item)
+                }
+                navController.navigate(AppRoutes.Article.name)
+              }
+            )
+          }
+          composable(AppRoutes.Article.name) { backStackEntry ->
+            val item = backStackEntry.arguments?.getParcelable<FeedNavigationItem>("item")
+            AppLogger.d("Navigation Item Parcelable $item")
+            ArticleScreen(item)
           }
         }
       }

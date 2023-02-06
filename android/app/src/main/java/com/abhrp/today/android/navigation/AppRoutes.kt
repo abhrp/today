@@ -5,5 +5,5 @@ enum class AppRoutes(name: String) {
   Search("Search"),
   Saved("Saved"),
   Account("Account"),
-  Details("Details"),
+  Article("Article"),
 }

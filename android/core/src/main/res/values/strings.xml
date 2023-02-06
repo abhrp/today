@@ -13,4 +13,5 @@
         <item quantity="other">%d hours ago</item>
     </plurals>
     <string name="day_ago">1 day ago</string>
+    <string name="failure_message">Oh! Something went wrong. \n %1$s</string>
 </resources>
