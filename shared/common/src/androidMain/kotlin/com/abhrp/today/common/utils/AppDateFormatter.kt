@@ -14,6 +14,11 @@ actual object AppDateFormatter {
     return formatter.format(Date.from(instant.toJavaInstant()))
   }
 
+  actual fun getFormattedDateTime(instant: Instant): String {
+    val formatter = SimpleDateFormat("dd MMM yyyy h:mm a", Locale.getDefault())
+    formatter.timeZone = TimeZone.getDefault()
+    return formatter.format(Date.from(instant.toJavaInstant()))
+  }
   actual fun getCurrentFormattedDate(): String =
     getFormattedDate(Clock.System.now())
 

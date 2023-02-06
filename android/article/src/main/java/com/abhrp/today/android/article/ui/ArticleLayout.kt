@@ -1,41 +1,106 @@
 package com.abhrp.today.android.article.ui
 
+import android.text.Spanned
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.MaterialTheme
+import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.abhrp.today.android.article.entities.ArticleView
-import com.abhrp.today.android.core.components.views.NetworkImage
+import com.abhrp.today.android.core.components.utils.elapsedTime
+import com.abhrp.today.android.core.components.views.DateView
+import com.abhrp.today.android.core.components.views.Divider
+import com.abhrp.today.android.core.components.views.NewsThumbnailWithTag
 
 @Composable
 fun ArticleLayout(data: ArticleView, modifier: Modifier = Modifier) {
-  Column {
-    val current = LocalConfiguration.current
-    val imageWidth = current.screenWidthDp
-    val imageHeight = (imageWidth * 0.5).toInt()
-    ArticleImage(url = data.headerImageUrl, width = imageWidth, height = imageHeight)
+  Column(modifier = modifier) {
+    DateView(
+      date = data.publishedDateTime,
+      color = MaterialTheme.colors.onSurface,
+      style = MaterialTheme.typography.subtitle2,
+      textAlign = TextAlign.Start,
+      modifier = Modifier.padding(all = 6.dp)
+    )
+    ArticleTitle(title = data.headline)
+    ArticleImage(viewItem = data)
+    ArticleByLine(byline = data.byline)
+    DateView(
+      date = "Last updated ${elapsedTime(instant = data.lastModifiedDateTime)}",
+      color = MaterialTheme.colors.onSurface,
+      textAlign = TextAlign.End,
+      style = MaterialTheme.typography.subtitle2,
+      modifier = Modifier.padding(all = 6.dp)
+    )
+    val dividerWidth = LocalConfiguration.current.screenWidthDp / 2
+    Divider(
+      thickness = 2.dp,
+      color = MaterialTheme.colors.secondary.copy(0.5f),
+      modifier = Modifier
+        .padding(top = 4.dp, bottom = 4.dp, start = 6.dp, end = 6.dp)
+        .width(dividerWidth.dp)
+        .align(Alignment.CenterHorizontally),
+    )
   }
 }
 
 @Composable
-fun ArticleImage(url: String, width: Int, height: Int, modifier: Modifier = Modifier) {
-  Column(
-    modifier = modifier
-      .width(width.dp)
-      .height(height.dp)
-  ) {
-    NetworkImage(
-      url = url,
-      contentScale = ContentScale.FillBounds,
-      modifier = Modifier
-        .fillMaxHeight()
-        .fillMaxWidth()
+fun ArticleImage(viewItem: ArticleView, modifier: Modifier = Modifier) {
+  val current = LocalConfiguration.current
+  val cardWidth = current.screenWidthDp
+  val cardHeight = (cardWidth * 0.6).toInt()
+  val tagWidth = cardWidth / 4
+  val tagHeight = 48
+  NewsThumbnailWithTag(
+    imageUrl = viewItem.headerImageUrl,
+    cardWidth = cardWidth,
+    cardHeight = cardHeight,
+    imageShape = RoundedCornerShape(0.dp),
+    showTag = true,
+    tagValue = viewItem.sectionName,
+    tagWidth = tagWidth,
+    tagHeight = tagHeight,
+    tagShape = RoundedCornerShape(
+      topStart = 0.dp,
+      topEnd = 0.dp,
+      bottomStart = 8.dp,
+      bottomEnd = 0.dp
+    ),
+    tagAlignment = Alignment.TopEnd,
+    modifier = modifier,
+  )
+}
+
+@Composable
+fun ArticleTitle(title: String, modifier: Modifier = Modifier) {
+  Row {
+    Text(
+      text = title,
+      style = MaterialTheme.typography.h5,
+      textAlign = TextAlign.Start,
+      color = MaterialTheme.colors.onBackground,
+      modifier = modifier.padding(all = 6.dp)
+    )
+  }
+}
+
+@Composable
+fun ArticleByLine(byline: String, modifier: Modifier = Modifier) {
+  Row {
+    Text(
+      text = byline,
+      style = MaterialTheme.typography.subtitle2,
+      textAlign = TextAlign.Start,
+      color = MaterialTheme.colors.onBackground,
+      modifier = modifier.padding(all = 6.dp)
     )
   }
 }

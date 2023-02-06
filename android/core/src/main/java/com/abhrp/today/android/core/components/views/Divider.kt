@@ -15,7 +15,6 @@ import androidx.compose.ui.unit.Dp
 fun Divider(thickness: Dp, color: Color, modifier: Modifier = Modifier) {
   Box(
     modifier = modifier
-      .fillMaxWidth()
       .height(thickness)
       .background(
         color = color

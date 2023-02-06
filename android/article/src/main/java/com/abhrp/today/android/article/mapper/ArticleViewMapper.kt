@@ -19,8 +19,8 @@ class ArticleViewMapper @Inject constructor() :
       headline = data.title,
       subtitle = getHtmlSpannable(data.subTitle),
       byline = data.byline,
-      publishedDateTime = AppDateFormatter.getFormattedDate(data.date),
-      lastModifiedDateTime = AppDateFormatter.getFormattedDate(data.lastModified),
+      publishedDateTime = AppDateFormatter.getFormattedDateTime(data.date),
+      lastModifiedDateTime = data.lastModified,
       body = getHtmlSpannable(data.body),
       sectionName = data.sectionName,
     )
