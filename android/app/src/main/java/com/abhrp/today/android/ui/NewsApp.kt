@@ -1,6 +1,5 @@
 package com.abhrp.today.android.ui
 
-import android.os.Bundle
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,12 +24,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.abhrp.today.android.article.ui.ArticleScreen
 import com.abhrp.today.android.core.components.theme.NewsAppTheme
-import com.abhrp.today.android.core.entities.FeedNavigationItem
 import com.abhrp.today.android.feed.ui.HomeScreen
 import com.abhrp.today.android.navigation.AppRoutes
 import com.abhrp.today.common.logging.AppLogger
@@ -114,19 +114,22 @@ fun NewsApp() {
         NavHost(navController = navController, startDestination = AppRoutes.Home.name) {
           composable(AppRoutes.Home.name) {
             HomeScreen(
-              onNavigateToArticle = { item ->
-                AppLogger.d("Navigation Item $item")
-                navController.currentBackStackEntry?.arguments?.apply {
-                  putParcelable("item", item)
-                }
-                navController.navigate(AppRoutes.Article.name)
+              onNavigateToArticle = { itemId ->
+                navController.navigate("Article?itemId=$itemId")
               }
             )
           }
-          composable(AppRoutes.Article.name) { backStackEntry ->
-            val item = backStackEntry.arguments?.getParcelable<FeedNavigationItem>("item")
-            AppLogger.d("Navigation Item Parcelable $item")
-            ArticleScreen(item)
+          composable("Article?itemId={itemId}",
+            arguments = listOf(
+              navArgument("itemId") {
+                defaultValue = ""
+                type = NavType.StringType
+              }
+            )
+          ) { backStackEntry ->
+            val itemId = backStackEntry.arguments?.getString("itemId") ?: ""
+            AppLogger.d("Navigation Item Parcelable $itemId")
+            ArticleScreen(itemId)
           }
         }
       }

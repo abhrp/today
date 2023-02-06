@@ -8,8 +8,12 @@ import com.abhrp.today.data.store.article.ArticleRemote
 import com.abhrp.today.domain.repository.ArticleRepository
 import com.abhrp.today.domain.usecase.get_article.GetArticleUseCase
 import com.abhrp.today.domain.usecase.get_article.GetArticleUseCaseImpl
+import com.abhrp.today.domain.usecase.get_article.GetNewsItemFromCacheUseCase
+import com.abhrp.today.domain.usecase.get_article.GetNewsItemFromCacheUseCaseImpl
 import com.abhrp.today.main.interactors.get_article.GetArticleInteractor
 import com.abhrp.today.main.interactors.get_article.GetArticleInteractorImpl
+import com.abhrp.today.main.interactors.get_article.GetNewsItemFromCacheInteractor
+import com.abhrp.today.main.interactors.get_article.GetNewsItemFromCacheInteractorImpl
 import com.abhrp.today.remote.config.NetworkInteractor
 import com.abhrp.today.remote.impl.article.ArticleRemoteImpl
 import dagger.Module
@@ -46,4 +50,14 @@ internal object ArticleModule {
   @Reusable
   fun provideGetArticleInteractor(getArticleUseCase: GetArticleUseCase): GetArticleInteractor =
     GetArticleInteractorImpl(getArticleUseCase = getArticleUseCase)
+
+  @Provides
+  @Reusable
+  fun providesGetNewsItemFromCacheUseCase(articleRepository: ArticleRepository): GetNewsItemFromCacheUseCase =
+    GetNewsItemFromCacheUseCaseImpl(articleRepository)
+
+  @Provides
+  @Reusable
+  fun providesGetNewsItemFromCacheInteractor(getNewsItemFromCacheUseCase: GetNewsItemFromCacheUseCase): GetNewsItemFromCacheInteractor =
+    GetNewsItemFromCacheInteractorImpl(getNewsItemFromCacheUseCase)
 }

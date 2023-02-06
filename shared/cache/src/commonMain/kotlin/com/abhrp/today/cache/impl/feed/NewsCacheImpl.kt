@@ -27,6 +27,10 @@ class NewsCacheImpl(database: Database) : NewsCache {
   override suspend fun getAllNewsItem(): List<NewsItem> =
     query.selectAllNewsItem(::mapAllNewsItems).executeAsList()
 
+  override suspend fun removeAllNewsItems() {
+    query.removeAllNewsItem()
+  }
+
   private fun mapAllNewsItems(
     itemId: String,
     id: String,

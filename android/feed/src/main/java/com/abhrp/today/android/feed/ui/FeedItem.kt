@@ -31,14 +31,13 @@ import androidx.compose.ui.unit.dp
 import com.abhrp.today.android.core.components.utils.elapsedTime
 import com.abhrp.today.android.core.components.views.Divider
 import com.abhrp.today.android.core.components.views.NetworkImage
-import com.abhrp.today.android.core.entities.FeedNavigationItem
 import com.abhrp.today.common.entities.news_feed.NewsItem
 import kotlinx.datetime.Instant
 
 @Composable
-fun FeedItem(viewItem: NewsItem, isLast: Boolean, onNavigateToArticle: (item: FeedNavigationItem) -> Unit) {
+fun FeedItem(viewItem: NewsItem, isLast: Boolean, onNavigateToArticle: (itemId: String) -> Unit) {
   Column(modifier = Modifier.clickable {
-    onNavigateToArticle.invoke(FeedNavigationItem(viewItem.id))
+    onNavigateToArticle.invoke(viewItem.itemId)
   }) {
     val current = LocalConfiguration.current
     val cardWidth = current.screenWidthDp.minus(16)

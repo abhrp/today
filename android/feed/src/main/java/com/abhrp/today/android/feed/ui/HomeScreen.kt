@@ -11,14 +11,12 @@ import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.abhrp.today.android.core.components.views.ErrorView
 import com.abhrp.today.android.core.components.views.ProgressLoader
-import com.abhrp.today.android.core.entities.FeedNavigationItem
 import com.abhrp.today.android.feed.R
 import com.abhrp.today.android.feed.presentation.FeedViewModel
-import com.abhrp.today.common.entities.news_feed.NewsItem
 
 @Composable
 fun HomeScreen(
-  onNavigateToArticle: (item: FeedNavigationItem) -> Unit
+  onNavigateToArticle: (itemId: String) -> Unit
 ) {
   val viewModel = hiltViewModel<FeedViewModel>()
   val items = viewModel.newsItems.collectAsLazyPagingItems()
