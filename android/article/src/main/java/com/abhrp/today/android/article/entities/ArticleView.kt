@@ -6,10 +6,10 @@ import kotlinx.datetime.Instant
 data class ArticleView(
   val headerImageUrl: String,
   val headline: String,
-  val subtitle: Spanned,
+  val subtitle: String,
   val byline: String,
   val publishedDateTime: String,
   val lastModifiedDateTime: Instant,
-  val body: Spanned,
+  val body: String,
   val sectionName: String,
 )

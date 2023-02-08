@@ -1,28 +1,37 @@
 package com.abhrp.today.android.article.ui
 
-import android.text.Spanned
+import android.net.Uri
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.abhrp.today.android.article.entities.ArticleView
 import com.abhrp.today.android.core.components.utils.elapsedTime
 import com.abhrp.today.android.core.components.views.DateView
 import com.abhrp.today.android.core.components.views.Divider
 import com.abhrp.today.android.core.components.views.NewsThumbnailWithTag
+import com.abhrp.today.common.logging.AppLogger
+import com.ireward.htmlcompose.HtmlText
 
 @Composable
 fun ArticleLayout(data: ArticleView, modifier: Modifier = Modifier) {
-  Column(modifier = modifier) {
+  Column(modifier = modifier
+    .verticalScroll(rememberScrollState())
+  ) {
     DateView(
       date = data.publishedDateTime,
       color = MaterialTheme.colors.onSurface,
@@ -48,6 +57,27 @@ fun ArticleLayout(data: ArticleView, modifier: Modifier = Modifier) {
         .padding(top = 4.dp, bottom = 4.dp, start = 6.dp, end = 6.dp)
         .width(dividerWidth.dp)
         .align(Alignment.CenterHorizontally),
+    )
+    HtmlText(
+      text = data.body,
+      linkClicked = {
+        val uri = Uri.parse(it)
+        AppLogger.d(uri.host.toString())
+        AppLogger.d(uri.path.toString())
+      },
+      style = TextStyle(
+        color = MaterialTheme.colors.onBackground,
+        fontWeight = FontWeight.Normal,
+        fontSize = 18.sp,
+        letterSpacing = 0.5.sp,
+      ),
+      modifier = Modifier
+        .padding(
+          top = 12.dp,
+          start = 6.dp,
+          end = 6.dp,
+          bottom = 8.dp
+        )
     )
   }
 }

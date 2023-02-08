@@ -79,6 +79,7 @@ dependencies {
   implementation(Deps.Compose.navigation)
   implementation(Deps.Compose.hiltNavigation)
   implementation(Deps.Compose.paging)
+  implementation(Deps.Tools.htmlText)
 
   implementation(Deps.Tools.datetime)
 

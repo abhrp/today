@@ -17,15 +17,13 @@ class ArticleViewMapper @Inject constructor() :
     val articleView =  ArticleView(
       headerImageUrl = data.imageUrl,
       headline = data.title,
-      subtitle = getHtmlSpannable(data.subTitle),
+      subtitle = data.subTitle,
       byline = data.byline,
       publishedDateTime = AppDateFormatter.getFormattedDateTime(data.date),
       lastModifiedDateTime = data.lastModified,
-      body = getHtmlSpannable(data.body),
+      body = data.body,
       sectionName = data.sectionName,
     )
     return ViewState.Success(articleView)
   }
-
-  private fun getHtmlSpannable(text: String) = HtmlCompat.fromHtml(text, FROM_HTML_MODE_COMPACT)
 }
