@@ -22,3 +22,26 @@ SELECT * FROM NewsItem;
 
 selectNewsItem:
 SELECT * FROM NewsItem WHERE itemId=:itemId;
+
+CREATE TABLE Article(
+id TEXT PRIMARY KEY NOT NULL,
+type TEXT NOT NULL,
+title TEXT NOT NULL,
+subTitle TEXT NOT NULL,
+byline TEXT NOT NULL,
+body TEXT NOT NULL,
+bodyText TEXT NOT NULL,
+date TEXT NOT NULL,
+lastModified TEXT NOT NULL,
+imageUrl TEXT NOT NULL,
+publication TEXT NOT NULL,
+sectionName TEXT NOT NULL,
+sectionId TEXT NOT NULL
+);
+
+insertArticle:
+INSERT INTO Article(id, type, title, subTitle, byline, body, bodyText, date, lastModified, imageUrl, publication, sectionName, sectionId)
+VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+selectArticle:
+SELECT * FROM Article WHERE id=:id;

@@ -1,6 +1,7 @@
 package com.abhrp.today.cache.impl.article
 
 import com.abhrp.today.cache.Database
+import com.abhrp.today.common.entities.aritcle.ArticleResponse
 import com.abhrp.today.common.entities.news_feed.NewsItem
 import com.abhrp.today.data.store.article.ArticleCache
 import kotlinx.datetime.Instant
@@ -12,6 +13,57 @@ class ArticleCacheImpl(database: Database) : ArticleCache {
     return query.selectNewsItem(itemId = itemId, mapper = ::mapNewsItem).executeAsOne()
   }
 
+  override suspend fun saveArticle(articleResponse: ArticleResponse) {
+    query.insertArticle(
+      id = articleResponse.id,
+      type = articleResponse.type,
+      title = articleResponse.title,
+      subTitle = articleResponse.subTitle,
+      byline = articleResponse.byline,
+      body = articleResponse.body,
+      bodyText = articleResponse.bodyText,
+      date = articleResponse.date.toString(),
+      lastModified = articleResponse.lastModified.toString(),
+      imageUrl = articleResponse.imageUrl,
+      publication = articleResponse.publication,
+      sectionName = articleResponse.sectionName,
+      sectionId = articleResponse.sectionId,
+    )
+  }
+
+  override suspend fun getArticle(id: String): ArticleResponse? {
+      return query.selectArticle(id, mapper = ::mapArticle).executeAsOneOrNull()
+  }
+
+  private fun mapArticle(
+    id: String,
+    type: String,
+    title: String,
+    subTitle: String,
+    byline: String,
+    body: String,
+    bodyText: String,
+    date: String,
+    lastModified: String,
+    imageUrl: String,
+    publication: String,
+    sectionName: String,
+    sectionId: String
+  ) = ArticleResponse(
+    id = id,
+    type = type,
+    title = title,
+    subTitle = subTitle,
+    byline = byline,
+    body = body,
+    bodyText = bodyText,
+    date = Instant.parse(date),
+    lastModified = Instant.parse(lastModified),
+    imageUrl = imageUrl,
+    publication  = publication,
+    sectionName = sectionName,
+    sectionId = sectionId,
+  )
   private fun mapNewsItem(
     itemId: String,
     id: String,

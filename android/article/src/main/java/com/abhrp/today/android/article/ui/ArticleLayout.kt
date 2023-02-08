@@ -139,7 +139,7 @@ fun ArticleByLine(byline: String, modifier: Modifier = Modifier) {
 private fun handleNavigation(navHostController: NavHostController, link: String) {
   val uri = Uri.parse(link)
   val host = uri.host
-  val path = uri.path
+  val path = uri.path?.removePrefix("/")
   if (host == "www.theguardian.com" && !path.isNullOrBlank()) {
     navHostController.navigate("Article?articleId=$path")
   }
