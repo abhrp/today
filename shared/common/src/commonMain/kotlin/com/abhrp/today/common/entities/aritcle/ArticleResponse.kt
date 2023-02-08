@@ -19,6 +19,8 @@ data class ArticleResponse(
   val byline: String,
   @SerialName("body")
   val body: String,
+  @SerialName("bodyText")
+  val bodyText: String,
   @SerialName("publicationDate")
   @Serializable(with = InstantIso8601Serializer::class)
   val date: Instant,
