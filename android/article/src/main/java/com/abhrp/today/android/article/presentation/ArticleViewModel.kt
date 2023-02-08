@@ -17,12 +17,12 @@ class ArticleViewModel @Inject constructor(
   private val getNewsItemFromCacheInteractor: GetNewsItemFromCacheInteractor,
   private val articleViewMapper: ArticleViewMapper,
 ) : ViewModel() {
-  fun fetchArticle(itemId: String): Flow<ViewState<ArticleView>> = flow {
+  fun fetchArticle(itemId: String? = null, articleId: String? = null): Flow<ViewState<ArticleView>> = flow {
     emit(ViewState.Loading())
-    if (itemId.isBlank()) {
+    if (itemId.isNullOrBlank() && articleId.isNullOrBlank()) {
       emit(ViewState.Error("id cannot be null"))
     } else {
-      val id = getNewsItemFromCacheInteractor.getNewsItem(itemId).id
+      val id = articleId ?: getNewsItemFromCacheInteractor.getNewsItem(itemId!!).id
       val response = getArticleInteractor.execute(id)
       if (response.error != null) {
         emit(ViewState.Error(response.error))

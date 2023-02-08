@@ -135,13 +135,13 @@ fun NewsApp() {
               navController.navigate("Article?itemId=$itemId")
             })
           }
-          composable("Article?itemId={itemId}", arguments = listOf(navArgument("itemId") {
+          composable("Article?itemId={itemId}&articleId={articleId}", arguments = listOf(navArgument("itemId") {
             defaultValue = ""
             type = NavType.StringType
           })) { backStackEntry ->
-            val itemId = backStackEntry.arguments?.getString("itemId") ?: ""
-            AppLogger.d("Navigation Item Parcelable $itemId")
-            ArticleScreen(itemId)
+            val itemId = backStackEntry.arguments?.getString("itemId")
+            val articleId = backStackEntry.arguments?.getString("articleId")
+            ArticleScreen(navController, itemId, articleId)
           }
         }
       }

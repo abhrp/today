@@ -20,6 +20,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.text.HtmlCompat
+import androidx.navigation.NavHostController
 import com.abhrp.today.android.article.entities.ArticleView
 import com.abhrp.today.android.core.components.utils.elapsedTime
 import com.abhrp.today.android.core.components.views.DateView
@@ -29,7 +30,7 @@ import com.abhrp.today.common.logging.AppLogger
 import com.ireward.htmlcompose.HtmlText
 
 @Composable
-fun ArticleLayout(data: ArticleView, modifier: Modifier = Modifier) {
+fun ArticleLayout(navHostController: NavHostController, data: ArticleView, modifier: Modifier = Modifier) {
   Column(modifier = modifier
     .verticalScroll(rememberScrollState())
   ) {
@@ -63,9 +64,7 @@ fun ArticleLayout(data: ArticleView, modifier: Modifier = Modifier) {
       text = data.body,
       flags = HtmlCompat.FROM_HTML_MODE_LEGACY,
       linkClicked = {
-        val uri = Uri.parse(it)
-        AppLogger.d(uri.host.toString())
-        AppLogger.d(uri.path.toString())
+        handleNavigation(navHostController = navHostController, link = it)
       },
       style = TextStyle(
         color = MaterialTheme.colors.onBackground,
@@ -134,5 +133,14 @@ fun ArticleByLine(byline: String, modifier: Modifier = Modifier) {
       color = MaterialTheme.colors.onBackground,
       modifier = modifier.padding(all = 6.dp)
     )
+  }
+}
+
+private fun handleNavigation(navHostController: NavHostController, link: String) {
+  val uri = Uri.parse(link)
+  val host = uri.host
+  val path = uri.path
+  if (host == "www.theguardian.com" && !path.isNullOrBlank()) {
+    navHostController.navigate("Article?articleId=$path")
   }
 }
