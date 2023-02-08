@@ -19,6 +19,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.text.HtmlCompat
 import com.abhrp.today.android.article.entities.ArticleView
 import com.abhrp.today.android.core.components.utils.elapsedTime
 import com.abhrp.today.android.core.components.views.DateView
@@ -60,6 +61,7 @@ fun ArticleLayout(data: ArticleView, modifier: Modifier = Modifier) {
     )
     HtmlText(
       text = data.body,
+      flags = HtmlCompat.FROM_HTML_MODE_LEGACY,
       linkClicked = {
         val uri = Uri.parse(it)
         AppLogger.d(uri.host.toString())
