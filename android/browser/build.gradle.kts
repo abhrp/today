@@ -1,0 +1,81 @@
+import Versions.composeVersion
+
+plugins {
+  id("com.android.library")
+  id("org.jetbrains.kotlin.android")
+  kotlin("kapt")
+  id("dagger.hilt.android.plugin")
+  id("kotlin-parcelize")
+}
+
+android {
+  compileSdk = AppConfig.compileSdk
+  buildToolsVersion = AppConfig.buildToolsVersion
+
+  defaultConfig {
+    minSdk = AppConfig.minSdk
+    targetSdk = AppConfig.targetSdk
+
+    testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    consumerProguardFiles("consumer-rules.pro")
+  }
+
+  buildTypes {
+    release {
+      isMinifyEnabled = true
+      proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+    }
+  }
+
+  kotlinOptions {
+    jvmTarget = JavaVersion.VERSION_11.toString()
+    freeCompilerArgs = listOf(
+      "-opt-in=kotlin.RequiresOptIn"
+    )
+  }
+
+  buildFeatures {
+    compose = true
+  }
+
+  composeOptions {
+    kotlinCompilerExtensionVersion = composeVersion
+  }
+
+  compileOptions {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+  }
+
+  kapt {
+    correctErrorTypes = true
+  }
+}
+
+dependencies {
+  implementation(project(":shared:common"))
+  implementation(project(":android:core"))
+
+  implementation(Deps.javaxInject)
+  implementation(Deps.Coroutines.android)
+
+  implementation(Deps.Compose.ui)
+  implementation(Deps.Compose.uiToolingPreview)
+  implementation(Deps.Compose.foundation)
+  implementation(Deps.Compose.material)
+  implementation(Deps.Compose.materialIconsCore)
+  implementation(Deps.Compose.materialIconsExt)
+  implementation(Deps.Compose.googleFonts)
+  implementation(Deps.Compose.compiler)
+  implementation(Deps.Compose.runtime)
+  implementation(Deps.Compose.coil)
+
+  implementation(Deps.DaggerHilt.android)
+  kapt(Deps.DaggerHilt.compiler)
+
+  implementation(Deps.Tools.datetime)
+
+  implementation(Deps.Accompanist.systemUiController)
+
+  debugImplementation(Deps.Compose.uiTooling)
+}
