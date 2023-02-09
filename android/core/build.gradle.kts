@@ -67,6 +67,7 @@ dependencies {
   implementation(Deps.Compose.googleFonts)
   implementation(Deps.Compose.compiler)
   implementation(Deps.Compose.runtime)
+  implementation(Deps.Compose.navigation)
   implementation(Deps.Compose.coil)
 
   implementation(Deps.DaggerHilt.android)

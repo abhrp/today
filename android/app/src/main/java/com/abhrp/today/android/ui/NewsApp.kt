@@ -32,23 +32,26 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
 import com.abhrp.today.android.article.ui.ArticleScreen
 import com.abhrp.today.android.browser.BrowserView
 import com.abhrp.today.android.core.components.theme.NewsAppTheme
+import com.abhrp.today.android.core.navigation.AppRoutes.ACCOUNT
+import com.abhrp.today.android.core.navigation.AppRoutes.ARTICLE
+import com.abhrp.today.android.core.navigation.AppRoutes.BROWSER
+import com.abhrp.today.android.core.navigation.AppRoutes.HOME
+import com.abhrp.today.android.core.navigation.AppRoutes.SAVED
+import com.abhrp.today.android.core.navigation.AppRoutes.SEARCH
+import com.abhrp.today.android.core.navigation.NavParams
 import com.abhrp.today.android.feed.ui.HomeScreen
-import com.abhrp.today.android.navigation.AppRoutes
-import com.abhrp.today.common.logging.AppLogger
 import com.abhrp.today.common.utils.AppDateFormatter
 
 @Composable
 fun NewsApp() {
   var selectedState = remember {
-    AppRoutes.Home
+    HOME
   }
   val navController: NavHostController = rememberNavController()
   var isBackButtonVisible by remember { mutableStateOf(false) }
@@ -106,43 +109,41 @@ fun NewsApp() {
         backgroundColor = barBackgroundColor,
       ) {
         BottomAppBarItem(
-          icon = Icons.Sharp.Home, appRoute = AppRoutes.Home, selectedState = selectedState
+          icon = Icons.Sharp.Home, appRoute = HOME, selectedState = selectedState
         ) {
-          selectedState = AppRoutes.Home
+          selectedState = HOME
         }
         BottomAppBarItem(
-          icon = Icons.Sharp.Search, appRoute = AppRoutes.Search, selectedState = selectedState
+          icon = Icons.Sharp.Search, appRoute = SEARCH, selectedState = selectedState
         ) {
-          selectedState = AppRoutes.Search
+          selectedState = SEARCH
         }
         BottomAppBarItem(
-          icon = Icons.Filled.Bookmark, appRoute = AppRoutes.Saved, selectedState = selectedState
+          icon = Icons.Filled.Bookmark, appRoute = SAVED, selectedState = selectedState
         ) {
-          selectedState = AppRoutes.Saved
+          selectedState = SAVED
         }
         BottomAppBarItem(
           icon = Icons.Sharp.AccountCircle,
-          appRoute = AppRoutes.Account,
+          appRoute = ACCOUNT,
           selectedState = selectedState
         ) {
-          selectedState = AppRoutes.Account
+          selectedState = ACCOUNT
         }
       }
     }) { contentPadding ->
       Box(modifier = Modifier.padding(contentPadding)) {
-        NavHost(navController = navController, startDestination = AppRoutes.Home.name) {
-          composable(AppRoutes.Home.name) {
-            HomeScreen(onNavigateToArticle = { itemId ->
-              navController.navigate("Article?itemId=$itemId")
-            })
+        NavHost(navController = navController, startDestination = HOME) {
+          composable(HOME) {
+            HomeScreen(navController)
           }
-          composable("Article?itemId={itemId}&articleId={articleId}") { backStackEntry ->
-            val itemId = backStackEntry.arguments?.getString("itemId")
-            val articleId = backStackEntry.arguments?.getString("articleId")
+          composable(ARTICLE) { backStackEntry ->
+            val itemId = backStackEntry.arguments?.getString(NavParams.ITEM_ID)
+            val articleId = backStackEntry.arguments?.getString(NavParams.ARTICLE_ID)
             ArticleScreen(navController, itemId, articleId)
           }
-          composable("Browser?url={url}") { backStackEntry ->
-            val url = backStackEntry.arguments?.getString("url")
+          composable(BROWSER) { backStackEntry ->
+            val url = backStackEntry.arguments?.getString(NavParams.URL)
             if (url != null) {
               BrowserView(navHostController = navController, url = url)
             }
@@ -155,11 +156,11 @@ fun NewsApp() {
 
 @Composable
 fun RowScope.BottomAppBarItem(
-  icon: ImageVector, appRoute: AppRoutes, selectedState: AppRoutes, onClick: () -> Unit
+  icon: ImageVector, appRoute: String, selectedState: String, onClick: () -> Unit
 ) {
   BottomNavigationItem(
     icon = {
-      Icon(icon, appRoute.name)
+      Icon(icon, appRoute)
     },
     selectedContentColor = MaterialTheme.colors.onBackground,
     unselectedContentColor = MaterialTheme.colors.onBackground.copy(alpha = 0.4f),
