@@ -142,5 +142,7 @@ private fun handleNavigation(navHostController: NavHostController, link: String)
   val path = uri.path?.removePrefix("/")
   if (host == "www.theguardian.com" && !path.isNullOrBlank()) {
     navHostController.navigate("Article?articleId=$path")
+  } else {
+    navHostController.navigate("Browser?url=$link")
   }
 }

@@ -38,6 +38,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.abhrp.today.android.article.ui.ArticleScreen
+import com.abhrp.today.android.browser.BrowserView
 import com.abhrp.today.android.core.components.theme.NewsAppTheme
 import com.abhrp.today.android.feed.ui.HomeScreen
 import com.abhrp.today.android.navigation.AppRoutes
@@ -135,13 +136,16 @@ fun NewsApp() {
               navController.navigate("Article?itemId=$itemId")
             })
           }
-          composable("Article?itemId={itemId}&articleId={articleId}", arguments = listOf(navArgument("itemId") {
-            defaultValue = ""
-            type = NavType.StringType
-          })) { backStackEntry ->
+          composable("Article?itemId={itemId}&articleId={articleId}") { backStackEntry ->
             val itemId = backStackEntry.arguments?.getString("itemId")
             val articleId = backStackEntry.arguments?.getString("articleId")
             ArticleScreen(navController, itemId, articleId)
+          }
+          composable("Browser?url={url}") { backStackEntry ->
+            val url = backStackEntry.arguments?.getString("url")
+            if (url != null) {
+              BrowserView(navHostController = navController, url = url)
+            }
           }
         }
       }

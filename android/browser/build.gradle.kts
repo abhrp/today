@@ -69,6 +69,7 @@ dependencies {
   implementation(Deps.Compose.compiler)
   implementation(Deps.Compose.runtime)
   implementation(Deps.Compose.coil)
+  implementation(Deps.Compose.navigation)
 
   implementation(Deps.DaggerHilt.android)
   kapt(Deps.DaggerHilt.compiler)
