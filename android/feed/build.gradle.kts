@@ -1,10 +1,16 @@
-import Versions.composeVersion
+import Versions.composeCompilerVersion
 
 plugins {
   id("com.android.library")
   id("kotlin-android")
   kotlin("kapt")
   id("dagger.hilt.android.plugin")
+}
+
+kotlin {
+  jvmToolchain {
+    languageVersion.set(JavaLanguageVersion.of("11"))
+  }
 }
 
 android {
@@ -35,7 +41,7 @@ android {
   }
 
   composeOptions {
-    kotlinCompilerExtensionVersion = composeVersion
+    kotlinCompilerExtensionVersion = composeCompilerVersion
   }
 
   kotlinOptions {

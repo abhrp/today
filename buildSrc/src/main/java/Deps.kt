@@ -2,14 +2,29 @@ import PluginVersions.daggerHiltVersion
 import PluginVersions.sqlDelightVersion
 import Versions.accompanistVersion
 import Versions.androidLifecycleVersion
+import Versions.appCompatVersion
+import Versions.composeActiviyVersion
+import Versions.composeCoilVersion
+import Versions.composeCompilerVersion
+import Versions.composeHiltNavigationVersion
+import Versions.composeMaterialVersion
+import Versions.composeNavigationVersion
+import Versions.composeRuntimeVersion
+import Versions.composeUiGoogleFonts
+import Versions.composeUiVersion
 import Versions.composeVersion
+import Versions.coreKtxVersion
 import Versions.coroutinesVersion
 import Versions.dateTimeVersion
+import Versions.firebaseBOMVersion
 import Versions.flipperVersion
+import Versions.jUnitEspressoCore
+import Versions.jUnitExtVersion
 import Versions.kodeInVersion
 import Versions.kotlinSerializationVersion
 import Versions.ktorVersion
 import Versions.loggingLibVersion
+import Versions.pagingComposeVersion
 import Versions.soloaderVersion
 
 object Deps {
@@ -52,8 +67,8 @@ object Deps {
   }
 
   object AndroidX {
-    val coreKtx by lazy { "androidx.core:core-ktx:1.8.0" }
-    val appCompat by lazy { "androidx.appcompat:appcompat:1.4.2" }
+    val coreKtx by lazy { "androidx.core:core-ktx:$coreKtxVersion" }
+    val appCompat by lazy { "androidx.appcompat:appcompat:$appCompatVersion" }
   }
 
   object Lifecycle {
@@ -72,21 +87,21 @@ object Deps {
   }
 
   object Compose {
-    val ui by lazy { "androidx.compose.ui:ui:$composeVersion" }
-    val uiTooling by lazy { "androidx.compose.ui:ui-tooling:$composeVersion" }
+    val ui by lazy { "androidx.compose.ui:ui:$composeUiVersion" }
+    val uiTooling by lazy { "androidx.compose.ui:ui-tooling:$composeUiVersion" }
     val foundation by lazy { "androidx.compose.foundation:foundation:$composeVersion" }
-    val material by lazy { "androidx.compose.material:material:$composeVersion" }
-    val materialIconsCore by lazy { "androidx.compose.material:material-icons-core:$composeVersion" }
-    val materialIconsExt by lazy { "androidx.compose.material:material-icons-extended:$composeVersion" }
-    val uiToolingPreview by lazy { "androidx.compose.ui:ui-tooling-preview:$composeVersion" }
-    val compiler by lazy { "androidx.compose.compiler:compiler:$composeVersion" }
-    val runtime by lazy { "androidx.compose.runtime:runtime:$composeVersion" }
-    val activity by lazy { "androidx.activity:activity-compose:1.4.0" }
-    val navigation by lazy { "androidx.navigation:navigation-compose:2.4.2" }
-    val hiltNavigation by lazy { "androidx.hilt:hilt-navigation-compose:1.0.0" }
-    val googleFonts by lazy { "androidx.compose.ui:ui-text-google-fonts:$composeVersion" }
-    val coil by lazy { "io.coil-kt:coil-compose:2.1.0" }
-    val paging by lazy { "androidx.paging:paging-compose:1.0.0-alpha15" }
+    val material by lazy { "androidx.compose.material:material:$composeMaterialVersion" }
+    val materialIconsCore by lazy { "androidx.compose.material:material-icons-core:$composeMaterialVersion" }
+    val materialIconsExt by lazy { "androidx.compose.material:material-icons-extended:$composeMaterialVersion" }
+    val uiToolingPreview by lazy { "androidx.compose.ui:ui-tooling-preview:$composeUiVersion" }
+    val compiler by lazy { "androidx.compose.compiler:compiler:$composeCompilerVersion" }
+    val runtime by lazy { "androidx.compose.runtime:runtime:$composeRuntimeVersion" }
+    val activity by lazy { "androidx.activity:activity-compose:$composeActiviyVersion" }
+    val navigation by lazy { "androidx.navigation:navigation-compose:$composeNavigationVersion" }
+    val hiltNavigation by lazy { "androidx.hilt:hilt-navigation-compose:$composeHiltNavigationVersion" }
+    val googleFonts by lazy { "androidx.compose.ui:ui-text-google-fonts:$composeUiGoogleFonts" }
+    val coil by lazy { "io.coil-kt:coil-compose:$composeCoilVersion" }
+    val paging by lazy { "androidx.paging:paging-compose:$pagingComposeVersion" }
   }
 
   object Accompanist {
@@ -98,13 +113,13 @@ object Deps {
   }
 
   object AndroidTest {
-    val junit by lazy { "androidx.test.ext:junit:1.1.3" }
+    val junit by lazy { "androidx.test.ext:junit:$jUnitExtVersion" }
     val composeUITest by lazy { "androidx.compose.ui:ui-test-junit4:$composeVersion" }
-    val espressoCore by lazy { "androidx.test.espresso:espresso-core:3.4.0" }
+    val espressoCore by lazy { "androidx.test.espresso:espresso-core:$jUnitEspressoCore" }
   }
 
   object Firebase {
-    val bom by lazy { "com.google.firebase:firebase-bom:30.1.0" }
+    val bom by lazy { "com.google.firebase:firebase-bom:$firebaseBOMVersion" }
   }
 
 }

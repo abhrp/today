@@ -1,4 +1,4 @@
-import Versions.composeVersion
+import Versions.composeCompilerVersion
 
 plugins {
   id("com.android.library")
@@ -6,6 +6,12 @@ plugins {
   kotlin("kapt")
   id("dagger.hilt.android.plugin")
   id("kotlin-parcelize")
+}
+
+kotlin {
+  jvmToolchain {
+    languageVersion.set(JavaLanguageVersion.of("11"))
+  }
 }
 
 android {
@@ -39,7 +45,7 @@ android {
   }
 
   composeOptions {
-    kotlinCompilerExtensionVersion = composeVersion
+    kotlinCompilerExtensionVersion = composeCompilerVersion
   }
 
   compileOptions {
