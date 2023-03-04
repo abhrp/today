@@ -28,6 +28,7 @@ kotlin {
         implementation(project(":shared:data"))
 
         implementation(Deps.kotlinSerialization)
+        implementation(Deps.Coroutines.core)
         implementation(Deps.Tools.datetime)
         implementation(Deps.Sql.runtime)
       }

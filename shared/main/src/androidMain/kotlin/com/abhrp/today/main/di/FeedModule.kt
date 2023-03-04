@@ -18,7 +18,7 @@ import dagger.Reusable
 import dagger.hilt.InstallIn
 import dagger.hilt.android.components.ViewModelComponent
 
-@Module
+@Module(includes = [SavedArticlesModule::class])
 @InstallIn(ViewModelComponent::class)
 internal object FeedModule {
 

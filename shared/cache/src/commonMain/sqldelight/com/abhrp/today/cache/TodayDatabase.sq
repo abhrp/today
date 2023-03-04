@@ -45,3 +45,16 @@ VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
 
 selectArticle:
 SELECT * FROM Article WHERE id=:id;
+
+CREATE TABLE SAVEDARTICLE(
+id TEXT PRIMARY KEY NOT NULL
+);
+
+insertSavedArticle:
+INSERT INTO SAVEDARTICLE(id) VALUES (?);
+
+selectAllSavedArticle:
+SELECT * FROM SAVEDARTICLE;
+
+selectSavedArticle:
+SELECT * FROM SAVEDARTICLE WHERE id=:id;
