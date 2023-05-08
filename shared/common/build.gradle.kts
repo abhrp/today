@@ -67,13 +67,6 @@ android {
   sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
   namespace = "com.abhrp.today.common"
   
-  kotlinOptions {
-    jvmTarget = JavaVersion.VERSION_17.toString()
-    freeCompilerArgs = listOf(
-      "-opt-in=kotlin.RequiresOptIn"
-    )
-  }
-
   defaultConfig {
     minSdk = AppConfig.minSdk
     targetSdk = AppConfig.targetSdk
