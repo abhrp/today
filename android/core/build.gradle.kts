@@ -10,13 +10,14 @@ plugins {
 
 kotlin {
   jvmToolchain {
-    languageVersion.set(JavaLanguageVersion.of("11"))
+    languageVersion.set(JavaLanguageVersion.of("17"))
   }
 }
 
 android {
   compileSdk = AppConfig.compileSdk
   buildToolsVersion = AppConfig.buildToolsVersion
+  namespace = "com.abhrp.today.android.core"
 
   defaultConfig {
     minSdk = AppConfig.minSdk
@@ -34,7 +35,7 @@ android {
   }
 
   kotlinOptions {
-    jvmTarget = JavaVersion.VERSION_11.toString()
+    jvmTarget = JavaVersion.VERSION_17.toString()
     freeCompilerArgs = listOf(
       "-opt-in=kotlin.RequiresOptIn"
     )
@@ -49,8 +50,8 @@ android {
   }
 
   compileOptions {
-    sourceCompatibility = JavaVersion.VERSION_11
-    targetCompatibility = JavaVersion.VERSION_11
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
   }
 
   kapt {

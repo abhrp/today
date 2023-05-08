@@ -18,7 +18,7 @@ kotlin {
   }
 
   jvmToolchain {
-    languageVersion.set(JavaLanguageVersion.of("11"))
+    languageVersion.set(JavaLanguageVersion.of("17"))
   }
 
   sourceSets {
@@ -72,6 +72,8 @@ kotlin {
 android {
   compileSdk = 32
   sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
+  namespace = "com.abhrp.today.cache"
+
   defaultConfig {
     minSdk = 26
     targetSdk = 32

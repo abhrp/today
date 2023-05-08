@@ -17,7 +17,7 @@ kotlin {
   }
 
   jvmToolchain {
-    languageVersion.set(JavaLanguageVersion.of("11"))
+    languageVersion.set(JavaLanguageVersion.of("17"))
   }
 
   sourceSets {
@@ -58,6 +58,8 @@ kotlin {
 android {
   compileSdk = AppConfig.compileSdk
   sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
+  namespace = "com.abhrp.today.data"
+
   defaultConfig {
     minSdk = AppConfig.minSdk
     targetSdk = AppConfig.targetSdk
