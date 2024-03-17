@@ -38,7 +38,7 @@ kotlin {
     val androidMain by getting {
       dependsOn(commonMain)
     }
-    val androidTest by getting {
+    val androidUnitTest by getting {
       dependsOn(commonTest)
     }
     val iosX64Main by getting
