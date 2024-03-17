@@ -8,7 +8,7 @@ plugins {
   id("com.codingfeline.buildkonfig")
 }
 
-val localProperties = gradleLocalProperties(rootDir)
+val localProperties = gradleLocalProperties(rootDir, providers)
 val apiKey: String = localProperties.getProperty("API_KEY")
 val baseURL: String = localProperties.getProperty("BASE_URL")
 val basePath: String = localProperties.getProperty("BASE_PATH")
