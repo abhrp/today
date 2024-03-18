@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
-import com.abhrp.today.android.article.R
+import com.abhrp.today.android.core.R
 import com.abhrp.today.android.article.presentation.ArticleViewModel
 import com.abhrp.today.android.core.components.views.ErrorView
 import com.abhrp.today.android.core.components.views.ProgressLoader

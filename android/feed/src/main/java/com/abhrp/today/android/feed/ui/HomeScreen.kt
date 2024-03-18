@@ -5,14 +5,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.abhrp.today.android.core.components.views.ErrorView
 import com.abhrp.today.android.core.components.views.ProgressLoader
-import com.abhrp.today.android.feed.R
+import com.abhrp.today.android.core.R
 import com.abhrp.today.android.feed.presentation.FeedViewModel
 
 @Composable

@@ -9,7 +9,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.paging.compose.LazyPagingItems
-import androidx.paging.compose.itemsIndexed
+import androidx.paging.compose.itemContentType
+import androidx.paging.compose.itemKey
 import com.abhrp.today.common.entities.news_feed.NewsItem
 
 @Composable
@@ -19,8 +20,12 @@ fun FeedList(newsItems: LazyPagingItems<NewsItem>, navHostController: NavHostCon
     verticalArrangement = Arrangement.spacedBy(8.dp),
     modifier = Modifier.padding(horizontal = 8.dp)
   ) {
-    itemsIndexed(newsItems) { _, value ->
-      FeedItem(viewItem = value!!, isLast = false, navHostController)
+    items(
+      count = newsItems.itemCount,
+      key = newsItems.itemKey(),
+      contentType = newsItems.itemContentType()
+    ) { index ->
+      FeedItem(viewItem = newsItems[index]!!, isLast = false, navHostController = navHostController)
     }
   }
 }

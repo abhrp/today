@@ -12,7 +12,6 @@ import com.facebook.soloader.SoLoader
 fun Application.installDebugTools() {
   val application = this
   SoLoader.init(application, false)
-
   if (BuildConfig.DEBUG && FlipperUtils.shouldEnableFlipper(application)) {
     AndroidFlipperClient.getInstance(application).apply {
       addPlugin(InspectorFlipperPlugin(application, DescriptorMapping.withDefaults()))

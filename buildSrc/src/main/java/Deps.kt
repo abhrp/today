@@ -10,7 +10,6 @@ import Versions.composeHiltNavigationVersion
 import Versions.composeMaterialVersion
 import Versions.composeNavigationVersion
 import Versions.composeRuntimeVersion
-import Versions.composeUiGoogleFonts
 import Versions.composeUiVersion
 import Versions.composeVersion
 import Versions.coreKtxVersion
@@ -90,16 +89,16 @@ object Deps {
     val ui by lazy { "androidx.compose.ui:ui:$composeUiVersion" }
     val uiTooling by lazy { "androidx.compose.ui:ui-tooling:$composeUiVersion" }
     val foundation by lazy { "androidx.compose.foundation:foundation:$composeVersion" }
-    val material by lazy { "androidx.compose.material:material:$composeMaterialVersion" }
-    val materialIconsCore by lazy { "androidx.compose.material:material-icons-core:$composeMaterialVersion" }
-    val materialIconsExt by lazy { "androidx.compose.material:material-icons-extended:$composeMaterialVersion" }
+    val material by lazy { "androidx.compose.material:material:$composeUiVersion" }
+    val materialIconsCore by lazy { "androidx.compose.material:material-icons-core:$composeUiVersion" }
+    val materialIconsExt by lazy { "androidx.compose.material:material-icons-extended:$composeUiVersion" }
     val uiToolingPreview by lazy { "androidx.compose.ui:ui-tooling-preview:$composeUiVersion" }
     val compiler by lazy { "androidx.compose.compiler:compiler:$composeCompilerVersion" }
     val runtime by lazy { "androidx.compose.runtime:runtime:$composeRuntimeVersion" }
     val activity by lazy { "androidx.activity:activity-compose:$composeActiviyVersion" }
     val navigation by lazy { "androidx.navigation:navigation-compose:$composeNavigationVersion" }
     val hiltNavigation by lazy { "androidx.hilt:hilt-navigation-compose:$composeHiltNavigationVersion" }
-    val googleFonts by lazy { "androidx.compose.ui:ui-text-google-fonts:$composeUiGoogleFonts" }
+    val googleFonts by lazy { "androidx.compose.ui:ui-text-google-fonts:$composeUiVersion" }
     val coil by lazy { "io.coil-kt:coil-compose:$composeCoilVersion" }
     val paging by lazy { "androidx.paging:paging-compose:$pagingComposeVersion" }
   }
