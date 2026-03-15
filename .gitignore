@@ -9,7 +9,7 @@
 .externalNativeBuild
 .cxx
 local.properties
-
+docs/
 /shared/*/build
 /android/*/build
 
