@@ -12,5 +12,7 @@ local.properties
 docs/
 /shared/*/build
 /android/*/build
+.claude
+.vscode
 
 /android/*/google-services.json
