@@ -11,7 +11,7 @@ class NewsRepositoryImpl(private val newsRemote: NewsRemote, private val newsCac
   override suspend fun getNews(request: NewsRequest): ResultState<NewsResponse> {
     val newsResponse = newsRemote.getNews(request)
     if (newsResponse is ResultState.Success) {
-      val data = newsResponse.data
+      val data = newsResponse.data ?: return newsResponse
       if (data.currentPage == 1) {
         newsCache.removeAllNewsItems()
       }
