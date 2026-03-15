@@ -14,5 +14,6 @@ docs/
 /android/*/build
 .claude
 .vscode
+*/.kotlin
 
 /android/*/google-services.json
