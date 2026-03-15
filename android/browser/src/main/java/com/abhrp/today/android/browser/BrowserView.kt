@@ -11,6 +11,8 @@ import androidx.navigation.NavHostController
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun BrowserView(navHostController: NavHostController, url: String) {
+  if (!BrowserClient.isUrlAllowed(url)) return
+
   AndroidView(factory = {
     WebView(it).apply {
       layoutParams = ViewGroup.LayoutParams(
@@ -19,12 +21,16 @@ fun BrowserView(navHostController: NavHostController, url: String) {
       )
       settings.javaScriptEnabled = true
       settings.builtInZoomControls = true
+      settings.allowFileAccess = false
+      settings.allowContentAccess = false
       webChromeClient = WebChromeClient()
       webViewClient = BrowserClient()
       loadUrl(url)
     }
   },
   update = {
-    it.loadUrl(url)
+    if (BrowserClient.isUrlAllowed(url)) {
+      it.loadUrl(url)
+    }
   })
 }
