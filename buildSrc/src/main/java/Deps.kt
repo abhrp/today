@@ -24,6 +24,7 @@ import Versions.kotlinSerializationVersion
 import Versions.ktorVersion
 import Versions.loggingLibVersion
 import Versions.pagingComposeVersion
+import Versions.securityCryptoVersion
 import Versions.soloaderVersion
 
 object Deps {
@@ -68,6 +69,7 @@ object Deps {
   object AndroidX {
     val coreKtx by lazy { "androidx.core:core-ktx:$coreKtxVersion" }
     val appCompat by lazy { "androidx.appcompat:appcompat:$appCompatVersion" }
+    val securityCrypto by lazy { "androidx.security:security-crypto:$securityCryptoVersion" }
   }
 
   object Lifecycle {

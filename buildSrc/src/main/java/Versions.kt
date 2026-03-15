@@ -24,4 +24,5 @@ object Versions {
   const val dateTimeVersion = "0.5.0"
   const val flipperVersion = "0.250.0"
   const val soloaderVersion = "0.11.0"
+  const val securityCryptoVersion = "1.1.0-alpha06"
 }
