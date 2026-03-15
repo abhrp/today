@@ -14,7 +14,7 @@ val baseURL: String = localProperties.getProperty("BASE_URL")
 val basePath: String = localProperties.getProperty("BASE_PATH")
 
 kotlin {
-  android()
+  androidTarget()
 
   listOf(
     iosX64(),
