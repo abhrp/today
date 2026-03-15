@@ -1,0 +1,139 @@
+# Today
+
+A Kotlin Multiplatform (KMP) news reader app for Android and iOS, built with Clean Architecture.
+
+Today fetches articles from a news API (via Firebase Cloud Functions), displays a paginated feed, renders full article content with HTML, and supports saving articles for offline reading.
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| **Shared Logic** | Kotlin Multiplatform (1.9.22) |
+| **Android UI** | Jetpack Compose |
+| **iOS UI** | SwiftUI (skeleton) |
+| **DI (Android)** | Dagger Hilt |
+| **DI (Shared/iOS)** | Kodein |
+| **Networking** | Ktor Client (OkHttp engine) |
+| **Database** | SQLDelight |
+| **Serialization** | kotlinx.serialization |
+| **Logging** | Kermit |
+| **CI/CD** | GitHub Actions |
+
+## Project Structure
+
+```
+Today/
+├── android/                    # Android platform modules
+│   ├── app/                    # Application entry point, navigation, theme
+│   ├── feed/                   # News feed feature (ViewModel, PagingSource, UI)
+│   ├── article/                # Article detail feature (ViewModel, HTML rendering)
+│   ├── browser/                # In-app WebView browser
+│   └── core/                   # Shared Android components (navigation, theme, UI widgets)
+├── shared/                     # Kotlin Multiplatform modules
+│   ├── common/                 # Entities, data models, utilities, logging
+│   ├── domain/                 # Use cases and repository interfaces
+│   ├── data/                   # Repository implementations, data store interfaces
+│   ├── remote/                 # Ktor networking, API config, response processing
+│   ├── cache/                  # SQLDelight database, local storage
+│   └── main/                   # DI orchestration (Hilt modules + Kodein modules)
+├── iOS/                        # iOS app (SwiftUI)
+├── buildSrc/                   # Dependency and version management
+└── .github/workflows/          # CI configuration
+```
+
+### Architecture
+
+The project follows **Clean Architecture** with dependencies flowing inward:
+
+```
+Presentation (Android/iOS)
+  └── Interactors (shared:main)
+       └── Use Cases (shared:domain)
+            └── Repositories (shared:data)
+                 ├── Remote (shared:remote) ── Ktor ── API
+                 └── Cache (shared:cache) ── SQLDelight ── Local DB
+```
+
+- **domain** contains pure business logic with no infrastructure dependencies
+- **data** defines store interfaces and implements repositories (remote-first, cache-fallback for articles)
+- **remote** and **cache** implement the store interfaces
+- **main** wires everything together via Hilt (Android) and Kodein (iOS/shared)
+
+## Prerequisites
+
+- **JDK**: 17 or 21
+- **Android Studio**: Hedgehog (2023.1.1) or later
+- **Android SDK**: API 34 (compileSdk), minimum API 26
+- **Xcode**: 15+ (for iOS development)
+
+## Setup
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/abhrp/today.git
+   cd today
+   ```
+
+2. **Create `local.properties`** in the project root with your API credentials:
+
+   ```properties
+   API_KEY="your-api-key"
+   BASE_URL="your-api-base-url"
+   BASE_PATH="/your/api/path/"
+   ```
+
+3. **Add Firebase config** (Android):
+
+   Place your `google-services.json` in `android/app/`.
+
+4. **Build and run**
+
+   ```bash
+   ./gradlew :android:app:assembleDebug
+   ```
+
+## Build Commands
+
+| Command | Description |
+|---------|-------------|
+| `./gradlew :android:app:assembleDebug` | Build Android debug APK |
+| `./gradlew :android:app:assembleRelease` | Build Android release APK |
+| `./gradlew build` | Build all modules |
+| `./gradlew test` | Run all unit tests |
+| `./gradlew :android:app:testDebugUnitTest` | Run Android unit tests |
+| `./gradlew :android:app:connectedDebugAndroidTest` | Run Android instrumentation tests |
+| `./gradlew :shared:common:test` | Run shared module tests (replace `common` with module name) |
+| `./gradlew generateSqlDelightInterface` | Regenerate SQLDelight database interfaces |
+
+## Module Dependency Graph
+
+```
+android:app ──┬── android:feed ──┬── shared:main ──┬── shared:domain ── shared:common
+              ├── android:article │                 ├── shared:data ──┬── shared:domain
+              ├── android:browser │                 ├── shared:remote ├── shared:common
+              ├── android:core    │                 ├── shared:cache
+              └── shared:common   └── android:core  └── shared:common
+```
+
+## Configuration
+
+### Secrets
+
+Secrets are managed via `local.properties` (local development) and GitHub Secrets (CI):
+
+| Property | Description |
+|----------|-------------|
+| `API_KEY` | News API authentication key |
+| `BASE_URL` | API server hostname |
+| `BASE_PATH` | API base path |
+| `GOOGLE_SERVICES_JSON` | Firebase config (CI only, as base64 or raw JSON) |
+
+### Build Variants
+
+- **Debug**: Flipper debugging tools enabled, verbose logging
+- **Release**: R8 minification and resource shrinking enabled, logging disabled
+
+## License
+
+Copyright (c) Abhishek Prabhu. All rights reserved.
