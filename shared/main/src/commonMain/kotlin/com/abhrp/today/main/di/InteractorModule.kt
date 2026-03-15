@@ -16,9 +16,6 @@ import org.kodein.di.DI
 import org.kodein.di.bind
 import org.kodein.di.instance
 import org.kodein.di.singleton
-import kotlin.native.concurrent.SharedImmutable
-
-@SharedImmutable
 internal val interactorModule = DI.Module("Shared/Interactor") {
   bind<GetNewsInteractor>() with singleton { GetNewsInteractorImpl(instance()) }
   bind<GetArticleInteractor>() with singleton { GetArticleInteractorImpl(instance()) }

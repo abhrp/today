@@ -77,7 +77,7 @@ class ArticleCacheImpl(database: Database) : ArticleCache {
     date: String,
     imageUrl: String,
     sectionName: String,
-    pageNo: Int
+    pageNo: Long
   ) = NewsItem(
     itemId = itemId,
     id = id,

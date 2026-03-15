@@ -1,16 +1,9 @@
-import Versions.composeCompilerVersion
-
 plugins {
   id("com.android.library")
-  id("kotlin-android")
-  kotlin("kapt")
+  kotlin("android")
+  id("com.google.devtools.ksp")
   id("dagger.hilt.android.plugin")
-}
-
-kotlin {
-  jvmToolchain {
-    languageVersion.set(JavaLanguageVersion.of("17"))
-  }
+  id("org.jetbrains.kotlin.plugin.compose")
 }
 
 android {
@@ -20,7 +13,6 @@ android {
 
   defaultConfig {
     minSdk = AppConfig.minSdk
-    targetSdk = AppConfig.targetSdk
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -41,16 +33,11 @@ android {
     compose = true
   }
 
-  composeOptions {
-    kotlinCompilerExtensionVersion = composeCompilerVersion
-  }
+}
 
-  kotlinOptions {
-    jvmTarget = JavaVersion.VERSION_17.toString()
-  }
-
-  kapt {
-    correctErrorTypes = true
+kotlin {
+  compilerOptions {
+    jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
   }
 }
 
@@ -71,7 +58,7 @@ dependencies {
   implementation(Deps.Coroutines.android)
 
   implementation(Deps.DaggerHilt.android)
-  kapt(Deps.DaggerHilt.compiler)
+  ksp(Deps.DaggerHilt.compiler)
 
   implementation(Deps.Compose.ui)
   debugImplementation(Deps.Compose.uiTooling)
@@ -79,7 +66,6 @@ dependencies {
   implementation(Deps.Compose.foundation)
   implementation(Deps.Compose.material)
   implementation(Deps.Compose.materialIconsCore)
-  implementation(Deps.Compose.compiler)
   implementation(Deps.Compose.runtime)
   implementation(Deps.Compose.activity)
   implementation(Deps.Compose.navigation)

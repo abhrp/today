@@ -1,11 +1,11 @@
 plugins {
   kotlin("multiplatform")
   id("com.android.library")
-  id("com.squareup.sqldelight")
+  id("app.cash.sqldelight")
 }
 
 kotlin {
-  android()
+  androidTarget()
 
   listOf(
     iosX64(),
@@ -70,18 +70,19 @@ kotlin {
 }
 
 android {
-  compileSdk = 32
+  compileSdk = AppConfig.compileSdk
   sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
   namespace = "com.abhrp.today.cache"
 
   defaultConfig {
-    minSdk = 26
-    targetSdk = 32
+    minSdk = AppConfig.minSdk
   }
 }
 
 sqldelight {
-  database("TodayDatabase") {
-    packageName = "com.abhrp.today.cache"
+  databases {
+    create("TodayDatabase") {
+      packageName.set("com.abhrp.today.cache")
+    }
   }
 }

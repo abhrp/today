@@ -87,7 +87,6 @@ android {
 
   defaultConfig {
     minSdk = AppConfig.minSdk
-    targetSdk = AppConfig.targetSdk
   }
 }
 

@@ -8,7 +8,7 @@ object Versions {
   const val composeVersion = "1.6.3"
   const val composeActiviyVersion = "1.8.2"
   const val composeCoilVersion = "2.6.0"
-  const val composeCompilerVersion = "1.5.10"
+  // composeCompilerVersion removed — Kotlin 2.x uses the Compose Compiler plugin instead
   const val composeHiltNavigationVersion = "1.2.0"
   const val composeMaterialVersion = "1.2.1"
   const val composeNavigationVersion = "2.7.7"

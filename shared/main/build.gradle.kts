@@ -1,12 +1,12 @@
 plugins {
   kotlin("multiplatform")
   id("com.android.library")
-  kotlin("kapt")
+  id("com.google.devtools.ksp")
   id("dagger.hilt.android.plugin")
 }
 
 kotlin {
-  android()
+  androidTarget()
 
   listOf(
     iosX64(),
@@ -40,10 +40,8 @@ kotlin {
     }
     val androidMain by getting {
       dependencies {
-        configurations["kapt"].dependencies.add(project.dependencies.create(Deps.DaggerHilt.compiler))
         implementation(Deps.DI.kodeInAndroidCore)
         implementation(Deps.DaggerHilt.android)
-
       }
     }
     val androidUnitTest by getting
@@ -75,6 +73,9 @@ android {
 
   defaultConfig {
     minSdk = AppConfig.minSdk
-    targetSdk = AppConfig.targetSdk
   }
+}
+
+dependencies {
+  add("kspAndroid", Deps.DaggerHilt.compiler)
 }

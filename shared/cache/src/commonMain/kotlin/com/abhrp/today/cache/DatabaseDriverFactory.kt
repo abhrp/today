@@ -1,6 +1,6 @@
 package com.abhrp.today.cache
 
-import com.squareup.sqldelight.db.SqlDriver
+import app.cash.sqldelight.db.SqlDriver
 
 expect class DatabaseDriverFactory {
   fun createDriver(): SqlDriver

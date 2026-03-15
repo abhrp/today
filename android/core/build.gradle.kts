@@ -1,17 +1,10 @@
-import Versions.composeCompilerVersion
-
 plugins {
   id("com.android.library")
-  id("org.jetbrains.kotlin.android")
-  kotlin("kapt")
+  kotlin("android")
+  id("com.google.devtools.ksp")
   id("dagger.hilt.android.plugin")
   id("kotlin-parcelize")
-}
-
-kotlin {
-  jvmToolchain {
-    languageVersion.set(JavaLanguageVersion.of("17"))
-  }
+  id("org.jetbrains.kotlin.plugin.compose")
 }
 
 android {
@@ -21,7 +14,6 @@ android {
 
   defaultConfig {
     minSdk = AppConfig.minSdk
-    targetSdk = AppConfig.targetSdk
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     consumerProguardFiles("consumer-rules.pro")
@@ -34,19 +26,8 @@ android {
     }
   }
 
-  kotlinOptions {
-    jvmTarget = JavaVersion.VERSION_17.toString()
-    freeCompilerArgs = listOf(
-      "-opt-in=kotlin.RequiresOptIn"
-    )
-  }
-
   buildFeatures {
     compose = true
-  }
-
-  composeOptions {
-    kotlinCompilerExtensionVersion = composeCompilerVersion
   }
 
   compileOptions {
@@ -54,8 +35,12 @@ android {
     targetCompatibility = JavaVersion.VERSION_17
   }
 
-  kapt {
-    correctErrorTypes = true
+}
+
+kotlin {
+  compilerOptions {
+    jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    freeCompilerArgs.addAll("-opt-in=kotlin.RequiresOptIn")
   }
 }
 
@@ -72,13 +57,12 @@ dependencies {
   implementation(Deps.Compose.materialIconsCore)
   implementation(Deps.Compose.materialIconsExt)
   implementation(Deps.Compose.googleFonts)
-  implementation(Deps.Compose.compiler)
   implementation(Deps.Compose.runtime)
   implementation(Deps.Compose.navigation)
   implementation(Deps.Compose.coil)
 
   implementation(Deps.DaggerHilt.android)
-  kapt(Deps.DaggerHilt.compiler)
+  ksp(Deps.DaggerHilt.compiler)
 
   implementation(Deps.Tools.datetime)
 

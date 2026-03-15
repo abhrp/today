@@ -40,7 +40,7 @@ class NewsCacheImpl(database: Database) : NewsCache {
     date: String,
     imageUrl: String,
     sectionName: String,
-    pageNo: Int
+    pageNo: Long
   ): NewsItem {
     return NewsItem(
       itemId = itemId,

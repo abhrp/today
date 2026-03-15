@@ -5,7 +5,6 @@ import Versions.androidLifecycleVersion
 import Versions.appCompatVersion
 import Versions.composeActiviyVersion
 import Versions.composeCoilVersion
-import Versions.composeCompilerVersion
 import Versions.composeHiltNavigationVersion
 import Versions.composeMaterialVersion
 import Versions.composeNavigationVersion
@@ -61,9 +60,9 @@ object Deps {
   }
 
   object Sql {
-    val runtime by lazy { "com.squareup.sqldelight:runtime:$sqlDelightVersion" }
-    val android by lazy { "com.squareup.sqldelight:android-driver:$sqlDelightVersion" }
-    val ios by lazy { "com.squareup.sqldelight:native-driver:$sqlDelightVersion" }
+    val runtime by lazy { "app.cash.sqldelight:runtime:$sqlDelightVersion" }
+    val android by lazy { "app.cash.sqldelight:android-driver:$sqlDelightVersion" }
+    val ios by lazy { "app.cash.sqldelight:native-driver:$sqlDelightVersion" }
   }
 
   object AndroidX {
@@ -95,7 +94,7 @@ object Deps {
     val materialIconsCore by lazy { "androidx.compose.material:material-icons-core:$composeUiVersion" }
     val materialIconsExt by lazy { "androidx.compose.material:material-icons-extended:$composeUiVersion" }
     val uiToolingPreview by lazy { "androidx.compose.ui:ui-tooling-preview:$composeUiVersion" }
-    val compiler by lazy { "androidx.compose.compiler:compiler:$composeCompilerVersion" }
+    // compiler dependency removed — Kotlin 2.x uses the Compose Compiler Gradle plugin
     val runtime by lazy { "androidx.compose.runtime:runtime:$composeRuntimeVersion" }
     val activity by lazy { "androidx.activity:activity-compose:$composeActiviyVersion" }
     val navigation by lazy { "androidx.navigation:navigation-compose:$composeNavigationVersion" }

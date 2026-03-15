@@ -4,7 +4,7 @@ plugins {
 }
 
 kotlin {
-  android()
+  androidTarget()
 
   listOf(
     iosX64(),
@@ -61,6 +61,5 @@ android {
 
   defaultConfig {
     minSdk = AppConfig.minSdk
-    targetSdk = AppConfig.targetSdk
   }
 }

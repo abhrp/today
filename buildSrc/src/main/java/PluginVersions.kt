@@ -1,8 +1,9 @@
 object PluginVersions {
-  const val kotlinVersion = "1.9.22"
-  const val sqlDelightVersion = "1.5.5"
-  const val daggerHiltVersion = "2.51"
-  const val buildKonfigVersion = "0.13.3"
-  const val gradleVersion = "8.13.2"
-  const val googleServicesVersion = "4.4.2"
+  const val kotlinVersion = "2.1.0"
+  const val kspVersion = "2.1.0-1.0.29"
+  const val sqlDelightVersion = "2.0.2"
+  const val daggerHiltVersion = "2.59.2"
+  const val buildKonfigVersion = "0.17.1"
+  const val gradleVersion = "9.1.0"
+  const val googleServicesVersion = "4.4.4"
 }
