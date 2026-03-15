@@ -2,6 +2,7 @@ package com.abhrp.today.main.di
 
 import com.abhrp.today.data.store.article.ArticleRemote
 import com.abhrp.today.data.store.feed.NewsRemote
+import com.abhrp.today.remote.BuildKonfig
 import com.abhrp.today.remote.config.ApiConfig
 import com.abhrp.today.remote.config.NetworkInteractor
 import com.abhrp.today.remote.config.ResponseProcessor
@@ -15,7 +16,7 @@ import kotlin.native.concurrent.SharedImmutable
 
 @SharedImmutable
 val remoteModule = DI.Module("Shared/Remote") {
-  bind<ApiConfig>() with singleton { ApiConfig(instance()) }
+  bind<ApiConfig>() with singleton { ApiConfig(instance(), isDebug = BuildKonfig.DEBUG) }
   bind<ResponseProcessor>() with singleton { ResponseProcessor() }
   bind<NetworkInteractor>() with singleton { NetworkInteractor(instance(), instance()) }
   bind<NewsRemote>() with singleton { NewsRemoteImpl(instance()) }

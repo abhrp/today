@@ -1,4 +1,5 @@
 import com.android.build.gradle.internal.cxx.configure.gradleLocalProperties
+import com.codingfeline.buildkonfig.compiler.FieldSpec.Type.BOOLEAN
 import com.codingfeline.buildkonfig.compiler.FieldSpec.Type.STRING
 
 plugins {
@@ -93,5 +94,6 @@ buildkonfig {
     buildConfigField(STRING, "API_KEY", apiKey)
     buildConfigField(STRING, "BASE_URL", baseURL)
     buildConfigField(STRING, "BASE_PATH", basePath)
+    buildConfigField(BOOLEAN, "DEBUG", "true")
   }
 }

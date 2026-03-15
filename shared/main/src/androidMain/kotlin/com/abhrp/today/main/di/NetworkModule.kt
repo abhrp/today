@@ -1,6 +1,7 @@
 package com.abhrp.today.main.di
 
 import android.content.Context
+import com.abhrp.today.remote.BuildKonfig
 import com.abhrp.today.remote.config.ApiConfig
 import com.abhrp.today.remote.config.Identity
 import com.abhrp.today.remote.config.NetworkInteractor
@@ -22,7 +23,7 @@ internal object NetworkModule {
 
   @Singleton
   @Provides
-  fun provideApiConfig(identity: Identity): ApiConfig = ApiConfig(identity)
+  fun provideApiConfig(identity: Identity): ApiConfig = ApiConfig(identity, isDebug = BuildKonfig.DEBUG)
 
   @Singleton
   @Provides

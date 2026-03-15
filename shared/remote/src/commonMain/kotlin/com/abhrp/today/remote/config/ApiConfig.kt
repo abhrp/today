@@ -22,7 +22,7 @@ import io.ktor.http.path
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
-class ApiConfig(private val identity: Identity) {
+class ApiConfig(private val identity: Identity, private val isDebug: Boolean = false) {
   private val _httpClient = HttpClient {
     expectSuccess = true
     install(HttpCache)
@@ -32,13 +32,13 @@ class ApiConfig(private val identity: Identity) {
     install(ContentNegotiation) {
       json(
         Json {
-          prettyPrint = true
+          prettyPrint = isDebug
           isLenient = true
         }
       )
     }
     install(Logging) {
-      level = LogLevel.ALL
+      level = if (isDebug) LogLevel.ALL else LogLevel.NONE
       logger = object : Logger {
         override fun log(message: String) {
           AppLogger.v(message)
