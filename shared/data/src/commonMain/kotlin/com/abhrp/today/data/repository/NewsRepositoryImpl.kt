@@ -10,11 +10,13 @@ import com.abhrp.today.domain.repository.NewsRepository
 class NewsRepositoryImpl(private val newsRemote: NewsRemote, private val newsCache: NewsCache) : NewsRepository {
   override suspend fun getNews(request: NewsRequest): ResultState<NewsResponse> {
     val newsResponse = newsRemote.getNews(request)
-    val data = newsResponse.data
-    if (data?.currentPage == 1) {
-      newsCache.removeAllNewsItems()
+    if (newsResponse is ResultState.Success) {
+      val data = newsResponse.data
+      if (data.currentPage == 1) {
+        newsCache.removeAllNewsItems()
+      }
+      newsCache.saveAllNewsItem(data.newsItems)
     }
-    newsCache.saveAllNewsItem(data?.newsItems ?: emptyList())
     return newsResponse
   }
 }
