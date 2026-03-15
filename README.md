@@ -136,4 +136,4 @@ Secrets are managed via `local.properties` (local development) and GitHub Secret
 
 ## License
 
-Copyright (c) Abhishek Prabhu. All rights reserved.
+Copyright (c) Abhiroop Patel. All rights reserved.
