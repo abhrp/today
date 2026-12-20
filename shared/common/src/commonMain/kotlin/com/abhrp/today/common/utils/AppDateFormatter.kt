@@ -1,6 +1,6 @@
 package com.abhrp.today.common.utils
 
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 
 @Suppress("NO_ACTUAL_FOR_EXPECT")
 expect object AppDateFormatter {

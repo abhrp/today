@@ -2,9 +2,9 @@ package com.abhrp.today.common.utils
 
 import java.text.SimpleDateFormat
 import java.util.*
-import kotlinx.datetime.Clock
-import kotlinx.datetime.Instant
-import kotlinx.datetime.toJavaInstant
+import kotlin.time.Clock
+import kotlin.time.Instant
+import kotlin.time.toJavaInstant
 import kotlin.time.Duration.Companion.days
 
 actual object AppDateFormatter {

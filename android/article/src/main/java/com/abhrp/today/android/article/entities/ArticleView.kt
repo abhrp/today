@@ -1,7 +1,7 @@
 package com.abhrp.today.android.article.entities
 
 import android.text.Spanned
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 
 data class ArticleView(
   val headerImageUrl: String,

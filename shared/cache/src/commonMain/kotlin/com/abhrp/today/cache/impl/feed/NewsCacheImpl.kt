@@ -3,7 +3,7 @@ package com.abhrp.today.cache.impl.feed
 import com.abhrp.today.cache.Database
 import com.abhrp.today.common.entities.news_feed.NewsItem
 import com.abhrp.today.data.store.feed.NewsCache
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 
 class NewsCacheImpl(database: Database) : NewsCache {
   private val query = database.dbQuery

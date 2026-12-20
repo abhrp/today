@@ -22,7 +22,7 @@ import com.abhrp.today.android.core.components.views.Divider
 import com.abhrp.today.android.core.components.views.NewsThumbnailWithTag
 import com.abhrp.today.android.core.navigation.ArticleNav
 import com.abhrp.today.common.entities.news_feed.NewsItem
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 
 @Composable
 fun FeedItem(viewItem: NewsItem, isLast: Boolean, navHostController: NavHostController) {

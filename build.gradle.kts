@@ -25,6 +25,15 @@ allprojects {
     maven(url = "https://jitpack.io")
     google()
   }
+  // Dagger/Hilt bundles an older kotlin-metadata-jvm that cannot read newer Kotlin metadata.
+  // Align it with the Kotlin version until Dagger ships a compatible release.
+  configurations.configureEach {
+    resolutionStrategy.eachDependency {
+      if (requested.group == "org.jetbrains.kotlin" && requested.name == "kotlin-metadata-jvm") {
+        useVersion(PluginVersions.kotlinVersion)
+      }
+    }
+  }
 }
 
 tasks.register("clean", Delete::class) {

@@ -6,6 +6,7 @@ import Versions.appCompatVersion
 import Versions.composeActiviyVersion
 import Versions.composeCoilVersion
 import Versions.composeHiltNavigationVersion
+import Versions.composeMaterialIconsVersion
 import Versions.composeMaterialVersion
 import Versions.composeNavigationVersion
 import Versions.composeRuntimeVersion
@@ -22,6 +23,7 @@ import Versions.kodeInVersion
 import Versions.kotlinSerializationVersion
 import Versions.ktorVersion
 import Versions.loggingLibVersion
+import Versions.materialVersion
 import Versions.pagingComposeVersion
 import Versions.securityCryptoVersion
 import Versions.soloaderVersion
@@ -78,7 +80,7 @@ object Deps {
   }
 
   object Google {
-    val material by lazy { "com.google.android.material:material:1.6.1" }
+    val material by lazy { "com.google.android.material:material:$materialVersion" }
   }
 
   object DaggerHilt {
@@ -90,9 +92,9 @@ object Deps {
     val ui by lazy { "androidx.compose.ui:ui:$composeUiVersion" }
     val uiTooling by lazy { "androidx.compose.ui:ui-tooling:$composeUiVersion" }
     val foundation by lazy { "androidx.compose.foundation:foundation:$composeVersion" }
-    val material by lazy { "androidx.compose.material:material:$composeUiVersion" }
-    val materialIconsCore by lazy { "androidx.compose.material:material-icons-core:$composeUiVersion" }
-    val materialIconsExt by lazy { "androidx.compose.material:material-icons-extended:$composeUiVersion" }
+    val material by lazy { "androidx.compose.material:material:$composeMaterialVersion" }
+    val materialIconsCore by lazy { "androidx.compose.material:material-icons-core:$composeMaterialIconsVersion" }
+    val materialIconsExt by lazy { "androidx.compose.material:material-icons-extended:$composeMaterialIconsVersion" }
     val uiToolingPreview by lazy { "androidx.compose.ui:ui-tooling-preview:$composeUiVersion" }
     // compiler dependency removed — Kotlin 2.x uses the Compose Compiler Gradle plugin
     val runtime by lazy { "androidx.compose.runtime:runtime:$composeRuntimeVersion" }

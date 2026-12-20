@@ -8,9 +8,9 @@ import androidx.compose.ui.res.stringResource
 import com.abhrp.today.android.core.R
 import com.abhrp.today.common.utils.AppDateFormatter
 import java.time.Duration
-import kotlinx.datetime.Clock
-import kotlinx.datetime.Instant
-import kotlinx.datetime.toJavaInstant
+import kotlin.time.Clock
+import kotlin.time.Instant
+import kotlin.time.toJavaInstant
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable

@@ -1,7 +1,6 @@
 package com.abhrp.today.common.entities.news_feed
 
-import kotlinx.datetime.Instant
-import kotlinx.datetime.serializers.InstantIso8601Serializer
+import kotlin.time.Instant
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -18,7 +17,6 @@ data class NewsItem(
   @SerialName("url")
   val url: String,
   @SerialName("publicationDate")
-  @Serializable(with = InstantIso8601Serializer::class)
   val date: Instant,
   @SerialName("imageUrl")
   val imageUrl: String,

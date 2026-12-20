@@ -9,6 +9,7 @@ plugins {
 
 android {
   compileSdk = AppConfig.compileSdk
+  compileSdkMinor = AppConfig.compileSdkMinor
   buildToolsVersion = AppConfig.buildToolsVersion
   namespace = "com.abhrp.today.android.browser"
 

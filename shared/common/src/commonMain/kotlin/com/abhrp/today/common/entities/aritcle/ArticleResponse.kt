@@ -1,7 +1,6 @@
 package com.abhrp.today.common.entities.aritcle
 
-import kotlinx.datetime.Instant
-import kotlinx.datetime.serializers.InstantIso8601Serializer
+import kotlin.time.Instant
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -22,10 +21,8 @@ data class ArticleResponse(
   @SerialName("bodyText")
   val bodyText: String,
   @SerialName("publicationDate")
-  @Serializable(with = InstantIso8601Serializer::class)
   val date: Instant,
   @SerialName("lastModified")
-  @Serializable(with = InstantIso8601Serializer::class)
   val lastModified: Instant,
   @SerialName("imageUrl")
   val imageUrl: String,
