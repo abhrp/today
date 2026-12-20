@@ -12,10 +12,11 @@ data class ArticleResponse(
   val type: String,
   @SerialName("headline")
   val title: String,
+  // Optional in the API: absent when the article has no standfirst.
   @SerialName("subtitle")
-  val subTitle: String,
+  val subTitle: String = "",
   @SerialName("byline")
-  val byline: String,
+  val byline: String = "",
   @SerialName("body")
   val body: String,
   @SerialName("bodyText")
@@ -25,7 +26,7 @@ data class ArticleResponse(
   @SerialName("lastModified")
   val lastModified: Instant,
   @SerialName("imageUrl")
-  val imageUrl: String,
+  val imageUrl: String = "",
   @SerialName("publication")
   val publication: String,
   @SerialName("sectionName")

@@ -17,8 +17,6 @@ import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
 import io.ktor.client.request.headers
-import io.ktor.http.URLProtocol.Companion.HTTPS
-import io.ktor.http.path
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
@@ -34,6 +32,8 @@ class ApiConfig(private val identity: Identity, private val isDebug: Boolean = f
         Json {
           prettyPrint = isDebug
           isLenient = true
+          ignoreUnknownKeys = true
+          coerceInputValues = true
         }
       )
     }
@@ -52,18 +52,28 @@ class ApiConfig(private val identity: Identity, private val isDebug: Boolean = f
       socketTimeoutMillis = timeout
     }
     defaultRequest {
+      // Trailing slash makes relative endpoints (e.g. "news") resolve under BASE_PATH.
+      url(baseUrl())
       url {
-        protocol = HTTPS
-        host = BASE_URL
-        path(BASE_PATH)
         parameters.append(API_KEY_PARAM, API_KEY)
-
-        headers {
-          append(DEVICE_IDENTIFIER, identity.getIdentifier())
-        }
+      }
+      headers {
+        append(DEVICE_IDENTIFIER, identity.getIdentifier())
       }
     }
   }
 
   val httpClient = _httpClient
+
+  /**
+   * Builds "https://<host>/<path>/" from BASE_URL and BASE_PATH.
+   * BASE_URL may be a bare host or a full URL, with or without a trailing slash.
+   */
+  private fun baseUrl(): String = buildString {
+    val host = BASE_URL.trim().trimEnd('/')
+    append(if ("://" in host) host else "https://$host")
+    append('/')
+    val path = BASE_PATH.trim().trim('/')
+    if (path.isNotEmpty()) append(path).append('/')
+  }
 }
