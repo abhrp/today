@@ -1,6 +1,7 @@
 package com.abhrp.today.android.feed.presentation
 
 import androidx.paging.PagingConfig
+import androidx.paging.PagingSource
 import androidx.paging.PagingSource.LoadResult
 import androidx.paging.PagingState
 import com.abhrp.today.common.entities.ResultState
@@ -8,8 +9,10 @@ import com.abhrp.today.common.entities.news_feed.NewsItem
 import com.abhrp.today.common.entities.news_feed.NewsResponse
 import com.abhrp.today.main.interactors.get_news.GetNewsInteractor
 import kotlin.time.Instant
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class NewsItemsSourceTest {
@@ -65,5 +68,41 @@ class NewsItemsSourceTest {
   @Test
   fun refreshKeyWithoutAnchorIsNull() {
     assertNull(source.getRefreshKey(state(anchorPosition = null, 1, 2)))
+  }
+
+  private class StubInteractor(private val result: ResultState<NewsResponse>) : GetNewsInteractor {
+    override suspend fun execute(pageNo: Int) = result
+  }
+
+  private fun response(currentPage: Int, items: List<NewsItem>) =
+    NewsResponse(total = 100, pages = 5, pageSize = pageSize, currentPage = currentPage, newsItems = items)
+
+  private suspend fun load(result: ResultState<NewsResponse>, key: Int? = null) =
+    NewsItemsSource(StubInteractor(result)).load(
+      PagingSource.LoadParams.Refresh(key = key, loadSize = pageSize, placeholdersEnabled = false)
+    )
+
+  @Test
+  fun failedResponseIsLoadErrorNotEndOfList() = runTest {
+    val result = load(ResultState.Error("Unable to resolve host"))
+
+    assertTrue(result is LoadResult.Error)
+    assertEquals("Unable to resolve host", (result as LoadResult.Error).throwable.message)
+  }
+
+  @Test
+  fun successfulPageLinksToNeighbours() = runTest {
+    val result = load(ResultState.Success(response(currentPage = 2, items = listOf(item(1)))), key = 2)
+
+    val page = result as LoadResult.Page
+    assertEquals(1, page.prevKey)
+    assertEquals(3, page.nextKey)
+  }
+
+  @Test
+  fun emptyPageEndsTheList() = runTest {
+    val result = load(ResultState.Success(response(currentPage = 4, items = emptyList())), key = 4)
+
+    assertNull((result as LoadResult.Page).nextKey)
   }
 }

@@ -5,6 +5,7 @@ import androidx.paging.PagingState
 import com.abhrp.today.common.entities.news_feed.NewsItem
 import com.abhrp.today.common.entities.ResultState.Success
 import com.abhrp.today.main.interactors.get_news.GetNewsInteractor
+import java.io.IOException
 
 class NewsItemsSource(
   private val getNewsInteractor: GetNewsInteractor,
@@ -21,20 +22,16 @@ class NewsItemsSource(
     return try {
       val nextPage = params.key ?: 1
       val response = getNewsInteractor.execute(pageNo = nextPage)
-      val items = response.data?.newsItems.orEmpty()
-      if (response is Success && items.isNotEmpty()) {
-        LoadResult.Page(
-          data = items,
-          prevKey = if (nextPage == 1) null else nextPage - 1,
-          nextKey = response.data?.currentPage?.plus(1),
-        )
-      } else {
-        LoadResult.Page(
-          data = items,
-          prevKey = null,
-          nextKey = null,
-        )
+      if (response !is Success) {
+        // Surface failures to the UI (retry) instead of ending the list silently.
+        return LoadResult.Error(IOException(response.error ?: "Unable to load news"))
       }
+      val items = response.data?.newsItems.orEmpty()
+      LoadResult.Page(
+        data = items,
+        prevKey = if (nextPage == 1) null else nextPage - 1,
+        nextKey = if (items.isEmpty()) null else response.data?.currentPage?.plus(1),
+      )
     } catch (e: Exception) {
       LoadResult.Error(e)
     }

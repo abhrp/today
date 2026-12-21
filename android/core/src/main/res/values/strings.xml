@@ -14,4 +14,5 @@
     </plurals>
     <string name="day_ago">1 day ago</string>
     <string name="failure_message">Oh! Something went wrong. \n %1$s</string>
+    <string name="retry">Retry</string>
 </resources>

@@ -30,9 +30,19 @@ fun HomeScreen(
             .fillMaxHeight()
         )
       }
+      loadState.refresh is LoadState.Error -> {
+        val e = loadState.refresh as LoadState.Error
+        ErrorView(
+          error = stringResource(id = R.string.failure_message, e.error.message.orEmpty()),
+          onRetry = { retry() },
+        )
+      }
       loadState.append is LoadState.Error -> {
-        val e = items.loadState.append as LoadState.Error
-        ErrorView(error = stringResource(id = R.string.failure_message, e.error.toString()))
+        val e = loadState.append as LoadState.Error
+        ErrorView(
+          error = stringResource(id = R.string.failure_message, e.error.message.orEmpty()),
+          onRetry = { retry() },
+        )
       }
     }
   }
