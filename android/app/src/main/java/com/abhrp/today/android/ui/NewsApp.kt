@@ -52,7 +52,7 @@ import com.abhrp.today.android.core.navigation.AppRoutes.SAVED
 import com.abhrp.today.android.core.navigation.AppRoutes.SEARCH
 import com.abhrp.today.android.core.navigation.NavParams
 import com.abhrp.today.android.feed.ui.HomeScreen
-import com.abhrp.today.common.utils.AppDateFormatter
+import com.abhrp.today.android.core.components.utils.rememberCurrentDate
 
 @Composable
 fun NewsApp() {
@@ -81,6 +81,7 @@ fun NewsApp() {
     } else {
       null
     }
+  val currentDate by rememberCurrentDate()
   NewsAppTheme(
     useDarkTheme = isSystemInDarkTheme()
   ) {
@@ -95,7 +96,7 @@ fun NewsApp() {
             fontSize = 24.sp,
           )
           Text(
-            text = AppDateFormatter.getCurrentFormattedDate(),
+            text = currentDate,
             fontSize = 14.sp,
             color = onBarBackgroundColor.copy(
               alpha = 0.8f,
