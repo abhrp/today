@@ -17,8 +17,9 @@ VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?);
 removeAllNewsItem:
 DELETE FROM NewsItem;
 
-selectAllNewsItem:
-SELECT * FROM NewsItem;
+-- rowid follows insertion order, which is the order the server returned the page in.
+selectNewsItemsByPage:
+SELECT * FROM NewsItem WHERE pageNo = :pageNo ORDER BY rowid;
 
 selectNewsItem:
 SELECT * FROM NewsItem WHERE itemId=:itemId;

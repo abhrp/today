@@ -78,8 +78,8 @@ class CacheDispatcherTest {
     val savedCache = SavedArticleCacheImpl(database, io)
 
     newsCache.removeAllNewsItems()
-    newsCache.saveAllNewsItem(listOf(item))
-    assertEquals(1, newsCache.getAllNewsItem().size)
+    newsCache.saveAllNewsItem(listOf(item), pageNo = 1)
+    assertEquals(1, newsCache.getNewsItems(1).size)
     assertEquals(item.id, articleCache.getNewsItem("1")?.id)
     articleCache.getArticle(item.id)
     savedCache.saveArticle(item.id)

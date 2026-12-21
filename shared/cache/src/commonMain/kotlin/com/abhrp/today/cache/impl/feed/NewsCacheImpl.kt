@@ -19,7 +19,7 @@ class NewsCacheImpl(
 ) : NewsCache {
   private val query = database.dbQuery
 
-  override suspend fun saveAllNewsItem(list: List<NewsItem>): Unit = withContext(ioDispatcher) {
+  override suspend fun saveAllNewsItem(list: List<NewsItem>, pageNo: Int): Unit = withContext(ioDispatcher) {
     // One transaction: a single fsync instead of one per row, and all-or-nothing.
     query.transaction {
       list.forEach { item ->
@@ -32,14 +32,14 @@ class NewsCacheImpl(
           date = item.date.toString(),
           imageUrl = item.imageUrl,
           sectionName = item.sectionName,
-          pageNo = 1,
+          pageNo = pageNo.toLong(),
         )
       }
     }
   }
 
-  override suspend fun getAllNewsItem(): List<NewsItem> = withContext(ioDispatcher) {
-    query.selectAllNewsItem(::mapAllNewsItems).executeAsList()
+  override suspend fun getNewsItems(pageNo: Int): List<NewsItem> = withContext(ioDispatcher) {
+    query.selectNewsItemsByPage(pageNo.toLong(), ::mapAllNewsItems).executeAsList()
   }
 
   override suspend fun removeAllNewsItems() {

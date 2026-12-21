@@ -50,13 +50,15 @@ class DuplicateInsertTest {
   fun overlappingFeedPagesDoNotThrowAndKeepLatestCopy() = runTest {
     val cache = NewsCacheImpl(database)
 
-    cache.saveAllNewsItem(listOf(newsItem("a"), newsItem("b")))
+    cache.saveAllNewsItem(listOf(newsItem("a"), newsItem("b")), pageNo = 1)
     // Page 2 repeats "b" because new stories shifted the offset.
-    cache.saveAllNewsItem(listOf(newsItem("b", title = "Updated"), newsItem("c")))
+    cache.saveAllNewsItem(listOf(newsItem("b", title = "Updated"), newsItem("c")), pageNo = 2)
 
-    val items = cache.getAllNewsItem().associateBy { it.itemId }
-    assertEquals(setOf("a", "b", "c"), items.keys)
-    assertEquals("Updated", items.getValue("b").title)
+    // The latest copy wins and belongs to the page it was last seen on.
+    assertEquals(listOf("a"), cache.getNewsItems(1).map { it.itemId })
+    val page2 = cache.getNewsItems(2)
+    assertEquals(listOf("b", "c"), page2.map { it.itemId })
+    assertEquals("Updated", page2.first().title)
   }
 
   @Test
@@ -78,5 +80,17 @@ class DuplicateInsertTest {
 
     assertEquals("x", cache.getSavedArticle("x"))
     assertEquals(1, database.dbQuery.selectAllSavedArticle().executeAsList().size)
+  }
+
+  @Test
+  fun feedItemsAreStoredUnderTheirPageInServerOrder() = runTest {
+    val cache = NewsCacheImpl(database)
+
+    cache.saveAllNewsItem(listOf(newsItem("z"), newsItem("a"), newsItem("m")), pageNo = 1)
+    cache.saveAllNewsItem(listOf(newsItem("q")), pageNo = 2)
+
+    assertEquals(listOf("z", "a", "m"), cache.getNewsItems(1).map { it.itemId })
+    assertEquals(listOf("q"), cache.getNewsItems(2).map { it.itemId })
+    assertEquals(emptyList(), cache.getNewsItems(3))
   }
 }
