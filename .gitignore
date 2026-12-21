@@ -15,5 +15,5 @@ docs/
 .claude
 .vscode
 .kotlin/
-
+.agent
 /android/*/google-services.json
