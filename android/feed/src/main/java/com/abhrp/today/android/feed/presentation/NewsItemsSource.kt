@@ -10,8 +10,11 @@ class NewsItemsSource(
   private val getNewsInteractor: GetNewsInteractor,
 ) : PagingSource<Int, NewsItem>() {
 
+  // Keys are page numbers, so map the anchor item position back to the page that contains it.
   override fun getRefreshKey(state: PagingState<Int, NewsItem>): Int? {
-    return state.anchorPosition
+    val anchor = state.anchorPosition ?: return null
+    val page = state.closestPageToPosition(anchor) ?: return null
+    return page.prevKey?.plus(1) ?: page.nextKey?.minus(1)
   }
 
   override suspend fun load(params: LoadParams<Int>): LoadResult<Int, NewsItem> {

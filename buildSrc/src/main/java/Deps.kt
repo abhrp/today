@@ -106,6 +106,7 @@ object Deps {
     val googleFonts by lazy { "androidx.compose.ui:ui-text-google-fonts:$composeUiVersion" }
     val coil by lazy { "io.coil-kt:coil-compose:$composeCoilVersion" }
     val paging by lazy { "androidx.paging:paging-compose:$pagingComposeVersion" }
+    val pagingTesting by lazy { "androidx.paging:paging-testing:$pagingComposeVersion" }
   }
 
   object Accompanist {
