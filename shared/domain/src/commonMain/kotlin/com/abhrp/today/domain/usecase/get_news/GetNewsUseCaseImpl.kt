@@ -7,13 +7,14 @@ import com.abhrp.today.domain.repository.NewsRepository
 import kotlin.time.Clock
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.minus
 import kotlinx.datetime.todayIn
 
 class GetNewsUseCaseImpl(
   private val repository: NewsRepository,
   private val clock: Clock = Clock.System,
-  private val timeZone: TimeZone = TimeZone.currentSystemDefault(),
+  private val timeZone: TimeZone = TimeZoneContext.System.currentTimeZone(),
 ) : GetNewsUseCase {
   override suspend fun execute(pageNo: Int): ResultState<NewsResponse> {
     // LocalDate.toString() is ISO-8601 (yyyy-MM-dd) and locale independent.

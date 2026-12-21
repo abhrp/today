@@ -16,7 +16,7 @@ import androidx.compose.material.Scaffold
 import androidx.compose.material.Text
 import androidx.compose.material.TopAppBar
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.sharp.AccountCircle
 import androidx.compose.material.icons.sharp.Home
@@ -75,7 +75,7 @@ fun NewsApp() {
     if (isBackButtonVisible) {
       {
         IconButton(onClick = { navController.popBackStack() }) {
-          Icon(imageVector = Icons.Filled.ArrowBack, contentDescription = null)
+          Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
         }
       }
     } else {

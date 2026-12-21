@@ -10,6 +10,7 @@ import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 
 class GetNewsUseCaseImplTest {
 
@@ -51,7 +52,7 @@ class GetNewsUseCaseImplTest {
   @Test
   fun usesDeviceTimeZoneForToday() = runTest {
     // 23:30 UTC on Dec 31 is already Jan 1 in Berlin.
-    val request = requestAt("2026-12-31T23:30:00Z", TimeZone.of("Europe/Berlin"))
+    val request = requestAt("2026-12-31T23:30:00Z", TimeZoneContext.System.get("Europe/Berlin"))
     assertEquals("2026-12-27", request.fromDate)
     assertEquals("2027-01-01", request.toDate)
   }

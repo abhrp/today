@@ -11,6 +11,7 @@ import kotlin.time.Instant
 import kotlinx.coroutines.delay
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
@@ -25,7 +26,7 @@ fun rememberCurrentDate(clock: Clock = Clock.System): State<String> =
   produceState(initialValue = AppDateFormatter.getFormattedDate(clock.now())) {
     while (true) {
       value = AppDateFormatter.getFormattedDate(clock.now())
-      val untilMidnight = timeUntilNextMidnight(clock.now(), TimeZone.currentSystemDefault())
+      val untilMidnight = timeUntilNextMidnight(clock.now(), TimeZoneContext.System.currentTimeZone())
       delay(minOf(untilMidnight, 1.minutes))
     }
   }
