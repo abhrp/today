@@ -45,6 +45,7 @@ object Deps {
     val htmlText by lazy { "com.github.ireward:compose-html:1.0.2" }
     val logging by lazy { "co.touchlab:kermit:$loggingLibVersion" }
     val datetime by lazy { "org.jetbrains.kotlinx:kotlinx-datetime:$dateTimeVersion" }
+    val customTabs by lazy { "androidx.browser:browser:${Versions.browserVersion}" }
   }
 
   object KtorClient {

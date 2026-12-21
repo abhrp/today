@@ -1,6 +1,6 @@
 package com.abhrp.today.android.article.ui
 
-import android.net.Uri
+import android.content.Context
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -26,6 +27,8 @@ import com.abhrp.today.android.core.components.utils.elapsedTime
 import com.abhrp.today.android.core.components.views.DateView
 import com.abhrp.today.android.core.components.views.Divider
 import com.abhrp.today.android.core.components.views.NewsThumbnailWithTag
+import com.abhrp.today.android.core.links.LinkPolicy
+import com.abhrp.today.android.core.links.openExternally
 import com.abhrp.today.android.core.navigation.navigateToArticle
 import com.abhrp.today.android.core.navigation.navigateToBrowser
 import com.abhrp.today.common.logging.AppLogger
@@ -33,6 +36,7 @@ import com.ireward.htmlcompose.HtmlText
 
 @Composable
 fun ArticleLayout(navHostController: NavHostController, data: ArticleView, modifier: Modifier = Modifier) {
+  val context = LocalContext.current
   Column(modifier = modifier
     .verticalScroll(rememberScrollState())
   ) {
@@ -66,7 +70,7 @@ fun ArticleLayout(navHostController: NavHostController, data: ArticleView, modif
       text = data.body,
       flags = HtmlCompat.FROM_HTML_MODE_LEGACY,
       linkClicked = {
-        handleNavigation(navHostController = navHostController, link = it)
+        handleNavigation(navHostController = navHostController, context = context, link = it)
       },
       style = TextStyle(
         color = MaterialTheme.colors.onBackground,
@@ -138,13 +142,10 @@ fun ArticleByLine(byline: String, modifier: Modifier = Modifier) {
   }
 }
 
-private fun handleNavigation(navHostController: NavHostController, link: String) {
-  val uri = Uri.parse(link)
-  val host = uri.host
-  val path = uri.path?.removePrefix("/")
-  if (host == "www.theguardian.com" && !path.isNullOrBlank()) {
-    navHostController.navigateToArticle(articleId = path)
-  } else {
-    navHostController.navigateToBrowser(link)
+private fun handleNavigation(navHostController: NavHostController, context: Context, link: String) {
+  when (val destination = LinkPolicy.destinationFor(link)) {
+    is LinkPolicy.Destination.Article -> navHostController.navigateToArticle(articleId = destination.articleId)
+    is LinkPolicy.Destination.InAppBrowser -> navHostController.navigateToBrowser(destination.url)
+    is LinkPolicy.Destination.External -> context.openExternally(destination.url)
   }
 }

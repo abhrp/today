@@ -66,6 +66,7 @@ dependencies {
   ksp(Deps.DaggerHilt.compiler)
 
   implementation(Deps.Tools.datetime)
+  implementation(Deps.Tools.customTabs)
 
   implementation(Deps.Accompanist.systemUiController)
 

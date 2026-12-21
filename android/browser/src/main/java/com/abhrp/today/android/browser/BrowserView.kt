@@ -5,13 +5,24 @@ import android.view.ViewGroup
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.navigation.NavHostController
+import com.abhrp.today.android.core.links.openExternally
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun BrowserView(navHostController: NavHostController, url: String) {
-  if (!BrowserClient.isUrlAllowed(url)) return
+  if (!BrowserClient.isUrlAllowed(url)) {
+    // Not for the WebView: open it outside the app and leave this empty destination.
+    val context = LocalContext.current
+    LaunchedEffect(url) {
+      context.openExternally(url)
+      navHostController.popBackStack()
+    }
+    return
+  }
 
   AndroidView(factory = {
     WebView(it).apply {

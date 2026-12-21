@@ -1,33 +1,25 @@
 package com.abhrp.today.android.browser
 
 import android.webkit.WebResourceRequest
+import android.webkit.WebView
 import android.webkit.WebViewClient
+import com.abhrp.today.android.core.links.LinkPolicy
+import com.abhrp.today.android.core.links.openExternally
 
 class BrowserClient : WebViewClient() {
 
   companion object {
-    private val ALLOWED_SCHEMES = setOf("https")
-    private val ALLOWED_HOSTS = setOf(
-      "www.theguardian.com",
-      "theguardian.com",
-      "amp.theguardian.com",
-      "guardian.co.uk",
-      "www.guardian.co.uk",
-    )
-
-    fun isUrlAllowed(url: String): Boolean {
-      val uri = android.net.Uri.parse(url)
-      val scheme = uri.scheme?.lowercase() ?: return false
-      val host = uri.host?.lowercase() ?: return false
-      return scheme in ALLOWED_SCHEMES && host in ALLOWED_HOSTS
-    }
+    fun isUrlAllowed(url: String): Boolean = LinkPolicy.isInAppBrowsable(url)
   }
 
-  override fun shouldOverrideUrlLoading(view: android.webkit.WebView?, request: WebResourceRequest?): Boolean {
+  override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
     val requestUrl = request?.url?.toString() ?: return true
-    if (!isUrlAllowed(requestUrl)) {
-      return true
+    if (isUrlAllowed(requestUrl)) return false
+    // Only allowlisted pages load in the WebView; hand the rest to Custom Tabs instead of
+    // swallowing the tap.
+    if (request.isForMainFrame && request.hasGesture()) {
+      view?.context?.openExternally(requestUrl)
     }
-    return false
+    return true
   }
 }
