@@ -4,11 +4,13 @@ import androidx.lifecycle.ViewModel
 import com.abhrp.today.android.article.entities.ArticleView
 import com.abhrp.today.android.article.mapper.ArticleViewMapper
 import com.abhrp.today.android.core.resource.ViewState
+import com.abhrp.today.common.logging.AppLogger
 import com.abhrp.today.main.interactors.get_article.GetArticleInteractor
 import com.abhrp.today.main.interactors.get_article.GetNewsItemFromCacheInteractor
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flow
 
 @HiltViewModel
@@ -19,17 +21,33 @@ class ArticleViewModel @Inject constructor(
 ) : ViewModel() {
   fun fetchArticle(itemId: String? = null, articleId: String? = null): Flow<ViewState<ArticleView>> = flow {
     emit(ViewState.Loading())
-    if (itemId.isNullOrBlank() && articleId.isNullOrBlank()) {
-      emit(ViewState.Error("id cannot be null"))
-    } else {
-      val id = articleId ?: getNewsItemFromCacheInteractor.getNewsItem(itemId!!).id
-      val response = getArticleInteractor.execute(id)
-      if (response.error != null) {
-        emit(ViewState.Error(response.error))
-      } else {
-        val viewState = articleViewMapper.map(response)
-        emit(viewState)
-      }
+    val id = resolveArticleId(itemId, articleId)
+    if (id == null) {
+      emit(ViewState.Error(ARTICLE_UNAVAILABLE))
+      return@flow
     }
+    val response = getArticleInteractor.execute(id)
+    if (response.error != null) {
+      emit(ViewState.Error(response.error))
+    } else {
+      emit(articleViewMapper.map(response))
+    }
+  }.catch { e ->
+    AppLogger.e("Failed to load article", e)
+    emit(ViewState.Error(e.message ?: ARTICLE_UNAVAILABLE))
+  }
+
+  /**
+   * Prefers an explicit article id. Otherwise looks up the feed item, which may be gone if the
+   * feed was refreshed or the process was recreated while this screen was on the back stack.
+   */
+  private suspend fun resolveArticleId(itemId: String?, articleId: String?): String? {
+    if (!articleId.isNullOrBlank()) return articleId
+    if (itemId.isNullOrBlank()) return null
+    return getNewsItemFromCacheInteractor.getNewsItem(itemId)?.id
+  }
+
+  private companion object {
+    const val ARTICLE_UNAVAILABLE = "This article is no longer available. Go back and refresh the feed."
   }
 }

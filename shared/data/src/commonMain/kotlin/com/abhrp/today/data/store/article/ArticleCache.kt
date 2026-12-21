@@ -4,7 +4,7 @@ import com.abhrp.today.common.entities.aritcle.ArticleResponse
 import com.abhrp.today.common.entities.news_feed.NewsItem
 
 interface ArticleCache {
-  suspend fun getNewsItem(itemId: String): NewsItem
+  suspend fun getNewsItem(itemId: String): NewsItem?
 
   suspend fun saveArticle(articleResponse: ArticleResponse)
 

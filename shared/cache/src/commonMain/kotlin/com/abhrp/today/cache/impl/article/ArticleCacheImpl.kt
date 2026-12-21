@@ -13,8 +13,8 @@ import kotlin.time.Instant
 class ArticleCacheImpl(database: Database) : ArticleCache {
   private val query = database.dbQuery
 
-  override suspend fun getNewsItem(itemId: String): NewsItem {
-    return query.selectNewsItem(itemId = itemId, mapper = ::mapNewsItem).executeAsOne()
+  override suspend fun getNewsItem(itemId: String): NewsItem? {
+    return query.selectNewsItem(itemId = itemId, mapper = ::mapNewsItem).executeAsOneOrNull()
   }
 
   override suspend fun saveArticle(articleResponse: ArticleResponse) {

@@ -77,6 +77,7 @@ dependencies {
   implementation(Deps.Tools.datetime)
 
   testImplementation(Deps.Testing.junit)
+  testImplementation(Deps.Coroutines.test)
 
   androidTestImplementation(Deps.AndroidTest.junit)
   androidTestImplementation(Deps.AndroidTest.espressoCore)
