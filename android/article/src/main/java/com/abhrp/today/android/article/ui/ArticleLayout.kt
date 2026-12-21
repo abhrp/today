@@ -8,7 +8,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.Icon
+import androidx.compose.material.IconToggleButton
 import androidx.compose.material.MaterialTheme
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -36,18 +41,29 @@ import com.abhrp.today.common.logging.AppLogger
 import com.ireward.htmlcompose.HtmlText
 
 @Composable
-fun ArticleLayout(navHostController: NavHostController, data: ArticleView, modifier: Modifier = Modifier) {
+fun ArticleLayout(
+  navHostController: NavHostController,
+  data: ArticleView,
+  isSaved: Boolean,
+  onToggleSaved: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
   val context = LocalContext.current
   Column(modifier = modifier
     .verticalScroll(rememberScrollState())
   ) {
-    DateView(
-      date = data.publishedDateTime,
-      color = MaterialTheme.colors.onSurface,
-      style = MaterialTheme.typography.subtitle2,
-      textAlign = TextAlign.Start,
-      modifier = Modifier.padding(all = 6.dp)
-    )
+    Row(verticalAlignment = Alignment.CenterVertically) {
+      DateView(
+        date = data.publishedDateTime,
+        color = MaterialTheme.colors.onSurface,
+        style = MaterialTheme.typography.subtitle2,
+        textAlign = TextAlign.Start,
+        modifier = Modifier
+          .weight(1f)
+          .padding(all = 6.dp)
+      )
+      SaveToggle(isSaved = isSaved, onToggle = onToggleSaved)
+    }
     ArticleTitle(title = data.headline)
     ArticleImage(viewItem = data)
     ArticleByLine(byline = data.byline)
@@ -139,5 +155,19 @@ private fun handleNavigation(navHostController: NavHostController, context: Cont
     is LinkPolicy.Destination.Article -> navHostController.navigateToArticle(articleId = destination.articleId)
     is LinkPolicy.Destination.InAppBrowser -> navHostController.navigateToBrowser(destination.url)
     is LinkPolicy.Destination.External -> context.openExternally(destination.url)
+  }
+}
+
+@Composable
+private fun SaveToggle(isSaved: Boolean, onToggle: () -> Unit) {
+  IconToggleButton(checked = isSaved, onCheckedChange = { onToggle() }) {
+    Icon(
+      imageVector = if (isSaved) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
+      // Names the action, so screen readers say what a tap will do.
+      contentDescription = stringResource(
+        id = if (isSaved) R.string.remove_saved_article else R.string.save_article,
+      ),
+      tint = if (isSaved) MaterialTheme.colors.primary else MaterialTheme.colors.onBackground,
+    )
   }
 }

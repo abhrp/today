@@ -8,8 +8,9 @@ import com.abhrp.today.domain.result.Outcome
 import com.abhrp.today.domain.usecase.GetArticleUseCase
 import com.abhrp.today.domain.usecase.GetFeedItemUseCase
 import com.abhrp.today.domain.usecase.GetNewsUseCase
-import com.abhrp.today.domain.usecase.GetSavedArticlesUseCase
-import com.abhrp.today.domain.usecase.IsArticleSavedUseCase
+import com.abhrp.today.domain.usecase.ObserveArticleSavedUseCase
+import com.abhrp.today.domain.usecase.ObserveSavedArticlesUseCase
+import com.abhrp.today.domain.usecase.RemoveSavedArticleUseCase
 import com.abhrp.today.domain.usecase.SaveArticleUseCase
 import com.abhrp.today.remote.config.NetworkInteractor
 import io.ktor.client.HttpClient
@@ -19,6 +20,7 @@ import io.ktor.http.HttpStatusCode
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.koin.dsl.koinApplication
 import org.koin.dsl.module
@@ -54,14 +56,16 @@ class SharedGraphTest {
     koin.get<GetArticleUseCase>()
     koin.get<GetFeedItemUseCase>()
     koin.get<SaveArticleUseCase>()
-    koin.get<GetSavedArticlesUseCase>()
-    koin.get<IsArticleSavedUseCase>()
+    koin.get<RemoveSavedArticleUseCase>()
+    koin.get<ObserveSavedArticlesUseCase>()
+    koin.get<ObserveArticleSavedUseCase>()
   }
 
   @Test
   fun useCasesRunThroughRepositoriesStoresAndCache() = runTest {
     // Server down and nothing cached: the error travels up unchanged.
     assertEquals(Outcome.Failure(DomainError.Http(503)), koin.get<GetNewsUseCase>()(pageNo = 1))
-    assertEquals(emptyList(), koin.get<GetSavedArticlesUseCase>()())
+    assertEquals(emptyList(), koin.get<ObserveSavedArticlesUseCase>()().first())
+    assertEquals(false, koin.get<ObserveArticleSavedUseCase>()("world/2026/dec/21/story").first())
   }
 }

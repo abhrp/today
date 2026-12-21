@@ -1,5 +1,6 @@
 package com.abhrp.today.cache.impl
 
+import kotlinx.coroutines.flow.first
 import app.cash.sqldelight.driver.jdbc.sqlite.JdbcSqliteDriver
 import com.abhrp.today.cache.Database
 import com.abhrp.today.cache.TodayDatabase
@@ -77,11 +78,11 @@ class DuplicateInsertTest {
     val cache = SavedArticleCacheImpl(database)
     ArticleCacheImpl(database).saveArticle(article("x", "Title"))
 
-    cache.saveArticle("x")
-    cache.saveArticle("x")
+    cache.saveArticle("x", Instant.parse("2026-12-21T10:00:00Z"))
+    cache.saveArticle("x", Instant.parse("2026-12-21T11:00:00Z"))
 
-    assertTrue(cache.isSaved("x"))
-    assertEquals(1, cache.getSavedArticles().size)
+    assertTrue(cache.observeIsSaved("x").first())
+    assertEquals(1, cache.observeSavedArticles().first().size)
   }
 
   @Test

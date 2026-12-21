@@ -1,0 +1,3 @@
+-- Version 1 -> 2: record when each article was saved, so Saved can be ordered by it and an undone
+-- removal goes back to its old place.
+ALTER TABLE SAVEDARTICLE ADD COLUMN savedAt INTEGER NOT NULL DEFAULT 0;

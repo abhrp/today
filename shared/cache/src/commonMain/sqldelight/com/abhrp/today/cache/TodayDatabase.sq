@@ -47,19 +47,26 @@ VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
 selectArticle:
 SELECT * FROM Article WHERE id=:id;
 
+-- Bookmarks. id is the article id (Article.id), not a feed itemId. savedAt is epoch milliseconds;
+-- rows saved before migration 1 have 0 and sort last. Saved articles are read from the Article
+-- table, so any future cache eviction there must keep rows whose id is in SAVEDARTICLE.
 CREATE TABLE SAVEDARTICLE(
-id TEXT PRIMARY KEY NOT NULL
+id TEXT PRIMARY KEY NOT NULL,
+savedAt INTEGER NOT NULL DEFAULT 0
 );
 
+-- OR IGNORE keeps the first savedAt when an article is saved twice.
 insertSavedArticle:
-INSERT OR IGNORE INTO SAVEDARTICLE(id) VALUES (?);
+INSERT OR IGNORE INTO SAVEDARTICLE(id, savedAt) VALUES (?, ?);
 
--- SAVEDARTICLE.id is the article id (Article.id). One join instead of a lookup per bookmark;
--- rowid is kept by INSERT OR IGNORE, so it orders bookmarks by when they were first saved.
+deleteSavedArticle:
+DELETE FROM SAVEDARTICLE WHERE id = :id;
+
+-- One join instead of a lookup per bookmark; a bookmark whose article is not cached is skipped.
 selectSavedArticles:
-SELECT Article.* FROM SAVEDARTICLE
+SELECT Article.*, SAVEDARTICLE.savedAt FROM SAVEDARTICLE
 INNER JOIN Article ON Article.id = SAVEDARTICLE.id
-ORDER BY SAVEDARTICLE.rowid DESC;
+ORDER BY SAVEDARTICLE.savedAt DESC, SAVEDARTICLE.rowid DESC;
 
-selectSavedArticle:
-SELECT * FROM SAVEDARTICLE WHERE id=:id;
+countSavedArticle:
+SELECT count(*) FROM SAVEDARTICLE WHERE id = :id;

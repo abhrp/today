@@ -26,7 +26,8 @@ Today/
 ├── android/                    # Android platform modules
 │   ├── app/                    # Application entry point, navigation, theme
 │   ├── feed/                   # News feed feature (ViewModel, PagingSource, UI)
-│   ├── article/                # Article detail feature (ViewModel, HTML rendering)
+│   ├── article/                # Article detail feature (ViewModel, HTML rendering, save toggle)
+│   ├── saved/                  # Saved articles tab (bookmarks, readable offline)
 │   ├── browser/                # In-app WebView browser
 │   └── core/                   # Shared Android components (navigation, theme, UI widgets)
 ├── shared/                     # Kotlin Multiplatform modules
@@ -59,6 +60,7 @@ flowchart TB
     direction LR
     feed[":android:feed<br/>FeedViewModel · NewsItemsSource"]
     article[":android:article<br/>ArticleViewModel"]
+    saved[":android:saved<br/>SavedViewModel"]
     browser[":android:browser<br/>WebView"]
   end
 
@@ -79,7 +81,7 @@ flowchart TB
   app -->|"sharedModules()"| main
   ios -->|"TodayShared framework"| main
   features --> core
-  features -->|"use cases (feed, article)"| domain
+  features -->|"use cases (feed, article, saved)"| domain
   core -->|"DomainError, ViewState"| domain
   main --> data & remote & cache
   remote & cache -->|"implement store interfaces"| data
@@ -183,15 +185,14 @@ sequenceDiagram
 | `./gradlew :shared:main:linkDebugFrameworkIosSimulatorArm64` | Build the iOS shared framework for the simulator |
 | `./gradlew generateSqlDelightInterface` | Regenerate SQLDelight database interfaces |
 
-## Module Dependency Graph
+## Database migrations
 
-```
-android:app ──┬── android:feed ──┬── shared:main ──┬── shared:domain ── shared:common
-              ├── android:article │                 ├── shared:data ──┬── shared:domain
-              ├── android:browser │                 ├── shared:remote ├── shared:common
-              ├── android:core    │                 ├── shared:cache
-              └── shared:common   └── android:core  └── shared:common
-```
+The SQLDelight schema lives in `shared/cache/src/commonMain/sqldelight`. A released schema must not
+be edited in place: change the `CREATE TABLE` in `TodayDatabase.sq` **and** add the matching
+`migrations/N.sqm` (N = the version it upgrades from). Before the change, snapshot the released
+schema with `./gradlew :shared:cache:generateCommonMainTodayDatabaseSchema` (writes
+`databases/N.db`). `./gradlew test` runs `verifySqlDelightMigration`, which fails if the migrations
+applied to the snapshots do not produce the current schema.
 
 ## Configuration
 

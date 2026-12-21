@@ -19,8 +19,9 @@ import com.abhrp.today.domain.repository.SavedArticleRepository
 import com.abhrp.today.domain.usecase.GetArticleUseCase
 import com.abhrp.today.domain.usecase.GetFeedItemUseCase
 import com.abhrp.today.domain.usecase.GetNewsUseCase
-import com.abhrp.today.domain.usecase.GetSavedArticlesUseCase
-import com.abhrp.today.domain.usecase.IsArticleSavedUseCase
+import com.abhrp.today.domain.usecase.ObserveArticleSavedUseCase
+import com.abhrp.today.domain.usecase.ObserveSavedArticlesUseCase
+import com.abhrp.today.domain.usecase.RemoveSavedArticleUseCase
 import com.abhrp.today.domain.usecase.SaveArticleUseCase
 import com.abhrp.today.remote.config.ApiConfig
 import com.abhrp.today.remote.config.NetworkInteractor
@@ -71,6 +72,7 @@ private val domainModule = module {
   factory { GetArticleUseCase(get()) }
   factory { GetFeedItemUseCase(get()) }
   factory { SaveArticleUseCase(get()) }
-  factory { GetSavedArticlesUseCase(get()) }
-  factory { IsArticleSavedUseCase(get()) }
+  factory { RemoveSavedArticleUseCase(get()) }
+  factory { ObserveSavedArticlesUseCase(get()) }
+  factory { ObserveArticleSavedUseCase(get()) }
 }

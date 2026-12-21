@@ -34,6 +34,7 @@ kotlin {
       implementation(Deps.Coroutines.core)
       implementation(Deps.Tools.datetime)
       implementation(Deps.Sql.runtime)
+      implementation(Deps.Sql.coroutines)
     }
     commonTest.dependencies {
       implementation(kotlin("test"))
@@ -55,6 +56,16 @@ sqldelight {
   databases {
     create("TodayDatabase") {
       packageName.set("com.abhrp.today.cache")
+      // Snapshots of each released schema version (N.db). verifyMigrations checks that applying
+      // the .sqm migrations to them yields the current schema.
+      schemaOutputDirectory.set(file("src/commonMain/sqldelight/databases"))
+      verifyMigrations.set(true)
     }
   }
+}
+
+// Check the .sqm migrations against the schema snapshots on every `./gradlew test`, which is what
+// CI runs; SQLDelight only hooks the check into `check` by itself.
+tasks.named("test") {
+  dependsOn("verifySqlDelightMigration")
 }

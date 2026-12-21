@@ -30,7 +30,15 @@ fun ArticleScreen(
           .fillMaxHeight()
       )
     }
-    is ViewState.Success -> ArticleLayout(navHostController, data = viewState.data)
+    is ViewState.Success -> {
+      val isSaved by viewModel.isSaved.collectAsState()
+      ArticleLayout(
+        navHostController,
+        data = viewState.data,
+        isSaved = isSaved,
+        onToggleSaved = viewModel::toggleSaved,
+      )
+    }
     is ViewState.Error -> {
       ErrorView(
         error = stringResource(id = R.string.failure_message, viewState.error.message()),

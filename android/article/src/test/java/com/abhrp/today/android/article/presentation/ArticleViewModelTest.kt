@@ -8,11 +8,21 @@ import com.abhrp.today.domain.repository.ArticleRepository
 import com.abhrp.today.domain.result.DomainError
 import com.abhrp.today.domain.result.Outcome
 import com.abhrp.today.domain.usecase.GetArticleUseCase
+import com.abhrp.today.domain.model.SavedArticle
+import com.abhrp.today.domain.repository.SavedArticleRepository
 import com.abhrp.today.domain.usecase.GetFeedItemUseCase
+import com.abhrp.today.domain.usecase.ObserveArticleSavedUseCase
+import com.abhrp.today.domain.usecase.RemoveSavedArticleUseCase
+import com.abhrp.today.domain.usecase.SaveArticleUseCase
 import kotlin.time.Instant
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -31,7 +41,24 @@ class ArticleViewModelTest {
     override suspend fun getFeedItem(itemId: String): NewsItem? = null
   }
 
+  /** Bookmarks held in memory; observeIsSaved follows them like the SQLDelight query does. */
+  private class FakeSavedRepository : SavedArticleRepository {
+    val ids = MutableStateFlow(emptySet<String>())
+
+    override suspend fun saveArticle(articleId: String, savedAt: Instant) {
+      ids.value += articleId
+    }
+
+    override suspend fun removeArticle(articleId: String) {
+      ids.value -= articleId
+    }
+
+    override fun observeSavedArticles(): Flow<List<SavedArticle>> = emptyFlow()
+    override fun observeIsSaved(articleId: String): Flow<Boolean> = ids.map { articleId in it }
+  }
+
   private val repository = FakeRepository()
+  private val savedRepository = FakeSavedRepository()
 
   // Launched from init on viewModelScope, which needs a Main dispatcher.
   @get:Rule
@@ -41,6 +68,9 @@ class ArticleViewModelTest {
     route,
     GetArticleUseCase(repository),
     GetFeedItemUseCase(repository),
+    ObserveArticleSavedUseCase(savedRepository),
+    SaveArticleUseCase(savedRepository),
+    RemoveSavedArticleUseCase(savedRepository),
   )
 
   // No navigation arguments: init emits an error without fetching.
@@ -70,20 +100,7 @@ class ArticleViewModelTest {
 
   @Test
   fun loadedArticleIsMappedForDisplay() = runTest {
-    repository.result = Outcome.Success(
-      Article(
-        id = "world/2026/dec/20/story",
-        type = "article",
-        title = "Headline",
-        body = "<p>body</p>",
-        bodyText = "body",
-        publishedAt = Instant.parse("2026-12-20T10:00:00Z"),
-        lastModified = Instant.parse("2026-12-20T11:00:00Z"),
-        publication = "The Guardian",
-        sectionName = "World",
-        sectionId = "world",
-      )
-    )
+    repository.result = Outcome.Success(story)
 
     val last = viewModel.fetchArticle(articleId = "world/2026/dec/20/story").toList().last()
 
@@ -110,4 +127,52 @@ class ArticleViewModelTest {
 
     assertEquals(2, repository.requestedIds.size)
   }
+
+  @Test
+  fun toggleSavesTheLoadedArticleAndASecondTapRemovesIt() = runTest {
+    repository.result = Outcome.Success(story)
+    val vm = viewModel(ArticleRoute(articleId = story.id))
+    assertFalse(vm.isSaved.value)
+
+    vm.toggleSaved()
+    assertEquals(setOf(story.id), savedRepository.ids.value)
+    assertTrue(vm.isSaved.value)
+
+    vm.toggleSaved()
+    assertEquals(emptySet<String>(), savedRepository.ids.value)
+    assertFalse(vm.isSaved.value)
+  }
+
+  @Test
+  fun articleOpenedFromAFeedItemIsSavedByItsArticleId() = runTest {
+    repository.result = Outcome.Success(story)
+    val vm = viewModel(ArticleRoute(itemId = "feed-item-7", articleId = story.id))
+
+    vm.toggleSaved()
+
+    assertEquals(setOf(story.id), savedRepository.ids.value)
+  }
+
+  @Test
+  fun nothingIsSavedWhenTheArticleFailedToLoad() = runTest {
+    val vm = viewModel(ArticleRoute(articleId = story.id)) // repository returns Network failure
+
+    vm.toggleSaved()
+
+    assertEquals(emptySet<String>(), savedRepository.ids.value)
+    assertFalse(vm.isSaved.value)
+  }
+
+  private val story = Article(
+    id = "world/2026/dec/20/story",
+    type = "article",
+    title = "Headline",
+    body = "<p>body</p>",
+    bodyText = "body",
+    publishedAt = Instant.parse("2026-12-20T10:00:00Z"),
+    lastModified = Instant.parse("2026-12-20T11:00:00Z"),
+    publication = "The Guardian",
+    sectionName = "World",
+    sectionId = "world",
+  )
 }

@@ -20,7 +20,7 @@ Multi-module Kotlin Multiplatform (KMP) project for Android and iOS, following C
 ## Project Structure
 - `android/`: Android-specific modules
     - `app`: Application entry point and UI orchestration
-    - `feed`, `article`, `browser`, `core`: Feature and utility modules
+    - `feed`, `article`, `saved`, `browser`, `core`: Feature and utility modules
 - `shared/`: Multiplatform modules
     - `main`: KMP bridging and DI setup
     - `domain`: Business logic, UseCases, and Repository interfaces
@@ -40,12 +40,13 @@ Multi-module Kotlin Multiplatform (KMP) project for Android and iOS, following C
     - Android Unit: `./gradlew :android:app:testDebugUnitTest`
     - Android Instrumentation: `./gradlew :android:app:connectedDebugAndroidTest`
 - **SQLDelight**: `./gradlew generateSqlDelightInterface`
+- **Schema changes**: never edit a released table in place; add `shared/cache/src/commonMain/sqldelight/migrations/N.sqm` and the `databases/N.db` snapshot (see README "Database migrations")
 
 ## Code Style & Architecture
 - **Clean Architecture**: Separation of concerns between `domain`, `data`, and presentation layers.
 - **Repository Pattern**: Data abstraction for remote and local sources.
 - **UseCase Pattern**: Business logic encapsulated in single-purpose classes.
-- **DI Strategy**: Shared bindings live in `shared/main` (`sharedModules()`); Android feature modules add their ViewModels in their own Koin module (`feedModule`, `articleModule`), registered in `TodayApplication`.
+- **DI Strategy**: Shared bindings live in `shared/main` (`sharedModules()`); Android feature modules add their ViewModels in their own Koin module (`feedModule`, `articleModule`, `savedModule`), registered in `TodayApplication`.
 - **Naming**: Follow standard Kotlin and Swift naming conventions.
 - **Formatting**: Use 2-space indentation (common in this project's Gradle files and Kotlin source).
 

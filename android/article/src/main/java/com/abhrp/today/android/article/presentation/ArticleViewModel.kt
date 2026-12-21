@@ -11,13 +11,22 @@ import com.abhrp.today.domain.result.DomainError
 import com.abhrp.today.domain.result.Outcome
 import com.abhrp.today.domain.usecase.GetArticleUseCase
 import com.abhrp.today.domain.usecase.GetFeedItemUseCase
+import com.abhrp.today.domain.usecase.ObserveArticleSavedUseCase
+import com.abhrp.today.domain.usecase.RemoveSavedArticleUseCase
+import com.abhrp.today.domain.usecase.SaveArticleUseCase
+import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /**
@@ -28,6 +37,9 @@ class ArticleViewModel(
   private val route: ArticleRoute,
   private val getArticle: GetArticleUseCase,
   private val getFeedItem: GetFeedItemUseCase,
+  private val observeArticleSaved: ObserveArticleSavedUseCase,
+  private val saveArticle: SaveArticleUseCase,
+  private val removeSavedArticle: RemoveSavedArticleUseCase,
 ) : ViewModel() {
   private val _state = MutableStateFlow<ViewState<ArticleView>>(ViewState.Loading)
 
@@ -36,11 +48,43 @@ class ArticleViewModel(
 
   private var loadJob: Job? = null
 
+  /**
+   * Id of the article on screen, set once it has loaded. Saving needs it, and a loaded article
+   * is also cached, which is what lets the saved copy open offline.
+   */
+  private val loadedArticleId = MutableStateFlow<String?>(null)
+
+  /** Whether the article on screen is saved; false until it has loaded. */
+  @OptIn(ExperimentalCoroutinesApi::class)
+  val isSaved: StateFlow<Boolean> = loadedArticleId
+    .flatMapLatest { id -> if (id == null) flowOf(false) else observeArticleSaved(id) }
+    .catch { e ->
+      AppLogger.e("Failed to read saved state", e)
+      emit(false)
+    }
+    // Eagerly, so toggleSaved always reads the current state.
+    .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
   init {
     load()
   }
 
   fun retry() = load()
+
+  fun toggleSaved() {
+    val id = loadedArticleId.value ?: return
+    val save = !isSaved.value
+    viewModelScope.launch {
+      try {
+        if (save) saveArticle(id) else removeSavedArticle(id)
+      } catch (e: CancellationException) {
+        throw e
+      } catch (e: Exception) {
+        // The icon keeps showing the stored state, so a failed write is visible as no change.
+        AppLogger.e("Failed to update saved article", e)
+      }
+    }
+  }
 
   private fun load() {
     loadJob?.cancel()
@@ -58,7 +102,10 @@ class ArticleViewModel(
     }
     when (val result = getArticle(id)) {
       is Outcome.Failure -> emit(ViewState.Error(result.error))
-      is Outcome.Success -> emit(ViewState.Success(result.value.toArticleView()))
+      is Outcome.Success -> {
+        loadedArticleId.value = result.value.id
+        emit(ViewState.Success(result.value.toArticleView()))
+      }
     }
   }.catch { e ->
     AppLogger.e("Failed to load article", e)

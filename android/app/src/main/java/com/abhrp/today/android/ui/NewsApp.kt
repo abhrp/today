@@ -54,6 +54,7 @@ import com.abhrp.today.android.core.navigation.HomeRoute
 import com.abhrp.today.android.core.navigation.SavedRoute
 import com.abhrp.today.android.core.navigation.SearchRoute
 import com.abhrp.today.android.feed.ui.HomeScreen
+import com.abhrp.today.android.saved.ui.SavedScreen
 import com.abhrp.today.android.core.components.utils.rememberCurrentDate
 
 @Composable
@@ -138,7 +139,9 @@ fun NewsApp() {
             HomeScreen(navController)
           }
           composable<SearchRoute> { ComingSoon() }
-          composable<SavedRoute> { ComingSoon() }
+          composable<SavedRoute> {
+            SavedScreen(navController)
+          }
           composable<AccountRoute> { ComingSoon() }
           composable<ArticleRoute> {
             ArticleScreen(navController)

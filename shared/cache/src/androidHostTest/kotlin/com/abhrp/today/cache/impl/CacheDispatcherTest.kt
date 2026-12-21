@@ -1,5 +1,6 @@
 package com.abhrp.today.cache.impl
 
+import kotlinx.coroutines.flow.first
 import app.cash.sqldelight.db.QueryResult
 import app.cash.sqldelight.db.SqlCursor
 import app.cash.sqldelight.db.SqlDriver
@@ -82,9 +83,10 @@ class CacheDispatcherTest {
     assertEquals(1, newsCache.getNewsItems(1).size)
     assertEquals(item.articleId, articleCache.getNewsItem("1")?.articleId)
     articleCache.getArticle(item.articleId)
-    savedCache.saveArticle(item.articleId)
-    savedCache.isSaved(item.articleId)
-    savedCache.getSavedArticles()
+    savedCache.saveArticle(item.articleId, Instant.parse("2026-12-21T10:00:00Z"))
+    savedCache.observeIsSaved(item.articleId).first()
+    savedCache.observeSavedArticles().first()
+    savedCache.removeArticle(item.articleId)
 
     assertTrue(driver.threads.isNotEmpty())
     assertEquals(setOf(IO_THREAD), driver.threads)

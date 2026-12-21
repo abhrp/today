@@ -28,6 +28,8 @@ kotlin {
     commonMain.dependencies {
       // FeedQuery exposes LocalDate.
       api(Deps.Tools.datetime)
+      // Repositories expose Flow for data that changes while it is on screen (saved articles).
+      api(Deps.Coroutines.core)
     }
     commonTest.dependencies {
       implementation(kotlin("test"))

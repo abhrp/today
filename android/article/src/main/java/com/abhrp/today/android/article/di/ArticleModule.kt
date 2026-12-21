@@ -14,6 +14,9 @@ val articleModule = module {
       route = get<SavedStateHandle>().toRoute<ArticleRoute>(),
       getArticle = get(),
       getFeedItem = get(),
+      observeArticleSaved = get(),
+      saveArticle = get(),
+      removeSavedArticle = get(),
     )
   }
 }
