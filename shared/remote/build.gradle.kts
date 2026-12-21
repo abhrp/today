@@ -54,11 +54,7 @@ kotlin {
         implementation(Deps.KtorClient.mock)
       }
     }
-    val androidMain by getting {
-      dependencies {
-        implementation(Deps.AndroidX.securityCrypto)
-      }
-    }
+    val androidMain by getting
     val androidUnitTest by getting
     val iosArm64Main by getting
     val iosSimulatorArm64Main by getting

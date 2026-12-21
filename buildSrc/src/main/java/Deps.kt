@@ -23,7 +23,6 @@ import Versions.ktorVersion
 import Versions.loggingLibVersion
 import Versions.materialVersion
 import Versions.pagingComposeVersion
-import Versions.securityCryptoVersion
 
 object Deps {
   val javaxInject by lazy { "javax.inject:javax.inject:1" }
@@ -67,7 +66,6 @@ object Deps {
   object AndroidX {
     val coreKtx by lazy { "androidx.core:core-ktx:$coreKtxVersion" }
     val appCompat by lazy { "androidx.appcompat:appcompat:$appCompatVersion" }
-    val securityCrypto by lazy { "androidx.security:security-crypto:$securityCryptoVersion" }
   }
 
   object Lifecycle {

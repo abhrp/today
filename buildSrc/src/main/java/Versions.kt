@@ -25,6 +25,5 @@ object Versions {
   const val pagingComposeVersion = "3.5.3"
   const val browserVersion = "1.10.0"
   const val dateTimeVersion = "0.9.0"
-  const val securityCryptoVersion = "1.1.0"
   const val materialVersion = "1.14.0"
 }
