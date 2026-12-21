@@ -2,14 +2,16 @@ package com.abhrp.today.android.feed.presentation
 
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
-import com.abhrp.today.common.entities.news_feed.NewsItem
-import com.abhrp.today.common.entities.ResultState.Success
-import com.abhrp.today.main.interactors.get_news.GetNewsInteractor
-import java.io.IOException
+import com.abhrp.today.android.core.errors.DomainException
+import com.abhrp.today.domain.model.NewsItem
+import com.abhrp.today.common.logging.AppLogger
+import com.abhrp.today.domain.result.DomainError
+import com.abhrp.today.domain.result.Outcome
+import com.abhrp.today.domain.usecase.GetNewsUseCase
 import kotlin.coroutines.cancellation.CancellationException
 
 class NewsItemsSource(
-  private val getNewsInteractor: GetNewsInteractor,
+  private val getNews: GetNewsUseCase,
 ) : PagingSource<Int, NewsItem>() {
 
   // Keys are page numbers, so map the anchor item position back to the page that contains it.
@@ -20,23 +22,28 @@ class NewsItemsSource(
   }
 
   override suspend fun load(params: LoadParams<Int>): LoadResult<Int, NewsItem> {
-    return try {
-      val nextPage = params.key ?: 1
-      val response = getNewsInteractor.execute(pageNo = nextPage)
-      if (response !is Success) {
-        // Surface failures to the UI (retry) instead of ending the list silently.
-        return LoadResult.Error(IOException(response.error ?: "Unable to load news"))
-      }
-      val items = response.data?.newsItems.orEmpty()
-      LoadResult.Page(
-        data = items,
-        prevKey = if (nextPage == 1) null else nextPage - 1,
-        nextKey = if (items.isEmpty()) null else response.data?.currentPage?.plus(1),
-      )
+    val pageNo = params.key ?: 1
+    val result = try {
+      getNews(pageNo)
     } catch (e: CancellationException) {
+      // Must propagate so Paging can stop the load.
       throw e
     } catch (e: Exception) {
-      LoadResult.Error(e)
+      // A bug or a local storage failure: show the error with Retry rather than crash.
+      AppLogger.e("Feed page $pageNo failed", e)
+      Outcome.Failure(DomainError.Unknown)
+    }
+    return when (result) {
+      // Surface failures to the UI (retry) instead of ending the list silently.
+      is Outcome.Failure -> LoadResult.Error(DomainException(result.error))
+      is Outcome.Success -> {
+        val page = result.value
+        LoadResult.Page(
+          data = page.items,
+          prevKey = if (pageNo == 1) null else pageNo - 1,
+          nextKey = if (page.items.isEmpty()) null else page.pageNo + 1,
+        )
+      }
     }
   }
 }

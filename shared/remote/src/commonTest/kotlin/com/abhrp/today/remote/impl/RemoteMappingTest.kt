@@ -1,0 +1,79 @@
+package com.abhrp.today.remote.impl
+
+import com.abhrp.today.domain.model.Article
+import com.abhrp.today.domain.model.FeedPage
+import com.abhrp.today.domain.model.FeedQuery
+import com.abhrp.today.domain.result.Outcome
+import com.abhrp.today.remote.config.NetworkInteractor
+import com.abhrp.today.remote.impl.article.ArticleRemoteImpl
+import com.abhrp.today.remote.impl.feed.NewsRemoteImpl
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.mock.MockEngine
+import io.ktor.client.engine.mock.respond
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.request.HttpRequestData
+import io.ktor.http.ContentType
+import io.ktor.http.HttpHeaders
+import io.ktor.http.headersOf
+import io.ktor.serialization.kotlinx.json.json
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlin.time.Instant
+import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.LocalDate
+import kotlinx.serialization.json.Json
+
+/** The API's JSON field names map onto the domain models, and queries go out in its format. */
+class RemoteMappingTest {
+  private val requests = mutableListOf<HttpRequestData>()
+
+  private fun interactor(body: String) = NetworkInteractor(
+    HttpClient(
+      MockEngine { request ->
+        requests += request
+        respond(body, headers = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString()))
+      }
+    ) {
+      install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true }) }
+    }
+  )
+
+  @Test
+  fun feedPageMapsApiFieldsAndSendsIsoDates() = runTest {
+    val body = """
+      {"total":1,"pages":1,"pageSize":20,"currentPage":2,"items":[{
+        "itemId":"item-1","id":"world/2026/dec/21/story","type":"article","title":"Title",
+        "url":"https://example.com/story","publicationDate":"2026-12-21T10:00:00Z",
+        "imageUrl":"https://example.com/i.jpg","sectionName":"World"}]}
+    """.trimIndent()
+    val query = FeedQuery(pageNo = 2, from = LocalDate(2026, 12, 16), to = LocalDate(2026, 12, 21))
+
+    val page = assertIs<Outcome.Success<FeedPage>>(NewsRemoteImpl(interactor(body)).getFeed(query)).value
+
+    assertEquals(2, page.pageNo)
+    val item = page.items.single()
+    assertEquals("world/2026/dec/21/story", item.articleId)
+    assertEquals(Instant.parse("2026-12-21T10:00:00Z"), item.publishedAt)
+    val params = requests.single().url.parameters
+    assertEquals("2026-12-16", params["fromDate"])
+    assertEquals("2026-12-21", params["toDate"])
+    assertEquals("2", params["pageNo"])
+  }
+
+  @Test
+  fun articleMapsHeadlineAndOptionalFields() = runTest {
+    val body = """
+      {"id":"world/2026/dec/21/story","type":"article","headline":"Headline","body":"<p>b</p>",
+       "bodyText":"b","publicationDate":"2026-12-21T10:00:00Z","lastModified":"2026-12-21T11:00:00Z",
+       "publication":"The Guardian","sectionName":"World","sectionId":"world"}
+    """.trimIndent()
+
+    val result = ArticleRemoteImpl(interactor(body)).getArticle("world/2026/dec/21/story")
+    val article = assertIs<Outcome.Success<Article>>(result).value
+
+    assertEquals("Headline", article.title)
+    assertEquals("", article.subtitle)
+    assertEquals("", article.imageUrl)
+  }
+}

@@ -1,63 +1,70 @@
 package com.abhrp.today.remote.config
 
-import com.abhrp.today.common.entities.ResultState
+import com.abhrp.today.domain.result.DomainError
+import com.abhrp.today.domain.result.Outcome
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.http.ContentType
+import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.headersOf
+import io.ktor.serialization.kotlinx.json.json
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertIs
-import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
+import kotlinx.io.IOException
+import kotlinx.serialization.Serializable
 
 class NetworkInteractorErrorTest {
+  @Serializable
+  private data class Payload(val value: String)
 
-  private fun interactor(engine: MockEngine) =
-    NetworkInteractor(HttpClient(engine) { expectSuccess = true }, ResponseProcessor())
-
-  @Test
-  fun successReturnsBody() = runTest {
-    val result = interactor(MockEngine { respond("hello") }).executeGET<String>("news")
-
-    assertIs<ResultState.Success<String>>(result)
-    assertEquals("hello", result.data)
-  }
-
-  @Test
-  fun httpErrorBecomesErrorWithStatusAndNoUrl() = runTest {
-    val engine = MockEngine { respond("not here", HttpStatusCode.NotFound) }
-
-    val result = interactor(engine).executeGET<String>("https://example.com/news?api_key=secret")
-
-    assertIs<ResultState.Error<String>>(result)
-    val error = result.error.orEmpty()
-    assertTrue("404" in error, error)
-    assertFalse("secret" in error, error)
-  }
-
-  @Test
-  fun exceptionMessageIsRedacted() = runTest {
-    val engine = MockEngine {
-      throw IllegalStateException("Request timeout [url=https://example.com/news?api_key=secret&pageNo=1]")
+  private fun interactor(engine: MockEngine) = NetworkInteractor(
+    HttpClient(engine) {
+      expectSuccess = true
+      install(ContentNegotiation) { json() }
     }
+  )
 
-    val result = interactor(engine).executeGET<String>("news")
+  private val jsonHeaders = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString())
 
-    assertIs<ResultState.Error<String>>(result)
-    val error = result.error.orEmpty()
-    assertFalse("secret" in error, error)
-    assertTrue("api_key=***" in error, error)
+  private suspend fun outcomeOf(engine: MockEngine) = interactor(engine).executeGET<Payload>("news")
+
+  @Test
+  fun successDecodesBody() = runTest {
+    val engine = MockEngine { respond("""{"value":"hello"}""", headers = jsonHeaders) }
+    assertEquals(Outcome.Success(Payload("hello")), outcomeOf(engine))
   }
 
   @Test
-  fun exceptionWithoutMessageStillHasError() = runTest {
-    val engine = MockEngine { throw IllegalStateException() }
+  fun notFoundIsNotFound() = runTest {
+    val engine = MockEngine { respond("not here", HttpStatusCode.NotFound) }
+    assertEquals(Outcome.Failure(DomainError.NotFound), outcomeOf(engine))
+  }
 
-    val result = interactor(engine).executeGET<String>("news")
+  @Test
+  fun otherHttpErrorsKeepTheirStatus() = runTest {
+    val engine = MockEngine { respond("boom", HttpStatusCode.ServiceUnavailable) }
+    assertEquals(Outcome.Failure(DomainError.Http(503)), outcomeOf(engine))
+  }
 
-    assertIs<ResultState.Error<String>>(result)
-    assertTrue(!result.error.isNullOrBlank())
+  @Test
+  fun malformedBodyIsParsingError() = runTest {
+    val engine = MockEngine { respond("""{"unexpected":true}""", headers = jsonHeaders) }
+    assertEquals(Outcome.Failure(DomainError.Parsing), outcomeOf(engine))
+  }
+
+  @Test
+  fun connectionFailureIsNetworkError() = runTest {
+    val engine = MockEngine { throw IOException("Unable to resolve host") }
+    assertEquals(Outcome.Failure(DomainError.Network), outcomeOf(engine))
+  }
+
+  @Test
+  fun anythingElseIsUnknown() = runTest {
+    val engine = MockEngine { throw IllegalStateException("bug") }
+    assertEquals(Outcome.Failure(DomainError.Unknown), outcomeOf(engine))
   }
 }

@@ -1,6 +1,6 @@
 package com.abhrp.today.data.store.feed
 
-import com.abhrp.today.common.entities.news_feed.NewsItem
+import com.abhrp.today.domain.model.NewsItem
 
 interface NewsCache {
   suspend fun saveAllNewsItem(list: List<NewsItem>, pageNo: Int)

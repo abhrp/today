@@ -1,8 +1,6 @@
 plugins {
   kotlin("multiplatform")
   id("com.android.kotlin.multiplatform.library")
-  id("com.google.devtools.ksp")
-  id("dagger.hilt.android.plugin")
 }
 
 kotlin {
@@ -10,8 +8,7 @@ kotlin {
     namespace = "com.abhrp.today.main"
     compileSdk = AppConfig.compileSdk
     minSdk = AppConfig.minSdk
-    // Hilt generates Java sources for the @Module classes in androidMain.
-    withJava()
+    withHostTest {}
   }
 
   listOf(
@@ -37,18 +34,20 @@ kotlin {
       implementation(project(":shared:data"))
       implementation(project(":shared:remote"))
       implementation(project(":shared:cache"))
-      implementation(Deps.DI.kodeInCore)
+      // sharedModules() returns Koin modules, so apps get Koin through this module.
+      api(Deps.DI.koinCore)
     }
     commonTest.dependencies {
       implementation(kotlin("test"))
     }
     androidMain.dependencies {
-      implementation(Deps.DI.kodeInAndroidCore)
-      implementation(Deps.DaggerHilt.android)
+      implementation(Deps.DI.koinAndroid)
+    }
+    getByName("androidHostTest").dependencies {
+      implementation(Deps.Coroutines.test)
+      implementation(Deps.Sql.jvm)
+      implementation(Deps.KtorClient.core)
+      implementation(Deps.KtorClient.mock)
     }
   }
-}
-
-dependencies {
-  add("kspAndroid", Deps.DaggerHilt.compiler)
 }

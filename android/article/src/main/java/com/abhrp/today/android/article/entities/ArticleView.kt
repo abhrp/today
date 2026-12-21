@@ -1,6 +1,5 @@
 package com.abhrp.today.android.article.entities
 
-import android.text.Spanned
 import kotlin.time.Instant
 
 data class ArticleView(

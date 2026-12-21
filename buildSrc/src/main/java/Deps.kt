@@ -1,10 +1,8 @@
-import PluginVersions.daggerHiltVersion
 import PluginVersions.sqlDelightVersion
 import Versions.androidLifecycleVersion
 import Versions.appCompatVersion
 import Versions.composeActiviyVersion
 import Versions.composeCoilVersion
-import Versions.composeHiltNavigationVersion
 import Versions.composeMaterialIconsVersion
 import Versions.composeMaterialVersion
 import Versions.composeNavigationVersion
@@ -17,7 +15,7 @@ import Versions.dateTimeVersion
 import Versions.firebaseBOMVersion
 import Versions.jUnitEspressoCore
 import Versions.jUnitExtVersion
-import Versions.kodeInVersion
+import Versions.koinVersion
 import Versions.kotlinSerializationVersion
 import Versions.ktorVersion
 import Versions.loggingLibVersion
@@ -25,12 +23,13 @@ import Versions.materialVersion
 import Versions.pagingComposeVersion
 
 object Deps {
-  val javaxInject by lazy { "javax.inject:javax.inject:1" }
   val kotlinSerialization by lazy { "org.jetbrains.kotlinx:kotlinx-serialization-core:$kotlinSerializationVersion" }
 
   object DI {
-    val kodeInCore by lazy { "org.kodein.di:kodein-di:$kodeInVersion" }
-    val kodeInAndroidCore by lazy { "org.kodein.di:kodein-di-framework-android-core:$kodeInVersion" }
+    val koinCore by lazy { "io.insert-koin:koin-core:$koinVersion" }
+    val koinAndroid by lazy { "io.insert-koin:koin-android:$koinVersion" }
+    val koinCompose by lazy { "io.insert-koin:koin-androidx-compose:$koinVersion" }
+    val koinTest by lazy { "io.insert-koin:koin-test:$koinVersion" }
   }
 
   object Coroutines {
@@ -79,10 +78,6 @@ object Deps {
     val material by lazy { "com.google.android.material:material:$materialVersion" }
   }
 
-  object DaggerHilt {
-    val android by lazy { "com.google.dagger:hilt-android:$daggerHiltVersion" }
-    val compiler by lazy { "com.google.dagger:hilt-android-compiler:$daggerHiltVersion" }
-  }
 
   object Compose {
     val ui by lazy { "androidx.compose.ui:ui:$composeUiVersion" }
@@ -96,7 +91,6 @@ object Deps {
     val runtime by lazy { "androidx.compose.runtime:runtime:$composeRuntimeVersion" }
     val activity by lazy { "androidx.activity:activity-compose:$composeActiviyVersion" }
     val navigation by lazy { "androidx.navigation:navigation-compose:$composeNavigationVersion" }
-    val hiltNavigation by lazy { "androidx.hilt:hilt-navigation-compose:$composeHiltNavigationVersion" }
     val googleFonts by lazy { "androidx.compose.ui:ui-text-google-fonts:$composeUiVersion" }
     val coil by lazy { "io.coil-kt:coil-compose:$composeCoilVersion" }
     val paging by lazy { "androidx.paging:paging-compose:$pagingComposeVersion" }

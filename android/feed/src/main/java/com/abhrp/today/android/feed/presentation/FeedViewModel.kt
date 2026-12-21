@@ -6,20 +6,14 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
-import com.abhrp.today.common.entities.news_feed.NewsItem
-import com.abhrp.today.main.interactors.get_news.GetNewsInteractor
-import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
+import com.abhrp.today.domain.model.FeedQuery
+import com.abhrp.today.domain.model.NewsItem
+import com.abhrp.today.domain.usecase.GetNewsUseCase
 import kotlinx.coroutines.flow.Flow
 
-@HiltViewModel
-internal class FeedViewModel @Inject constructor(
-  private val getNewsInteractor: GetNewsInteractor,
-) : ViewModel() {
-
-  private val _newsItems: Flow<PagingData<NewsItem>> = Pager(PagingConfig(pageSize = 20)) {
-    NewsItemsSource(getNewsInteractor)
-  }.flow.cachedIn(viewModelScope)
-
-  val newsItems = _newsItems
+internal class FeedViewModel(getNews: GetNewsUseCase) : ViewModel() {
+  val newsItems: Flow<PagingData<NewsItem>> =
+    Pager(PagingConfig(pageSize = FeedQuery.DEFAULT_PAGE_SIZE)) { NewsItemsSource(getNews) }
+      .flow
+      .cachedIn(viewModelScope)
 }

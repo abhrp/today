@@ -1,11 +1,12 @@
 package com.abhrp.today.domain.repository
 
-import com.abhrp.today.common.entities.ResultState
-import com.abhrp.today.common.entities.aritcle.ArticleResponse
-import com.abhrp.today.common.entities.news_feed.NewsItem
+import com.abhrp.today.domain.model.Article
+import com.abhrp.today.domain.model.NewsItem
+import com.abhrp.today.domain.result.Outcome
 
 interface ArticleRepository {
-  suspend fun getArticle(id: String): ResultState<ArticleResponse>
+  suspend fun getArticle(id: String): Outcome<Article>
 
-  suspend fun getNewsItem(itemId: String): NewsItem?
+  /** The feed entry with this [NewsItem.itemId] from the local feed cache, if still there. */
+  suspend fun getFeedItem(itemId: String): NewsItem?
 }

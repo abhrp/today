@@ -1,12 +1,12 @@
 package com.abhrp.today.data.store.article
 
-import com.abhrp.today.common.entities.aritcle.ArticleResponse
-import com.abhrp.today.common.entities.news_feed.NewsItem
+import com.abhrp.today.domain.model.Article
+import com.abhrp.today.domain.model.NewsItem
 
 interface ArticleCache {
   suspend fun getNewsItem(itemId: String): NewsItem?
 
-  suspend fun saveArticle(articleResponse: ArticleResponse)
+  suspend fun saveArticle(article: Article)
 
-  suspend fun getArticle(id: String): ArticleResponse?
+  suspend fun getArticle(id: String): Article?
 }

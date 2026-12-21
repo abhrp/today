@@ -1,13 +1,12 @@
 package com.abhrp.today.android.core.resource
 
-import com.abhrp.today.common.entities.ResultState
+import com.abhrp.today.domain.result.DomainError
 
-sealed class ViewState<T>(val data: T? = null, val error: String? = null) {
-  class Loading<T> : ViewState<T>()
-  class Empty<T> : ViewState<T>()
-  class Success<T>(data: T) : ViewState<T>(data = data)
+/** What a screen shows. An error always carries a [DomainError], so it always has a message. */
+sealed interface ViewState<out T> {
+  data object Loading : ViewState<Nothing>
 
-  /** Always carries a message, so an error can never render as an empty screen. */
-  class Error<T>(error: String? = null) :
-    ViewState<T>(error = error?.takeIf { it.isNotBlank() } ?: ResultState.UNKNOWN_ERROR)
+  data class Success<out T>(val data: T) : ViewState<T>
+
+  data class Error(val error: DomainError) : ViewState<Nothing>
 }

@@ -13,8 +13,6 @@ buildscript {
     classpath("com.google.gms:google-services:${PluginVersions.googleServicesVersion}")
     classpath("app.cash.sqldelight:gradle-plugin:${PluginVersions.sqlDelightVersion}")
     classpath("com.codingfeline.buildkonfig:buildkonfig-gradle-plugin:${PluginVersions.buildKonfigVersion}")
-    classpath("com.google.dagger:hilt-android-gradle-plugin:${PluginVersions.daggerHiltVersion}")
-    classpath("com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin:${PluginVersions.kspVersion}")
     classpath("org.jetbrains.kotlin:compose-compiler-gradle-plugin:${PluginVersions.kotlinVersion}")
   }
 }
@@ -24,15 +22,6 @@ allprojects {
     mavenCentral()
     maven(url = "https://jitpack.io")
     google()
-  }
-  // Dagger/Hilt bundles an older kotlin-metadata-jvm that cannot read newer Kotlin metadata.
-  // Align it with the Kotlin version until Dagger ships a compatible release.
-  configurations.configureEach {
-    resolutionStrategy.eachDependency {
-      if (requested.group == "org.jetbrains.kotlin" && requested.name == "kotlin-metadata-jvm") {
-        useVersion(PluginVersions.kotlinVersion)
-      }
-    }
   }
 }
 

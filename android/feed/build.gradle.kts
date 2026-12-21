@@ -1,7 +1,5 @@
 plugins {
   id("com.android.library")
-  id("com.google.devtools.ksp")
-  id("dagger.hilt.android.plugin")
   id("org.jetbrains.kotlin.plugin.compose")
 }
 
@@ -43,7 +41,7 @@ kotlin {
 
 dependencies {
   implementation(project(":shared:common"))
-  implementation(project(":shared:main"))
+  implementation(project(":shared:domain"))
   implementation(project(":android:core"))
 
   implementation(Deps.AndroidX.coreKtx)
@@ -57,9 +55,6 @@ dependencies {
 
   implementation(Deps.Coroutines.android)
 
-  implementation(Deps.DaggerHilt.android)
-  ksp(Deps.DaggerHilt.compiler)
-
   implementation(Deps.Compose.ui)
   debugImplementation(Deps.Compose.uiTooling)
   implementation(Deps.Compose.uiToolingPreview)
@@ -69,8 +64,8 @@ dependencies {
   implementation(Deps.Compose.runtime)
   implementation(Deps.Compose.activity)
   implementation(Deps.Compose.navigation)
-  implementation(Deps.Compose.hiltNavigation)
   implementation(Deps.Compose.paging)
+  implementation(Deps.DI.koinCompose)
 
   implementation(Deps.Tools.datetime)
 

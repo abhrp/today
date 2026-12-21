@@ -11,7 +11,7 @@ import androidx.navigation.NavHostController
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemContentType
 import androidx.paging.compose.itemKey
-import com.abhrp.today.common.entities.news_feed.NewsItem
+import com.abhrp.today.domain.model.NewsItem
 
 @Composable
 fun FeedList(newsItems: LazyPagingItems<NewsItem>, navHostController: NavHostController) {

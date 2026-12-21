@@ -26,8 +26,8 @@ kotlin {
 
   sourceSets {
     commonMain.dependencies {
-      implementation(project(":shared:common"))
-      implementation(Deps.Tools.datetime)
+      // FeedQuery exposes LocalDate.
+      api(Deps.Tools.datetime)
     }
     commonTest.dependencies {
       implementation(kotlin("test"))

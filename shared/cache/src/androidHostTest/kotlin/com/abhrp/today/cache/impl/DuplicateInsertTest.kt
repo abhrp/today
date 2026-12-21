@@ -6,11 +6,12 @@ import com.abhrp.today.cache.TodayDatabase
 import com.abhrp.today.cache.impl.article.ArticleCacheImpl
 import com.abhrp.today.cache.impl.feed.NewsCacheImpl
 import com.abhrp.today.cache.impl.saved_article.SavedArticleCacheImpl
-import com.abhrp.today.common.entities.aritcle.ArticleResponse
-import com.abhrp.today.common.entities.news_feed.NewsItem
+import com.abhrp.today.domain.model.Article
+import com.abhrp.today.domain.model.NewsItem
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 import kotlin.time.Instant
 import kotlinx.coroutines.test.runTest
 
@@ -24,22 +25,22 @@ class DuplicateInsertTest {
 
   private fun newsItem(itemId: String, title: String = "Title $itemId") = NewsItem(
     itemId = itemId,
-    id = "section/2026/dec/20/$itemId",
+    articleId = "section/2026/dec/20/$itemId",
     type = "article",
     title = title,
     url = "https://example.com/$itemId",
-    date = Instant.parse("2026-12-20T10:00:00Z"),
+    publishedAt = Instant.parse("2026-12-20T10:00:00Z"),
     imageUrl = "https://example.com/$itemId.jpg",
     sectionName = "News",
   )
 
-  private fun article(id: String, title: String) = ArticleResponse(
+  private fun article(id: String, title: String) = Article(
     id = id,
     type = "article",
     title = title,
     body = "<p>body</p>",
     bodyText = "body",
-    date = Instant.parse("2026-12-20T10:00:00Z"),
+    publishedAt = Instant.parse("2026-12-20T10:00:00Z"),
     lastModified = Instant.parse("2026-12-20T11:00:00Z"),
     publication = "Publication",
     sectionName = "News",
@@ -79,8 +80,8 @@ class DuplicateInsertTest {
     cache.saveArticle("x")
     cache.saveArticle("x")
 
-    assertEquals("x", cache.getSavedArticle("x"))
-    assertEquals(1, cache.getAllSavedArticles().size)
+    assertTrue(cache.isSaved("x"))
+    assertEquals(1, cache.getSavedArticles().size)
   }
 
   @Test

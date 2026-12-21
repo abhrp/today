@@ -1,8 +1,7 @@
 plugins {
   id("com.android.library")
-  id("com.google.devtools.ksp")
-  id("dagger.hilt.android.plugin")
   id("org.jetbrains.kotlin.plugin.compose")
+  kotlin("plugin.serialization")
 }
 
 android {
@@ -45,8 +44,11 @@ kotlin {
 
 dependencies {
   implementation(project(":shared:common"))
+  // ViewState and error messages are expressed in domain errors.
+  api(project(":shared:domain"))
+  // Type-safe navigation routes are @Serializable.
+  implementation(Deps.kotlinSerialization)
 
-  implementation(Deps.javaxInject)
   implementation(Deps.Coroutines.android)
 
   implementation(Deps.Compose.ui)
@@ -60,12 +62,8 @@ dependencies {
   implementation(Deps.Compose.navigation)
   implementation(Deps.Compose.coil)
 
-  implementation(Deps.DaggerHilt.android)
-  ksp(Deps.DaggerHilt.compiler)
-
   implementation(Deps.Tools.datetime)
   implementation(Deps.Tools.customTabs)
-
 
   debugImplementation(Deps.Compose.uiTooling)
 

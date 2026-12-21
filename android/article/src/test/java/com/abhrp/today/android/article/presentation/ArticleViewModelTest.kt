@@ -1,14 +1,15 @@
 package com.abhrp.today.android.article.presentation
 
-import androidx.lifecycle.SavedStateHandle
-import com.abhrp.today.android.article.mapper.ArticleViewMapper
-import com.abhrp.today.android.core.navigation.NavParams
+import com.abhrp.today.android.core.navigation.ArticleRoute
 import com.abhrp.today.android.core.resource.ViewState
-import com.abhrp.today.common.entities.ResultState
-import com.abhrp.today.common.entities.aritcle.ArticleResponse
-import com.abhrp.today.common.entities.news_feed.NewsItem
-import com.abhrp.today.main.interactors.get_article.GetArticleInteractor
-import com.abhrp.today.main.interactors.get_article.GetNewsItemFromCacheInteractor
+import com.abhrp.today.domain.model.Article
+import com.abhrp.today.domain.model.NewsItem
+import com.abhrp.today.domain.repository.ArticleRepository
+import com.abhrp.today.domain.result.DomainError
+import com.abhrp.today.domain.result.Outcome
+import com.abhrp.today.domain.usecase.GetArticleUseCase
+import com.abhrp.today.domain.usecase.GetFeedItemUseCase
+import kotlin.time.Instant
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -17,89 +18,96 @@ import org.junit.Rule
 import org.junit.Test
 
 class ArticleViewModelTest {
-
-  private class FakeGetArticle : GetArticleInteractor {
+  /** Feed cache is empty, as after a refresh; every article fetch returns [result]. */
+  private class FakeRepository : ArticleRepository {
     val requestedIds = mutableListOf<String>()
-    var result: ResultState<ArticleResponse> = ResultState.Error("offline")
-    override suspend fun execute(id: String): ResultState<ArticleResponse> {
+    var result: Outcome<Article> = Outcome.Failure(DomainError.Network)
+
+    override suspend fun getArticle(id: String): Outcome<Article> {
       requestedIds += id
       return result
     }
+
+    override suspend fun getFeedItem(itemId: String): NewsItem? = null
   }
 
-  private class MissingNewsItem : GetNewsItemFromCacheInteractor {
-    override suspend fun getNewsItem(itemId: String): NewsItem? = null
-  }
-
-  private val getArticle = FakeGetArticle()
+  private val repository = FakeRepository()
 
   // Launched from init on viewModelScope, which needs a Main dispatcher.
   @get:Rule
   val mainDispatcher = MainDispatcherRule()
 
-  private fun viewModel(vararg args: Pair<String, String>) = ArticleViewModel(
-    SavedStateHandle(mapOf(*args)),
-    getArticle,
-    MissingNewsItem(),
-    ArticleViewMapper(),
+  private fun viewModel(route: ArticleRoute = ArticleRoute()) = ArticleViewModel(
+    route,
+    GetArticleUseCase(repository),
+    GetFeedItemUseCase(repository),
   )
 
-  // No navigation arguments: init emits an error without calling the interactor.
+  // No navigation arguments: init emits an error without fetching.
   private val viewModel by lazy { viewModel() }
 
   @Test
-  fun feedItemMissingFromCacheEmitsErrorInsteadOfCrashing() = runTest {
+  fun feedItemMissingFromCacheIsNotFoundInsteadOfCrash() = runTest {
     val states = viewModel.fetchArticle(itemId = "evicted-item").toList()
 
-    assertTrue(states.first() is ViewState.Loading)
-    val last = states.last()
-    assertTrue(last is ViewState.Error)
-    assertTrue(last.error!!.contains("no longer available"))
-    assertTrue(getArticle.requestedIds.isEmpty())
+    assertEquals(ViewState.Loading, states.first())
+    assertEquals(ViewState.Error(DomainError.NotFound), states.last())
+    assertTrue(repository.requestedIds.isEmpty())
   }
 
   @Test
   fun explicitArticleIdSkipsCacheLookup() = runTest {
     val states = viewModel.fetchArticle(itemId = "evicted-item", articleId = "world/2026/dec/20/story").toList()
 
-    assertEquals(listOf("world/2026/dec/20/story"), getArticle.requestedIds)
-    assertEquals("offline", states.last().error)
+    assertEquals(listOf("world/2026/dec/20/story"), repository.requestedIds)
+    assertEquals(ViewState.Error(DomainError.Network), states.last())
   }
 
   @Test
-  fun noIdsEmitsError() = runTest {
-    val states = viewModel.fetchArticle().toList()
-    assertTrue(states.last() is ViewState.Error)
+  fun noIdsIsNotFound() = runTest {
+    assertEquals(ViewState.Error(DomainError.NotFound), viewModel.fetchArticle().toList().last())
   }
 
   @Test
-  fun errorWithoutMessageStillRendersError() = runTest {
-    getArticle.result = ResultState.Error(null)
+  fun loadedArticleIsMappedForDisplay() = runTest {
+    repository.result = Outcome.Success(
+      Article(
+        id = "world/2026/dec/20/story",
+        type = "article",
+        title = "Headline",
+        body = "<p>body</p>",
+        bodyText = "body",
+        publishedAt = Instant.parse("2026-12-20T10:00:00Z"),
+        lastModified = Instant.parse("2026-12-20T11:00:00Z"),
+        publication = "The Guardian",
+        sectionName = "World",
+        sectionId = "world",
+      )
+    )
 
     val last = viewModel.fetchArticle(articleId = "world/2026/dec/20/story").toList().last()
 
-    // Before the fix a null message fell through to the mapper and became ViewState.Empty,
-    // which renders nothing.
-    assertTrue(last is ViewState.Error)
-    assertTrue(!last.error.isNullOrBlank())
+    val article = (last as ViewState.Success).data
+    assertEquals("Headline", article.headline)
+    assertEquals("World", article.sectionName)
   }
 
   @Test
-  fun loadsOnceFromSavedStateHandleArguments() = runTest {
-    val vm = viewModel(NavParams.ARTICLE_ID to "world/2026/dec/20/story")
+  fun loadsOnceFromRoute() = runTest {
+    val vm = viewModel(ArticleRoute(articleId = "world/2026/dec/20/story"))
 
-    assertEquals("offline", vm.state.value.error)
+    assertEquals(ViewState.Error(DomainError.Network), vm.state.value)
     // Reading state again, as a recreated screen does after rotation, must not fetch again.
     vm.state.value
-    assertEquals(listOf("world/2026/dec/20/story"), getArticle.requestedIds)
+    assertEquals(listOf("world/2026/dec/20/story"), repository.requestedIds)
   }
 
   @Test
   fun retryFetchesAgain() = runTest {
-    val vm = viewModel(NavParams.ARTICLE_ID to "world/2026/dec/20/story")
+    val vm = viewModel(ArticleRoute(articleId = "world/2026/dec/20/story"))
 
     vm.retry()
 
-    assertEquals(2, getArticle.requestedIds.size)
+    assertEquals(2, repository.requestedIds.size)
   }
 }

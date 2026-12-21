@@ -4,10 +4,14 @@ import androidx.paging.PagingConfig
 import androidx.paging.PagingSource
 import androidx.paging.PagingSource.LoadResult
 import androidx.paging.PagingState
-import com.abhrp.today.common.entities.ResultState
-import com.abhrp.today.common.entities.news_feed.NewsItem
-import com.abhrp.today.common.entities.news_feed.NewsResponse
-import com.abhrp.today.main.interactors.get_news.GetNewsInteractor
+import com.abhrp.today.android.core.errors.DomainException
+import com.abhrp.today.domain.model.FeedPage
+import com.abhrp.today.domain.model.FeedQuery
+import com.abhrp.today.domain.model.NewsItem
+import com.abhrp.today.domain.repository.NewsRepository
+import com.abhrp.today.domain.result.DomainError
+import com.abhrp.today.domain.result.Outcome
+import com.abhrp.today.domain.usecase.GetNewsUseCase
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Instant
 import kotlinx.coroutines.runBlocking
@@ -19,22 +23,24 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class NewsItemsSourceTest {
-
   private val pageSize = 20
-
-  private object UnusedInteractor : GetNewsInteractor {
-    override suspend fun execute(pageNo: Int): ResultState<NewsResponse> = error("not used")
-  }
 
   private fun item(index: Int) = NewsItem(
     itemId = "item-$index",
-    id = "id-$index",
+    articleId = "id-$index",
     type = "article",
     title = "Title $index",
     url = "https://example.com/$index",
-    date = Instant.parse("2026-12-20T10:00:00Z"),
+    publishedAt = Instant.parse("2026-12-20T10:00:00Z"),
     imageUrl = "",
     sectionName = "News",
+  )
+
+  /** GetNewsUseCase over a repository that answers every query with [answer]. */
+  private fun getNews(answer: (FeedQuery) -> Outcome<FeedPage>) = GetNewsUseCase(
+    object : NewsRepository {
+      override suspend fun getFeed(query: FeedQuery) = answer(query)
+    }
   )
 
   private fun page(pageNo: Int, lastPage: Int) = LoadResult.Page(
@@ -50,7 +56,7 @@ class NewsItemsSourceTest {
     leadingPlaceholderCount = 0,
   )
 
-  private val source = NewsItemsSource(UnusedInteractor)
+  private val source = NewsItemsSource(getNews { error("not used") })
 
   @Test
   fun refreshKeyIsPageContainingAnchorNotItemIndex() {
@@ -73,29 +79,22 @@ class NewsItemsSourceTest {
     assertNull(source.getRefreshKey(state(anchorPosition = null, 1, 2)))
   }
 
-  private class StubInteractor(private val result: ResultState<NewsResponse>) : GetNewsInteractor {
-    override suspend fun execute(pageNo: Int) = result
-  }
-
-  private fun response(currentPage: Int, items: List<NewsItem>) =
-    NewsResponse(total = 100, pages = 5, pageSize = pageSize, currentPage = currentPage, newsItems = items)
-
-  private suspend fun load(result: ResultState<NewsResponse>, key: Int? = null) =
-    NewsItemsSource(StubInteractor(result)).load(
+  private suspend fun load(result: Outcome<FeedPage>, key: Int? = null) =
+    NewsItemsSource(getNews { result }).load(
       PagingSource.LoadParams.Refresh(key = key, loadSize = pageSize, placeholdersEnabled = false)
     )
 
   @Test
-  fun failedResponseIsLoadErrorNotEndOfList() = runTest {
-    val result = load(ResultState.Error("Unable to resolve host"))
+  fun failureIsLoadErrorCarryingTheDomainError() = runTest {
+    val result = load(Outcome.Failure(DomainError.Network))
 
     assertTrue(result is LoadResult.Error)
-    assertEquals("Unable to resolve host", (result as LoadResult.Error).throwable.message)
+    assertEquals(DomainError.Network, ((result as LoadResult.Error).throwable as DomainException).error)
   }
 
   @Test
   fun successfulPageLinksToNeighbours() = runTest {
-    val result = load(ResultState.Success(response(currentPage = 2, items = listOf(item(1)))), key = 2)
+    val result = load(Outcome.Success(FeedPage(pageNo = 2, items = listOf(item(1)))), key = 2)
 
     val page = result as LoadResult.Page
     assertEquals(1, page.prevKey)
@@ -103,23 +102,28 @@ class NewsItemsSourceTest {
   }
 
   @Test
+  fun unexpectedExceptionIsLoadErrorNotCrash() = runTest {
+    val result = NewsItemsSource(getNews { throw IllegalStateException("disk full") }).load(
+      PagingSource.LoadParams.Refresh(key = null, loadSize = pageSize, placeholdersEnabled = false)
+    )
+
+    assertEquals(DomainError.Unknown, ((result as LoadResult.Error).throwable as DomainException).error)
+  }
+
+  @Test
   fun cancellationPropagatesInsteadOfBecomingLoadError() {
-    val cancelling = object : GetNewsInteractor {
-      override suspend fun execute(pageNo: Int): ResultState<NewsResponse> = throw CancellationException("scope cancelled")
-    }
+    val cancelling = NewsItemsSource(getNews { throw CancellationException("scope cancelled") })
 
     assertThrows(CancellationException::class.java) {
       runBlocking {
-        NewsItemsSource(cancelling).load(
-          PagingSource.LoadParams.Refresh(key = null, loadSize = pageSize, placeholdersEnabled = false)
-        )
+        cancelling.load(PagingSource.LoadParams.Refresh(key = null, loadSize = pageSize, placeholdersEnabled = false))
       }
     }
   }
 
   @Test
   fun emptyPageEndsTheList() = runTest {
-    val result = load(ResultState.Success(response(currentPage = 4, items = emptyList())), key = 4)
+    val result = load(Outcome.Success(FeedPage(pageNo = 4, items = emptyList())), key = 4)
 
     assertNull((result as LoadResult.Page).nextKey)
   }

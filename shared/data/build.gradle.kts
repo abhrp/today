@@ -26,8 +26,8 @@ kotlin {
 
   sourceSets {
     commonMain.dependencies {
-      implementation(project(":shared:domain"))
-      implementation(project(":shared:common"))
+      // Store interfaces speak domain types, so remote and cache see them through this module.
+      api(project(":shared:domain"))
     }
     commonTest.dependencies {
       implementation(kotlin("test"))

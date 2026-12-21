@@ -1,7 +1,6 @@
 plugins {
   kotlin("multiplatform")
   id("com.android.kotlin.multiplatform.library")
-  kotlin("plugin.serialization")
 }
 
 kotlin {
@@ -27,9 +26,7 @@ kotlin {
 
   sourceSets {
     commonMain.dependencies {
-      implementation(Deps.kotlinSerialization)
       implementation(Deps.Tools.logging)
-      implementation(Deps.Tools.datetime)
     }
     commonTest.dependencies {
       implementation(kotlin("test"))

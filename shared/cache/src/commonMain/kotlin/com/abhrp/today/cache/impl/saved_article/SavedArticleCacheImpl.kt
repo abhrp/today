@@ -1,13 +1,13 @@
 package com.abhrp.today.cache.impl.saved_article
 
 import com.abhrp.today.cache.Database
-import com.abhrp.today.common.entities.aritcle.ArticleResponse
+import com.abhrp.today.cache.impl.articleRow
 import com.abhrp.today.data.store.saved_article.SavedArticleCache
+import com.abhrp.today.domain.model.Article
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
-import kotlin.time.Instant
 
 /**
  * SQLDelight's execute calls block, so every query runs on [ioDispatcher] rather than on the
@@ -23,41 +23,11 @@ class SavedArticleCacheImpl(
     withContext(ioDispatcher) { query.insertSavedArticle(articleId) }
   }
 
-  override suspend fun getAllSavedArticles(): List<ArticleResponse> = withContext(ioDispatcher) {
-    query.selectSavedArticles(::mapArticle).executeAsList()
+  override suspend fun getSavedArticles(): List<Article> = withContext(ioDispatcher) {
+    query.selectSavedArticles(::articleRow).executeAsList()
   }
 
-  override suspend fun getSavedArticle(articleId: String): String? = withContext(ioDispatcher) {
-    query.selectSavedArticle(articleId).executeAsOneOrNull()
+  override suspend fun isSaved(articleId: String): Boolean = withContext(ioDispatcher) {
+    query.selectSavedArticle(articleId).executeAsOneOrNull() != null
   }
-
-  private fun mapArticle(
-    id: String,
-    type: String,
-    title: String,
-    subTitle: String,
-    byline: String,
-    body: String,
-    bodyText: String,
-    date: String,
-    lastModified: String,
-    imageUrl: String,
-    publication: String,
-    sectionName: String,
-    sectionId: String
-  ) = ArticleResponse(
-    id = id,
-    type = type,
-    title = title,
-    subTitle = subTitle,
-    byline = byline,
-    body = body,
-    bodyText = bodyText,
-    date = Instant.parse(date),
-    lastModified = Instant.parse(lastModified),
-    imageUrl = imageUrl,
-    publication  = publication,
-    sectionName = sectionName,
-    sectionId = sectionId,
-  )
 }

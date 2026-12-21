@@ -8,12 +8,12 @@ Today fetches articles from a news API (via Firebase Cloud Functions), displays 
 
 | Layer | Technology |
 |-------|-----------|
-| **Shared Logic** | Kotlin Multiplatform (1.9.22) |
+| **Shared Logic** | Kotlin Multiplatform (2.5) |
 | **Android UI** | Jetpack Compose |
 | **iOS UI** | SwiftUI (first feed page) |
-| **DI (Android)** | Dagger Hilt |
-| **DI (Shared/iOS)** | Kodein |
-| **Networking** | Ktor Client (OkHttp engine) |
+| **DI** | Koin (one graph for shared code, Android and iOS) |
+| **Navigation (Android)** | Navigation Compose with type-safe routes |
+| **Networking** | Ktor Client (OkHttp on Android, Darwin on iOS) |
 | **Database** | SQLDelight |
 | **Serialization** | kotlinx.serialization |
 | **Logging** | Kermit |
@@ -30,12 +30,12 @@ Today/
 │   ├── browser/                # In-app WebView browser
 │   └── core/                   # Shared Android components (navigation, theme, UI widgets)
 ├── shared/                     # Kotlin Multiplatform modules
-│   ├── common/                 # Entities, data models, utilities, logging
-│   ├── domain/                 # Use cases and repository interfaces
+│   ├── common/                 # Logging and small platform utilities
+│   ├── domain/                 # Domain models, typed errors, use cases, repository interfaces
 │   ├── data/                   # Repository implementations, data store interfaces
-│   ├── remote/                 # Ktor networking, API config, response processing
-│   ├── cache/                  # SQLDelight database, local storage
-│   └── main/                   # DI orchestration (Hilt modules + Kodein modules)
+│   ├── remote/                 # Ktor networking, API DTOs and their mapping to domain models
+│   ├── cache/                  # SQLDelight database and its mapping to domain models
+│   └── main/                   # Koin graph (sharedModules) and the iOS entry point
 ├── iOS/                        # iOS app (SwiftUI)
 ├── buildSrc/                   # Dependency and version management
 └── .github/workflows/          # CI configuration
@@ -46,18 +46,23 @@ Today/
 The project follows **Clean Architecture** with dependencies flowing inward:
 
 ```
-Presentation (Android/iOS)
-  └── Interactors (shared:main)
-       └── Use Cases (shared:domain)
-            └── Repositories (shared:data)
-                 ├── Remote (shared:remote) ── Ktor ── API
-                 └── Cache (shared:cache) ── SQLDelight ── Local DB
+Presentation (Android ViewModels / iOS NewsFeed)
+  └── Use Cases (shared:domain)
+       └── Repositories (shared:data)
+            ├── Remote (shared:remote) ── Ktor ── API
+            └── Cache (shared:cache) ── SQLDelight ── Local DB
 ```
 
-- **domain** contains pure business logic with no infrastructure dependencies
-- **data** defines store interfaces and implements repositories (remote-first, cache-fallback for articles)
-- **remote** and **cache** implement the store interfaces
-- **main** wires everything together via Hilt (Android) and Kodein (iOS/shared)
+- **domain** holds the models (`NewsItem`, `Article`, `FeedPage`), the `Outcome`/`DomainError` result
+  types, use cases (`operator fun invoke`) and repository interfaces. It has no infrastructure dependencies.
+- **data** defines store interfaces in domain types and implements the repositories (remote first,
+  cache fallback for feed pages and articles).
+- **remote** and **cache** implement the store interfaces and keep their own types internal: API DTOs
+  and SQLDelight rows are mapped to domain models where they are read. Network failures become a
+  `DomainError` (`Network`, `Http(code)`, `Parsing`, `NotFound`, `Unknown`).
+- **main** builds the single Koin graph (`sharedModules()`). Android adds its feature ViewModels to it
+  in `TodayApplication`; iOS reaches it through `NewsFeed`.
+- Android screens hold a `StateFlow` of `ViewState` and turn a `DomainError` into a localized message.
 
 ## Prerequisites
 

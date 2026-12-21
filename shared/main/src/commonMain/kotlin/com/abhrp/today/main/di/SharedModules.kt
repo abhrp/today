@@ -1,0 +1,76 @@
+package com.abhrp.today.main.di
+
+import com.abhrp.today.cache.Database
+import com.abhrp.today.cache.DatabaseDriverFactory
+import com.abhrp.today.cache.impl.article.ArticleCacheImpl
+import com.abhrp.today.cache.impl.feed.NewsCacheImpl
+import com.abhrp.today.cache.impl.saved_article.SavedArticleCacheImpl
+import com.abhrp.today.data.repository.ArticleRepositoryImpl
+import com.abhrp.today.data.repository.NewsRepositoryImpl
+import com.abhrp.today.data.repository.SavedArticleRepositoryImpl
+import com.abhrp.today.data.store.article.ArticleCache
+import com.abhrp.today.data.store.article.ArticleRemote
+import com.abhrp.today.data.store.feed.NewsCache
+import com.abhrp.today.data.store.feed.NewsRemote
+import com.abhrp.today.data.store.saved_article.SavedArticleCache
+import com.abhrp.today.domain.repository.ArticleRepository
+import com.abhrp.today.domain.repository.NewsRepository
+import com.abhrp.today.domain.repository.SavedArticleRepository
+import com.abhrp.today.domain.usecase.GetArticleUseCase
+import com.abhrp.today.domain.usecase.GetFeedItemUseCase
+import com.abhrp.today.domain.usecase.GetNewsUseCase
+import com.abhrp.today.domain.usecase.GetSavedArticlesUseCase
+import com.abhrp.today.domain.usecase.IsArticleSavedUseCase
+import com.abhrp.today.domain.usecase.SaveArticleUseCase
+import com.abhrp.today.remote.config.ApiConfig
+import com.abhrp.today.remote.config.NetworkInteractor
+import com.abhrp.today.remote.impl.article.ArticleRemoteImpl
+import com.abhrp.today.remote.impl.feed.NewsRemoteImpl
+import org.koin.core.module.Module
+import org.koin.dsl.module
+
+/** Facts about the running app that only the platform knows. */
+class AppEnvironment(
+  /** True for debuggable builds; turns on HTTP logging (secrets redacted). */
+  val isDebug: Boolean,
+)
+
+/**
+ * The single dependency graph for shared code, used by Android (with its feature modules added)
+ * and iOS. [platformModule] supplies the platform-specific pieces: DatabaseDriverFactory,
+ * Identity and [AppEnvironment].
+ */
+fun sharedModules(): List<Module> =
+  listOf(platformModule(), remoteModule, cacheModule, dataModule, domainModule)
+
+internal expect fun platformModule(): Module
+
+private val remoteModule = module {
+  single { ApiConfig(identity = get(), isDebug = get<AppEnvironment>().isDebug) }
+  single { NetworkInteractor(get<ApiConfig>()) }
+  single<NewsRemote> { NewsRemoteImpl(get()) }
+  single<ArticleRemote> { ArticleRemoteImpl(get()) }
+}
+
+private val cacheModule = module {
+  // One database (and so one SQLite connection) for the whole process.
+  single { Database(get<DatabaseDriverFactory>()) }
+  single<NewsCache> { NewsCacheImpl(get()) }
+  single<ArticleCache> { ArticleCacheImpl(get()) }
+  single<SavedArticleCache> { SavedArticleCacheImpl(get()) }
+}
+
+private val dataModule = module {
+  single<NewsRepository> { NewsRepositoryImpl(get(), get()) }
+  single<ArticleRepository> { ArticleRepositoryImpl(get(), get()) }
+  single<SavedArticleRepository> { SavedArticleRepositoryImpl(get()) }
+}
+
+private val domainModule = module {
+  factory { GetNewsUseCase(get()) }
+  factory { GetArticleUseCase(get()) }
+  factory { GetFeedItemUseCase(get()) }
+  factory { SaveArticleUseCase(get()) }
+  factory { GetSavedArticlesUseCase(get()) }
+  factory { IsArticleSavedUseCase(get()) }
+}

@@ -5,10 +5,10 @@
 Multi-module Kotlin Multiplatform (KMP) project for Android and iOS, following Clean Architecture.
 
 ## Tech Stack
-- **Languages**: Kotlin (1.9.22), Swift
+- **Languages**: Kotlin (2.5), Swift
 - **UI (Android)**: Jetpack Compose
 - **UI (iOS)**: SwiftUI
-- **DI**: Hilt (Android), Kodein (Shared/KMP)
+- **DI**: Koin (single graph for shared code, Android and iOS)
 - **Networking**: Ktor Client
 - **Database**: SQLDelight (Local caching)
 - **Concurrency**: Coroutines
@@ -45,7 +45,7 @@ Multi-module Kotlin Multiplatform (KMP) project for Android and iOS, following C
 - **Clean Architecture**: Separation of concerns between `domain`, `data`, and presentation layers.
 - **Repository Pattern**: Data abstraction for remote and local sources.
 - **UseCase Pattern**: Business logic encapsulated in single-purpose classes.
-- **DI Strategy**: Use Hilt for Android-specific components and Kodein for cross-platform common logic.
+- **DI Strategy**: Shared bindings live in `shared/main` (`sharedModules()`); Android feature modules add their ViewModels in their own Koin module (`feedModule`, `articleModule`), registered in `TodayApplication`.
 - **Naming**: Follow standard Kotlin and Swift naming conventions.
 - **Formatting**: Use 2-space indentation (common in this project's Gradle files and Kotlin source).
 

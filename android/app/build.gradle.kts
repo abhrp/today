@@ -1,8 +1,6 @@
 plugins {
   id("com.android.application")
   id("com.google.gms.google-services")
-  id("com.google.devtools.ksp")
-  id("dagger.hilt.android.plugin")
   id("org.jetbrains.kotlin.plugin.compose")
 }
 
@@ -52,6 +50,7 @@ dependencies {
   implementation(project(":android:feed"))
   implementation(project(":android:core"))
   implementation(project(":shared:common"))
+  implementation(project(":shared:main"))
 
   implementation(platform(Deps.Firebase.bom))
 
@@ -66,9 +65,6 @@ dependencies {
 
   implementation(Deps.Coroutines.android)
 
-  implementation(Deps.DaggerHilt.android)
-  ksp(Deps.DaggerHilt.compiler)
-
   implementation(Deps.Compose.ui)
   debugImplementation(Deps.Compose.uiTooling)
   implementation(Deps.Compose.uiToolingPreview)
@@ -80,10 +76,14 @@ dependencies {
   implementation(Deps.Compose.runtime)
   implementation(Deps.Compose.activity)
   implementation(Deps.Compose.navigation)
-  implementation(Deps.Compose.hiltNavigation)
-
+  implementation(Deps.DI.koinAndroid)
+  implementation(Deps.DI.koinCompose)
 
   testImplementation(Deps.Testing.junit)
+  testImplementation(Deps.DI.koinTest)
+  // Types named in KoinGraphTest.
+  testImplementation(Deps.KtorClient.core)
+  testImplementation(Deps.Sql.runtime)
 
   androidTestImplementation(Deps.AndroidTest.junit)
   androidTestImplementation(Deps.AndroidTest.espressoCore)

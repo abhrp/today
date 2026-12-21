@@ -1,8 +1,8 @@
 package com.abhrp.today.data.store.article
 
-import com.abhrp.today.common.entities.ResultState
-import com.abhrp.today.common.entities.aritcle.ArticleResponse
+import com.abhrp.today.domain.model.Article
+import com.abhrp.today.domain.result.Outcome
 
 interface ArticleRemote {
-  suspend fun getArticle(id: String): ResultState<ArticleResponse>
+  suspend fun getArticle(id: String): Outcome<Article>
 }

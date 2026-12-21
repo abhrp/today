@@ -1,14 +1,28 @@
 package com.abhrp.today.remote.impl.feed
 
-import com.abhrp.today.common.entities.news_feed.NewsRequest
-import com.abhrp.today.common.entities.news_feed.NewsResponse
-import com.abhrp.today.common.entities.ResultState
 import com.abhrp.today.data.store.feed.NewsRemote
+import com.abhrp.today.domain.model.FeedPage
+import com.abhrp.today.domain.model.FeedQuery
+import com.abhrp.today.domain.result.Outcome
 import com.abhrp.today.remote.config.NetworkConstants
 import com.abhrp.today.remote.config.NetworkInteractor
+import com.abhrp.today.remote.dto.NewsPageDto
+import com.abhrp.today.remote.dto.toDomain
 
 class NewsRemoteImpl(private val networkInteractor: NetworkInteractor) : NewsRemote {
-  override suspend fun getNews(request: NewsRequest): ResultState<NewsResponse> {
-    return networkInteractor.executeGET(NetworkConstants.GET_NEWS_API, request)
+  override suspend fun getFeed(query: FeedQuery): Outcome<FeedPage> {
+    val result = networkInteractor.executeGET<NewsPageDto>(NetworkConstants.GET_NEWS_API, query.toQueryMap())
+    return when (result) {
+      is Outcome.Success -> Outcome.Success(result.value.toDomain())
+      is Outcome.Failure -> result
+    }
   }
 }
+
+// LocalDate.toString() is ISO-8601 (yyyy-MM-dd), which is what the API expects.
+internal fun FeedQuery.toQueryMap(): Map<String, String> = mapOf(
+  "pageNo" to pageNo.toString(),
+  "pageSize" to pageSize.toString(),
+  "fromDate" to from.toString(),
+  "toDate" to to.toString(),
+)

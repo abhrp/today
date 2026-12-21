@@ -1,5 +1,18 @@
 package com.abhrp.today.main.di
 
-import org.kodein.di.DI
+import android.content.pm.ApplicationInfo
+import com.abhrp.today.cache.DatabaseDriverFactory
+import com.abhrp.today.remote.config.Identity
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.module.Module
+import org.koin.dsl.module
 
-actual val platformModule = DI.Module("Shared/Platform") {}
+internal actual fun platformModule(): Module = module {
+  single { DatabaseDriverFactory(androidContext()) }
+  single { Identity(androidContext()) }
+  single {
+    // Debuggable comes from the app's build type, so release builds never log HTTP traffic.
+    val flags = androidContext().applicationInfo.flags
+    AppEnvironment(isDebug = flags and ApplicationInfo.FLAG_DEBUGGABLE != 0)
+  }
+}

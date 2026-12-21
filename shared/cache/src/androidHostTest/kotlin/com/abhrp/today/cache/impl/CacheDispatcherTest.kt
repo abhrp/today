@@ -10,7 +10,7 @@ import com.abhrp.today.cache.TodayDatabase
 import com.abhrp.today.cache.impl.article.ArticleCacheImpl
 import com.abhrp.today.cache.impl.feed.NewsCacheImpl
 import com.abhrp.today.cache.impl.saved_article.SavedArticleCacheImpl
-import com.abhrp.today.common.entities.news_feed.NewsItem
+import com.abhrp.today.domain.model.NewsItem
 import java.util.concurrent.Executors
 import kotlin.test.AfterTest
 import kotlin.test.Test
@@ -62,11 +62,11 @@ class CacheDispatcherTest {
 
   private val item = NewsItem(
     itemId = "1",
-    id = "world/2026/dec/20/story",
+    articleId = "world/2026/dec/20/story",
     type = "article",
     title = "Title",
     url = "https://example.com/1",
-    date = Instant.parse("2026-12-20T10:00:00Z"),
+    publishedAt = Instant.parse("2026-12-20T10:00:00Z"),
     imageUrl = "https://example.com/1.jpg",
     sectionName = "World",
   )
@@ -80,11 +80,11 @@ class CacheDispatcherTest {
     newsCache.removeAllNewsItems()
     newsCache.saveAllNewsItem(listOf(item), pageNo = 1)
     assertEquals(1, newsCache.getNewsItems(1).size)
-    assertEquals(item.id, articleCache.getNewsItem("1")?.id)
-    articleCache.getArticle(item.id)
-    savedCache.saveArticle(item.id)
-    savedCache.getSavedArticle(item.id)
-    savedCache.getAllSavedArticles()
+    assertEquals(item.articleId, articleCache.getNewsItem("1")?.articleId)
+    articleCache.getArticle(item.articleId)
+    savedCache.saveArticle(item.articleId)
+    savedCache.isSaved(item.articleId)
+    savedCache.getSavedArticles()
 
     assertTrue(driver.threads.isNotEmpty())
     assertEquals(setOf(IO_THREAD), driver.threads)

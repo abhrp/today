@@ -20,8 +20,7 @@ import com.abhrp.today.android.core.components.views.DateView
 import com.abhrp.today.android.core.components.views.Divider
 import com.abhrp.today.android.core.components.views.NewsThumbnailWithTag
 import com.abhrp.today.android.core.navigation.navigateToArticle
-import com.abhrp.today.common.entities.news_feed.NewsItem
-import kotlin.time.Instant
+import com.abhrp.today.domain.model.NewsItem
 
 @Composable
 fun FeedItem(viewItem: NewsItem, isLast: Boolean, navHostController: NavHostController) {
@@ -46,7 +45,7 @@ fun FeedItem(viewItem: NewsItem, isLast: Boolean, navHostController: NavHostCont
       title = viewItem.title,
     )
     DateView(
-      date = elapsedTime(instant = viewItem.date),
+      date = elapsedTime(instant = viewItem.publishedAt),
       color = MaterialTheme.colors.onSurface.copy(alpha = 0.8f),
       textAlign = TextAlign.Start,
       style = MaterialTheme.typography.caption,

@@ -16,4 +16,9 @@
     <string name="failure_message">Oh! Something went wrong. \n %1$s</string>
     <string name="retry">Retry</string>
     <string name="last_updated">Last updated %1$s</string>
+    <string name="error_network">You seem to be offline. Check your connection and try again.</string>
+    <string name="error_http">The server returned an error (HTTP %1$d).</string>
+    <string name="error_parsing">The server sent something the app could not read.</string>
+    <string name="error_not_found">This article is no longer available. Go back and refresh the feed.</string>
+    <string name="error_unknown">Please try again.</string>
 </resources>
