@@ -1,11 +1,16 @@
 plugins {
   kotlin("multiplatform")
-  id("com.android.library")
+  id("com.android.kotlin.multiplatform.library")
   id("app.cash.sqldelight")
 }
 
 kotlin {
-  androidTarget()
+  android {
+    namespace = "com.abhrp.today.cache"
+    compileSdk = AppConfig.compileSdk
+    minSdk = AppConfig.minSdk
+    withHostTest {}
+  }
 
   listOf(
     iosArm64(),
@@ -37,23 +42,12 @@ kotlin {
     androidMain.dependencies {
       implementation(Deps.Sql.android)
     }
-    androidUnitTest.dependencies {
+    getByName("androidHostTest").dependencies {
       implementation(Deps.Sql.jvm)
     }
     iosMain.dependencies {
       implementation(Deps.Sql.ios)
     }
-  }
-}
-
-android {
-  compileSdk = AppConfig.compileSdk
-  compileSdkMinor = AppConfig.compileSdkMinor
-  sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
-  namespace = "com.abhrp.today.cache"
-
-  defaultConfig {
-    minSdk = AppConfig.minSdk
   }
 }
 

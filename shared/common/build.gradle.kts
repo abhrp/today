@@ -1,11 +1,15 @@
 plugins {
   kotlin("multiplatform")
-  id("com.android.library")
+  id("com.android.kotlin.multiplatform.library")
   kotlin("plugin.serialization")
 }
 
 kotlin {
-  androidTarget()
+  android {
+    namespace = "com.abhrp.today.common"
+    compileSdk = AppConfig.compileSdk
+    minSdk = AppConfig.minSdk
+  }
 
   listOf(
     iosArm64(),
@@ -32,13 +36,3 @@ kotlin {
   }
 }
 
-android {
-  compileSdk = AppConfig.compileSdk
-  compileSdkMinor = AppConfig.compileSdkMinor
-  sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
-  namespace = "com.abhrp.today.common"
-
-  defaultConfig {
-    minSdk = AppConfig.minSdk
-  }
-}

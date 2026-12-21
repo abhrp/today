@@ -1,12 +1,18 @@
 plugins {
   kotlin("multiplatform")
-  id("com.android.library")
+  id("com.android.kotlin.multiplatform.library")
   id("com.google.devtools.ksp")
   id("dagger.hilt.android.plugin")
 }
 
 kotlin {
-  androidTarget()
+  android {
+    namespace = "com.abhrp.today.main"
+    compileSdk = AppConfig.compileSdk
+    minSdk = AppConfig.minSdk
+    // Hilt generates Java sources for the @Module classes in androidMain.
+    withJava()
+  }
 
   listOf(
     iosArm64(),
@@ -40,17 +46,6 @@ kotlin {
       implementation(Deps.DI.kodeInAndroidCore)
       implementation(Deps.DaggerHilt.android)
     }
-  }
-}
-
-android {
-  compileSdk = AppConfig.compileSdk
-  compileSdkMinor = AppConfig.compileSdkMinor
-  sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
-  namespace = "com.abhrp.today.main"
-
-  defaultConfig {
-    minSdk = AppConfig.minSdk
   }
 }
 

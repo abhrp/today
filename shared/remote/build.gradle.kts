@@ -1,15 +1,19 @@
-import com.android.build.gradle.internal.cxx.configure.gradleLocalProperties
 import com.codingfeline.buildkonfig.compiler.FieldSpec.Type.BOOLEAN
 import com.codingfeline.buildkonfig.compiler.FieldSpec.Type.STRING
+import java.util.Properties
 
 plugins {
   kotlin("multiplatform")
-  id("com.android.library")
+  id("com.android.kotlin.multiplatform.library")
   kotlin("plugin.serialization")
   id("com.codingfeline.buildkonfig")
 }
 
-val localProperties = gradleLocalProperties(rootDir, providers)
+// Read through a provider so Gradle tracks the file for the configuration cache.
+val localProperties = Properties().apply {
+  providers.fileContents(rootProject.layout.projectDirectory.file("local.properties"))
+    .asText.orNull?.let { load(it.reader()) }
+}
 
 /**
  * Reads a required secret. Surrounding quotes are dropped: .properties files keep them as part of
@@ -24,7 +28,12 @@ val baseURL: String = requiredLocalProperty("BASE_URL")
 val basePath: String = requiredLocalProperty("BASE_PATH")
 
 kotlin {
-  androidTarget()
+  android {
+    namespace = "com.abhrp.today.remote"
+    compileSdk = AppConfig.compileSdk
+    minSdk = AppConfig.minSdk
+    withHostTest {}
+  }
 
   listOf(
     iosArm64(),
@@ -64,17 +73,6 @@ kotlin {
     iosMain.dependencies {
       implementation(Deps.KtorClient.darwinEngine)
     }
-  }
-}
-
-android {
-  compileSdk = AppConfig.compileSdk
-  compileSdkMinor = AppConfig.compileSdkMinor
-  sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
-  namespace = "com.abhrp.today.remote"
-
-  defaultConfig {
-    minSdk = AppConfig.minSdk
   }
 }
 

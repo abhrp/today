@@ -36,6 +36,18 @@ allprojects {
   }
 }
 
+// The KMP Android library plugin names its unit test task testAndroidHostTest and registers no
+// `test` task, so `./gradlew test` would skip the shared modules. Keep that command complete.
+subprojects {
+  pluginManager.withPlugin("com.android.kotlin.multiplatform.library") {
+    tasks.register("test") {
+      group = "verification"
+      description = "Runs the Android host (JVM) tests of this shared module."
+      dependsOn(tasks.matching { it.name == "testAndroidHostTest" })
+    }
+  }
+}
+
 tasks.register("clean", Delete::class) {
   delete(rootProject.layout.buildDirectory)
 }

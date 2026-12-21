@@ -1,10 +1,15 @@
 plugins {
   kotlin("multiplatform")
-  id("com.android.library")
+  id("com.android.kotlin.multiplatform.library")
 }
 
 kotlin {
-  androidTarget()
+  android {
+    namespace = "com.abhrp.today.domain"
+    compileSdk = AppConfig.compileSdk
+    minSdk = AppConfig.minSdk
+    withHostTest {}
+  }
 
   listOf(
     iosArm64(),
@@ -31,13 +36,3 @@ kotlin {
   }
 }
 
-android {
-  compileSdk = AppConfig.compileSdk
-  compileSdkMinor = AppConfig.compileSdkMinor
-  sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
-  namespace = "com.abhrp.today.domain"
-
-  defaultConfig {
-    minSdk = AppConfig.minSdk
-  }
-}
