@@ -4,5 +4,5 @@ import com.abhrp.today.domain.repository.ArticleRepository
 import com.abhrp.today.domain.repository.SavedArticleRepository
 
 class GetArticleSavedStatusUseCaseImpl(private val savedArticleRepository: SavedArticleRepository) : GetArticleSavedStatusUseCase {
-  override suspend fun execute(itemId: String) = savedArticleRepository.getSavedArticle(itemId) != null
+  override suspend fun execute(articleId: String) = savedArticleRepository.getSavedArticle(articleId) != null
 }

@@ -24,13 +24,4 @@ class ArticleRepositoryImpl(private val articleRemote: ArticleRemote, private va
   }
 
   override suspend fun getNewsItem(itemId: String) = articleCache.getNewsItem(itemId)
-
-  override suspend fun saveArticle(itemId: String) {
-    articleCache.saveArticleOnDevice(itemId)
-  }
-
-  override suspend fun getAllSavedArticles(): List<ArticleResponse> =
-    articleCache.getAllSavedArticles()
-
-  override suspend fun getSavedArticle(itemId: String) = articleCache.getSavedArticle(itemId)
 }

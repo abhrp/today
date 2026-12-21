@@ -4,10 +4,6 @@ import com.abhrp.today.cache.Database
 import com.abhrp.today.common.entities.aritcle.ArticleResponse
 import com.abhrp.today.common.entities.news_feed.NewsItem
 import com.abhrp.today.data.store.article.ArticleCache
-import kotlinx.coroutines.Deferred
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -103,26 +99,4 @@ class ArticleCacheImpl(
     imageUrl = imageUrl,
     sectionName = sectionName,
   )
-
-  override suspend fun saveArticleOnDevice(itemId: String) {
-    withContext(ioDispatcher) { query.insertSavedArticle(itemId) }
-  }
-
-  override suspend fun getAllSavedArticles(): List<ArticleResponse> {
-     val articleIds = withContext(ioDispatcher) { query.selectAllSavedArticle().executeAsList() }
-     val articlesList = mutableListOf<Deferred<ArticleResponse?>>()
-     coroutineScope {
-       for (id in articleIds) {
-         val article = async {
-           getArticle(id)
-         }
-         articlesList.add(article)
-       }
-     }
-     return articlesList.awaitAll().filterNotNull()
-  }
-
-  override suspend fun getSavedArticle(itemId: String): String? = withContext(ioDispatcher) {
-    query.selectSavedArticle(itemId).executeAsOneOrNull()
-  }
 }

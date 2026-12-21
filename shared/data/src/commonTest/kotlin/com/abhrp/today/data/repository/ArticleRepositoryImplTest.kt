@@ -41,9 +41,6 @@ class ArticleRepositoryImplTest {
       articles[articleResponse.id] = articleResponse
     }
     override suspend fun getArticle(id: String) = articles[id]
-    override suspend fun saveArticleOnDevice(itemId: String) = Unit
-    override suspend fun getAllSavedArticles(): List<ArticleResponse> = emptyList()
-    override suspend fun getSavedArticle(itemId: String): String? = null
   }
 
   private val cache = FakeCache()

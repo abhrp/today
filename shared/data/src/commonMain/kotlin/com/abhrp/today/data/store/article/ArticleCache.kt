@@ -9,10 +9,4 @@ interface ArticleCache {
   suspend fun saveArticle(articleResponse: ArticleResponse)
 
   suspend fun getArticle(id: String): ArticleResponse?
-
-  suspend fun saveArticleOnDevice(itemId: String)
-
-  suspend fun getAllSavedArticles(): List<ArticleResponse>
-
-  suspend fun getSavedArticle(itemId: String): String?
 }

@@ -4,9 +4,9 @@ import com.abhrp.today.common.entities.aritcle.ArticleResponse
 
 interface SavedArticleCache {
 
-  suspend fun saveArticle(itemId: String)
+  suspend fun saveArticle(articleId: String)
 
   suspend fun getAllSavedArticles(): List<ArticleResponse>
 
-  suspend fun getSavedArticle(itemId: String): String?
+  suspend fun getSavedArticle(articleId: String): String?
 }

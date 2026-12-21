@@ -3,10 +3,6 @@ package com.abhrp.today.cache.impl.saved_article
 import com.abhrp.today.cache.Database
 import com.abhrp.today.common.entities.aritcle.ArticleResponse
 import com.abhrp.today.data.store.saved_article.SavedArticleCache
-import kotlinx.coroutines.Deferred
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -23,26 +19,16 @@ class SavedArticleCacheImpl(
 ) : SavedArticleCache {
   private val query = database.dbQuery
 
-  override suspend fun saveArticle(itemId: String) {
-    withContext(ioDispatcher) { query.insertSavedArticle(itemId) }
+  override suspend fun saveArticle(articleId: String) {
+    withContext(ioDispatcher) { query.insertSavedArticle(articleId) }
   }
 
   override suspend fun getAllSavedArticles(): List<ArticleResponse> = withContext(ioDispatcher) {
-    val articleIds = query.selectAllSavedArticle().executeAsList()
-    val articlesList = mutableListOf<Deferred<ArticleResponse?>>()
-    coroutineScope {
-      for (id in articleIds) {
-        val article = async {
-          query.selectArticle(id, mapper = ::mapArticle).executeAsOneOrNull()
-        }
-        articlesList.add(article)
-      }
-    }
-    articlesList.awaitAll().filterNotNull()
+    query.selectSavedArticles(::mapArticle).executeAsList()
   }
 
-  override suspend fun getSavedArticle(itemId: String): String? = withContext(ioDispatcher) {
-    query.selectSavedArticle(itemId).executeAsOneOrNull()
+  override suspend fun getSavedArticle(articleId: String): String? = withContext(ioDispatcher) {
+    query.selectSavedArticle(articleId).executeAsOneOrNull()
   }
 
   private fun mapArticle(

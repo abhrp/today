@@ -54,8 +54,12 @@ id TEXT PRIMARY KEY NOT NULL
 insertSavedArticle:
 INSERT OR IGNORE INTO SAVEDARTICLE(id) VALUES (?);
 
-selectAllSavedArticle:
-SELECT * FROM SAVEDARTICLE;
+-- SAVEDARTICLE.id is the article id (Article.id). One join instead of a lookup per bookmark;
+-- rowid is kept by INSERT OR IGNORE, so it orders bookmarks by when they were first saved.
+selectSavedArticles:
+SELECT Article.* FROM SAVEDARTICLE
+INNER JOIN Article ON Article.id = SAVEDARTICLE.id
+ORDER BY SAVEDARTICLE.rowid DESC;
 
 selectSavedArticle:
 SELECT * FROM SAVEDARTICLE WHERE id=:id;

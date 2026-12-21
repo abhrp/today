@@ -74,12 +74,13 @@ class DuplicateInsertTest {
   @Test
   fun bookmarkingTwiceIsIdempotent() = runTest {
     val cache = SavedArticleCacheImpl(database)
+    ArticleCacheImpl(database).saveArticle(article("x", "Title"))
 
     cache.saveArticle("x")
     cache.saveArticle("x")
 
     assertEquals("x", cache.getSavedArticle("x"))
-    assertEquals(1, database.dbQuery.selectAllSavedArticle().executeAsList().size)
+    assertEquals(1, cache.getAllSavedArticles().size)
   }
 
   @Test
