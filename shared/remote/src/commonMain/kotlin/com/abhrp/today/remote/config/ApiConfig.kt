@@ -41,9 +41,10 @@ class ApiConfig(private val identity: Identity, private val isDebug: Boolean = f
       level = if (isDebug) LogLevel.ALL else LogLevel.NONE
       logger = object : Logger {
         override fun log(message: String) {
-          AppLogger.v(message)
+          AppLogger.v(redactSecrets(message))
         }
       }
+      sanitizeHeader { header -> header.equals(DEVICE_IDENTIFIER, ignoreCase = true) }
     }
     install(HttpTimeout) {
       val timeout = 30000L

@@ -1,8 +1,8 @@
 package com.abhrp.today.main.di
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import com.abhrp.today.remote.config.ApiConfig
-import com.abhrp.today.remote.config.NetworkConstants
 import com.abhrp.today.remote.config.Identity
 import com.abhrp.today.remote.config.NetworkInteractor
 import com.abhrp.today.remote.config.ResponseProcessor
@@ -23,7 +23,11 @@ internal object NetworkModule {
 
   @Singleton
   @Provides
-  fun provideApiConfig(identity: Identity): ApiConfig = ApiConfig(identity, isDebug = NetworkConstants.IS_DEBUG)
+  fun provideApiConfig(@ApplicationContext context: Context, identity: Identity): ApiConfig {
+    // Debuggable comes from the app's build type, so release builds never log HTTP traffic.
+    val isDebuggable = (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+    return ApiConfig(identity, isDebug = isDebuggable)
+  }
 
   @Singleton
   @Provides

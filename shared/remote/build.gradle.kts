@@ -95,6 +95,7 @@ buildkonfig {
     buildConfigField(STRING, "API_KEY", apiKey)
     buildConfigField(STRING, "BASE_URL", baseURL)
     buildConfigField(STRING, "BASE_PATH", basePath)
-    buildConfigField(BOOLEAN, "DEBUG", "true")
+    // Safe default; Android derives logging from the app's debuggable flag instead.
+    buildConfigField(BOOLEAN, "DEBUG", "false")
   }
 }
