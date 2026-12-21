@@ -25,7 +25,10 @@ fun FeedList(newsItems: LazyPagingItems<NewsItem>, navHostController: NavHostCon
       key = newsItems.itemKey(),
       contentType = newsItems.itemContentType()
     ) { index ->
-      FeedItem(viewItem = newsItems[index]!!, isLast = false, navHostController = navHostController)
+      // null is a placeholder for an item not loaded yet; render nothing rather than crash.
+      newsItems[index]?.let { item ->
+        FeedItem(viewItem = item, isLast = false, navHostController = navHostController)
+      }
     }
   }
 }
