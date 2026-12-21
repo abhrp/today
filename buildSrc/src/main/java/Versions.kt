@@ -25,8 +25,6 @@ object Versions {
   const val pagingComposeVersion = "3.5.3"
   const val accompanistVersion = "0.36.0"
   const val dateTimeVersion = "0.9.0"
-  const val flipperVersion = "0.273.0"
-  const val soloaderVersion = "0.13.0"
   const val securityCryptoVersion = "1.1.0"
   const val materialVersion = "1.14.0"
 }

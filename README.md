@@ -131,7 +131,7 @@ Secrets are managed via `local.properties` (local development) and GitHub Secret
 
 ### Build Variants
 
-- **Debug**: Flipper debugging tools enabled, verbose logging
+- **Debug**: Verbose logging (HTTP traffic logged with the API key redacted)
 - **Release**: R8 minification and resource shrinking enabled, logging disabled
 
 ## License

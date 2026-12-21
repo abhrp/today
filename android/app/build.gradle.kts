@@ -83,12 +83,6 @@ dependencies {
   implementation(Deps.Compose.navigation)
   implementation(Deps.Compose.hiltNavigation)
 
-  debugImplementation(Deps.Tools.flipper)
-  debugImplementation(Deps.Tools.flipperNetwork)
-  debugImplementation(Deps.Tools.soloader)
-
-  releaseImplementation(Deps.Tools.flipperNoop)
-
   implementation(Deps.Accompanist.systemUiController)
 
   testImplementation(Deps.Testing.junit)

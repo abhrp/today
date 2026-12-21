@@ -16,7 +16,6 @@ import Versions.coreKtxVersion
 import Versions.coroutinesVersion
 import Versions.dateTimeVersion
 import Versions.firebaseBOMVersion
-import Versions.flipperVersion
 import Versions.jUnitEspressoCore
 import Versions.jUnitExtVersion
 import Versions.kodeInVersion
@@ -26,7 +25,6 @@ import Versions.loggingLibVersion
 import Versions.materialVersion
 import Versions.pagingComposeVersion
 import Versions.securityCryptoVersion
-import Versions.soloaderVersion
 
 object Deps {
   val javaxInject by lazy { "javax.inject:javax.inject:1" }
@@ -47,10 +45,6 @@ object Deps {
     val htmlText by lazy { "com.github.ireward:compose-html:1.0.2" }
     val logging by lazy { "co.touchlab:kermit:$loggingLibVersion" }
     val datetime by lazy { "org.jetbrains.kotlinx:kotlinx-datetime:$dateTimeVersion" }
-    val flipper by lazy { "com.facebook.flipper:flipper:$flipperVersion" }
-    val flipperNetwork by lazy { "com.facebook.flipper:flipper-network-plugin:$flipperVersion" }
-    val flipperNoop by lazy { "com.facebook.flipper:flipper-noop:$flipperVersion" }
-    val soloader by lazy { "com.facebook.soloader:soloader:$soloaderVersion" }
   }
 
   object KtorClient {
