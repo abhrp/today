@@ -3,6 +3,7 @@ package com.abhrp.today.android.ui
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -25,16 +26,21 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.abhrp.today.android.R
 import com.abhrp.today.android.article.ui.ArticleScreen
 import com.abhrp.today.android.browser.BrowserView
 import com.abhrp.today.android.core.components.theme.NewsAppTheme
@@ -50,14 +56,15 @@ import com.abhrp.today.common.utils.AppDateFormatter
 
 @Composable
 fun NewsApp() {
-  var selectedState = remember {
-    HOME
-  }
+  // Last top-level tab visited; stays highlighted while an article or browser page is open.
+  var selectedTab by rememberSaveable { mutableStateOf(HOME) }
   val navController: NavHostController = rememberNavController()
   var isBackButtonVisible by remember { mutableStateOf(false) }
   DisposableEffect(navController) {
-    val listener = NavController.OnDestinationChangedListener { controller, _, _ ->
-      isBackButtonVisible = controller.previousBackStackEntry != null
+    val listener = NavController.OnDestinationChangedListener { controller, destination, _ ->
+      val isTopLevel = destination.route in TOP_LEVEL_ROUTES
+      if (isTopLevel) selectedTab = destination.route!!
+      isBackButtonVisible = !isTopLevel && controller.previousBackStackEntry != null
     }
     navController.addOnDestinationChangedListener(listener)
     onDispose {
@@ -109,26 +116,26 @@ fun NewsApp() {
         backgroundColor = barBackgroundColor,
       ) {
         BottomAppBarItem(
-          icon = Icons.Sharp.Home, appRoute = HOME, selectedState = selectedState
+          icon = Icons.Sharp.Home, appRoute = HOME, selectedState = selectedTab
         ) {
-          selectedState = HOME
+          navController.navigateToTab(HOME)
         }
         BottomAppBarItem(
-          icon = Icons.Sharp.Search, appRoute = SEARCH, selectedState = selectedState
+          icon = Icons.Sharp.Search, appRoute = SEARCH, selectedState = selectedTab
         ) {
-          selectedState = SEARCH
+          navController.navigateToTab(SEARCH)
         }
         BottomAppBarItem(
-          icon = Icons.Filled.Bookmark, appRoute = SAVED, selectedState = selectedState
+          icon = Icons.Filled.Bookmark, appRoute = SAVED, selectedState = selectedTab
         ) {
-          selectedState = SAVED
+          navController.navigateToTab(SAVED)
         }
         BottomAppBarItem(
           icon = Icons.Sharp.AccountCircle,
           appRoute = ACCOUNT,
-          selectedState = selectedState
+          selectedState = selectedTab
         ) {
-          selectedState = ACCOUNT
+          navController.navigateToTab(ACCOUNT)
         }
       }
     }) { contentPadding ->
@@ -137,6 +144,9 @@ fun NewsApp() {
           composable(HOME) {
             HomeScreen(navController)
           }
+          composable(SEARCH) { ComingSoon() }
+          composable(SAVED) { ComingSoon() }
+          composable(ACCOUNT) { ComingSoon() }
           composable(ARTICLE) { backStackEntry ->
             val itemId = backStackEntry.arguments?.getString(NavParams.ITEM_ID)
             val articleId = backStackEntry.arguments?.getString(NavParams.ARTICLE_ID)
@@ -167,4 +177,26 @@ fun RowScope.BottomAppBarItem(
     selected = selectedState == appRoute,
     onClick = onClick
   )
+}
+
+private val TOP_LEVEL_ROUTES = setOf(HOME, SEARCH, SAVED, ACCOUNT)
+
+/** Standard bottom-nav behaviour: one copy of each tab, per-tab state saved and restored. */
+private fun NavHostController.navigateToTab(route: String) {
+  navigate(route) {
+    popUpTo(graph.findStartDestination().id) { saveState = true }
+    launchSingleTop = true
+    restoreState = true
+  }
+}
+
+@Composable
+private fun ComingSoon() {
+  Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+    Text(
+      text = stringResource(id = R.string.coming_soon),
+      style = MaterialTheme.typography.h6,
+      color = MaterialTheme.colors.onBackground,
+    )
+  }
 }
