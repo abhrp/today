@@ -29,6 +29,7 @@ kotlin {
     val commonTest by getting {
       dependencies {
         implementation(kotlin("test"))
+        implementation(Deps.Coroutines.test)
       }
     }
     val androidMain by getting
