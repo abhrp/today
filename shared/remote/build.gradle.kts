@@ -10,9 +10,18 @@ plugins {
 }
 
 val localProperties = gradleLocalProperties(rootDir, providers)
-val apiKey: String = localProperties.getProperty("API_KEY")
-val baseURL: String = localProperties.getProperty("BASE_URL")
-val basePath: String = localProperties.getProperty("BASE_PATH")
+
+/**
+ * Reads a required secret. Surrounding quotes are dropped: .properties files keep them as part of
+ * the value, and BuildKonfig adds its own, so a quoted value would end up inside the URL.
+ */
+fun requiredLocalProperty(name: String): String =
+  localProperties.getProperty(name)?.trim()?.removeSurrounding("\"")
+    ?: error("$name is missing from local.properties (see README: Setup)")
+
+val apiKey: String = requiredLocalProperty("API_KEY")
+val baseURL: String = requiredLocalProperty("BASE_URL")
+val basePath: String = requiredLocalProperty("BASE_PATH")
 
 kotlin {
   androidTarget()

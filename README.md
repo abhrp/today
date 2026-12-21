@@ -78,10 +78,12 @@ Presentation (Android/iOS)
 2. **Create `local.properties`** in the project root with your API credentials:
 
    ```properties
-   API_KEY="your-api-key"
-   BASE_URL="your-api-base-url"
-   BASE_PATH="/your/api/path/"
+   API_KEY=your-api-key
+   BASE_URL=your-api-host
+   BASE_PATH=/your/api/path/
    ```
+
+   Do not quote the values: `.properties` files keep quote characters as part of the value.
 
 3. **Add Firebase config** (Android):
 
@@ -127,7 +129,7 @@ Secrets are managed via `local.properties` (local development) and GitHub Secret
 | `API_KEY` | News API authentication key |
 | `BASE_URL` | API server hostname |
 | `BASE_PATH` | API base path |
-| `GOOGLE_SERVICES_JSON` | Firebase config (CI only, as base64 or raw JSON) |
+| `GOOGLE_SERVICES_JSON` | Firebase config (CI only, the raw JSON file contents) |
 
 ### Build Variants
 

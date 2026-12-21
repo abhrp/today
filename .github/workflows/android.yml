@@ -6,34 +6,48 @@ on:
   pull_request:
     branches: [ "main" ]
 
+# The job only reads the repository; nothing it runs needs write access.
+permissions:
+  contents: read
+
 jobs:
   build:
 
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
-      - name: set up JDK 17
-        uses: actions/setup-java@v4
+      # Actions are pinned to commit SHAs so a moved tag cannot change what runs with our secrets.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up JDK 17 (toolchain) and 21 (Gradle daemon)
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
-          java-version: '17'
+          java-version: |
+            17
+            21
           distribution: 'temurin'
           cache: gradle
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
+      # Values are written unquoted: BuildKonfig adds the quotes, and .properties files keep
+      # quote characters as part of the value. printf with quoted variables keeps secrets
+      # containing spaces or glob characters intact.
       - name: Write local.properties
         env:
           API_KEY: ${{ secrets.API_KEY }}
           BASE_URL: ${{ secrets.BASE_URL }}
           BASE_PATH: ${{ secrets.BASE_PATH }}
         run: |
-          echo API_KEY=\"$API_KEY\" >> ./local.properties
-          echo BASE_URL=\"$BASE_URL\" >> ./local.properties
-          echo BASE_PATH=\"$BASE_PATH\" >> ./local.properties
+          {
+            printf 'API_KEY=%s\n' "$API_KEY"
+            printf 'BASE_URL=%s\n' "$BASE_URL"
+            printf 'BASE_PATH=%s\n' "$BASE_PATH"
+          } > ./local.properties
       - name: Write google-services.json
         env:
           DATA: ${{ secrets.GOOGLE_SERVICES_JSON }}
-        run: echo $DATA > ./android/app/google-services.json
+        run: printf '%s' "$DATA" > ./android/app/google-services.json
+      - name: Unit tests
+        run: ./gradlew test --stacktrace
       - name: Build with Gradle
         run: ./gradlew :android:app:assembleDebug --stacktrace
