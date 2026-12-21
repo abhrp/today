@@ -11,7 +11,6 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -29,20 +28,12 @@ fun FeedItem(viewItem: NewsItem, isLast: Boolean, navHostController: NavHostCont
   Column(modifier = Modifier.clickable {
     navHostController.navigateToArticle(itemId = viewItem.itemId)
   }) {
-    val current = LocalConfiguration.current
-    val cardWidth = current.screenWidthDp.minus(16)
-    val cardHeight = (cardWidth * 0.5).toInt()
-    val tagWidth = cardWidth / 4
-    val tagHeight = 48
     NewsThumbnailWithTag(
       imageUrl = viewItem.imageUrl,
-      cardWidth = cardWidth,
-      cardHeight = cardHeight,
+      aspectRatio = 2f,
       imageShape = RoundedCornerShape(8.dp),
       showTag = true,
       tagValue = viewItem.sectionName,
-      tagWidth = tagWidth,
-      tagHeight = tagHeight,
       tagShape =  RoundedCornerShape(
         topStart = 0.dp,
         topEnd = 8.dp,

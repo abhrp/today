@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -13,7 +13,6 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
@@ -59,13 +58,12 @@ fun ArticleLayout(navHostController: NavHostController, data: ArticleView, modif
       style = MaterialTheme.typography.subtitle2,
       modifier = Modifier.padding(all = 6.dp)
     )
-    val dividerWidth = LocalConfiguration.current.screenWidthDp / 2
     Divider(
       thickness = 2.dp,
       color = MaterialTheme.colors.secondary.copy(0.5f),
       modifier = Modifier
         .padding(top = 4.dp, bottom = 4.dp, start = 6.dp, end = 6.dp)
-        .width(dividerWidth.dp)
+        .fillMaxWidth(0.5f)
         .align(Alignment.CenterHorizontally),
     )
     HtmlText(
@@ -93,20 +91,12 @@ fun ArticleLayout(navHostController: NavHostController, data: ArticleView, modif
 
 @Composable
 fun ArticleImage(viewItem: ArticleView, modifier: Modifier = Modifier) {
-  val current = LocalConfiguration.current
-  val cardWidth = current.screenWidthDp
-  val cardHeight = (cardWidth * 0.6).toInt()
-  val tagWidth = cardWidth / 4
-  val tagHeight = 48
   NewsThumbnailWithTag(
     imageUrl = viewItem.headerImageUrl,
-    cardWidth = cardWidth,
-    cardHeight = cardHeight,
+    aspectRatio = 5f / 3f,
     imageShape = RoundedCornerShape(0.dp),
     showTag = true,
     tagValue = viewItem.sectionName,
-    tagWidth = tagWidth,
-    tagHeight = tagHeight,
     tagShape = RoundedCornerShape(
       topStart = 0.dp,
       topEnd = 0.dp,
