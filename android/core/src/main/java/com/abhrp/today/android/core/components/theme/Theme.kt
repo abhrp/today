@@ -1,16 +1,18 @@
 package com.abhrp.today.android.core.components.theme
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.darkColors
 import androidx.compose.material.lightColors
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import com.google.accompanist.systemuicontroller.rememberSystemUiController
 
 val LightColors = lightColors(
   primary = md_theme_light_primary,
@@ -49,11 +51,9 @@ fun NewsAppTheme(
     DarkColors
   }
 
-  val systemUiController = rememberSystemUiController()
+  // The activity is edge-to-edge with transparent system bars; paint their color here and keep
+  // content clear of the bars and display cutouts.
   val systemBarColor = if (useDarkTheme) Color.Black else LightColors.primary
-  systemUiController.setSystemBarsColor(
-    color = systemBarColor,
-  )
   MaterialTheme(
     colors = colors,
     typography = AppTypography,
@@ -61,8 +61,9 @@ fun NewsAppTheme(
   ) {
     Box(
       modifier = Modifier
-        .fillMaxWidth()
-        .fillMaxHeight()
+        .fillMaxSize()
+        .background(systemBarColor)
+        .windowInsetsPadding(WindowInsets.safeDrawing)
     ) {
       content()
     }

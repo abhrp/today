@@ -1,6 +1,5 @@
 import PluginVersions.daggerHiltVersion
 import PluginVersions.sqlDelightVersion
-import Versions.accompanistVersion
 import Versions.androidLifecycleVersion
 import Versions.appCompatVersion
 import Versions.composeActiviyVersion
@@ -103,10 +102,6 @@ object Deps {
     val coil by lazy { "io.coil-kt:coil-compose:$composeCoilVersion" }
     val paging by lazy { "androidx.paging:paging-compose:$pagingComposeVersion" }
     val pagingTesting by lazy { "androidx.paging:paging-testing:$pagingComposeVersion" }
-  }
-
-  object Accompanist {
-    val systemUiController by lazy { "com.google.accompanist:accompanist-systemuicontroller:$accompanistVersion" }
   }
 
   object Testing {

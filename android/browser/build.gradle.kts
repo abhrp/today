@@ -68,7 +68,6 @@ dependencies {
 
   implementation(Deps.Tools.datetime)
 
-  implementation(Deps.Accompanist.systemUiController)
 
   debugImplementation(Deps.Compose.uiTooling)
 

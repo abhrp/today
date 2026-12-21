@@ -83,7 +83,6 @@ dependencies {
   implementation(Deps.Compose.navigation)
   implementation(Deps.Compose.hiltNavigation)
 
-  implementation(Deps.Accompanist.systemUiController)
 
   testImplementation(Deps.Testing.junit)
 
