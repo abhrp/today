@@ -17,6 +17,29 @@ class LinkPolicyTest {
   }
 
   @Test
+  fun liveBlogsVideosAndTrailingSlashesOpenNatively() {
+    assertEquals(
+      Destination.Article("uk-news/live/2026/dec/21/story"),
+      LinkPolicy.destinationFor("https://www.theguardian.com/uk-news/live/2026/dec/21/story"),
+    )
+    assertEquals(
+      Destination.Article("world/video/2026/dec/21/story"),
+      LinkPolicy.destinationFor("https://www.theguardian.com/world/video/2026/dec/21/story/"),
+    )
+  }
+
+  @Test
+  fun guardianPagesThatAreNotArticlesUseInAppBrowser() {
+    // The content API answers these with HTTP 400, so opening them natively showed an error.
+    listOf(
+      "https://www.theguardian.com/profile/jamiegrierson",
+      "https://www.theguardian.com/world/ukraine",
+      "https://www.theguardian.com/uk",
+      "https://www.theguardian.com/",
+    ).forEach { url -> assertEquals(Destination.InAppBrowser(url), LinkPolicy.destinationFor(url), url) }
+  }
+
+  @Test
   fun otherGuardianHostUsesInAppBrowser() {
     val url = "https://amp.theguardian.com/world/2026/dec/21/story"
     assertEquals(Destination.InAppBrowser(url), LinkPolicy.destinationFor(url))

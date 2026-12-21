@@ -15,6 +15,14 @@ object LinkPolicy {
     "www.guardian.co.uk",
   )
 
+  /**
+   * Guardian content ids carry their publication date: `world/2026/dec/21/slug`, and also
+   * `uk-news/live/2026/dec/21/slug` or `world/video/2026/dec/21/slug`. Profile, tag and section
+   * pages (`profile/jamiegrierson`, `world/ukraine`, `uk`) have no date and are not content the
+   * API can return, so they open in the in-app browser instead.
+   */
+  private val CONTENT_ID = Regex("""^[a-z0-9-]+(?:/[a-z0-9-]+)*/\d{4}/[a-z]{3}/\d{2}/[^/]+$""")
+
   sealed interface Destination {
     /** A Guardian article the app can render natively, by its API id (the URL path). */
     data class Article(val articleId: String) : Destination
@@ -26,8 +34,8 @@ object LinkPolicy {
 
   fun destinationFor(link: String): Destination {
     val uri = parse(link) ?: return Destination.External(link)
-    val path = uri.path.removePrefix("/")
-    if (uri.host == ARTICLE_HOST && path.isNotBlank()) return Destination.Article(path)
+    val path = uri.path.trim('/')
+    if (uri.host == ARTICLE_HOST && CONTENT_ID.matches(path)) return Destination.Article(path)
     return if (isInAppBrowsable(link)) Destination.InAppBrowser(link) else Destination.External(link)
   }
 
