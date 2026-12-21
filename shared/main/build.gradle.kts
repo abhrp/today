@@ -25,41 +25,20 @@ kotlin {
   }
 
   sourceSets {
-    val commonMain by getting {
-      dependencies {
-        implementation(project(":shared:common"))
-        implementation(project(":shared:domain"))
-        implementation(project(":shared:data"))
-        implementation(project(":shared:remote"))
-        implementation(project(":shared:cache"))
-        implementation(Deps.DI.kodeInCore)
-      }
+    commonMain.dependencies {
+      implementation(project(":shared:common"))
+      implementation(project(":shared:domain"))
+      implementation(project(":shared:data"))
+      implementation(project(":shared:remote"))
+      implementation(project(":shared:cache"))
+      implementation(Deps.DI.kodeInCore)
     }
-    val commonTest by getting {
-      dependencies {
-        implementation(kotlin("test"))
-      }
+    commonTest.dependencies {
+      implementation(kotlin("test"))
     }
-    val androidMain by getting {
-      dependencies {
-        implementation(Deps.DI.kodeInAndroidCore)
-        implementation(Deps.DaggerHilt.android)
-      }
-    }
-    val androidUnitTest by getting
-    val iosArm64Main by getting
-    val iosSimulatorArm64Main by getting
-    val iosMain by creating {
-      dependsOn(commonMain)
-      iosArm64Main.dependsOn(this)
-      iosSimulatorArm64Main.dependsOn(this)
-    }
-    val iosArm64Test by getting
-    val iosSimulatorArm64Test by getting
-    val iosTest by creating {
-      dependsOn(commonTest)
-      iosArm64Test.dependsOn(this)
-      iosSimulatorArm64Test.dependsOn(this)
+    androidMain.dependencies {
+      implementation(Deps.DI.kodeInAndroidCore)
+      implementation(Deps.DaggerHilt.android)
     }
   }
 }

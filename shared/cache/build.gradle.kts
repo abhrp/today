@@ -21,50 +21,27 @@ kotlin {
   }
 
   sourceSets {
-    val commonMain by getting {
-      dependencies {
-        implementation(project(":shared:common"))
-        implementation(project(":shared:data"))
+    commonMain.dependencies {
+      implementation(project(":shared:common"))
+      implementation(project(":shared:data"))
 
-        implementation(Deps.kotlinSerialization)
-        implementation(Deps.Coroutines.core)
-        implementation(Deps.Tools.datetime)
-        implementation(Deps.Sql.runtime)
-      }
+      implementation(Deps.kotlinSerialization)
+      implementation(Deps.Coroutines.core)
+      implementation(Deps.Tools.datetime)
+      implementation(Deps.Sql.runtime)
     }
-    val commonTest by getting {
-      dependencies {
-        implementation(kotlin("test"))
-        implementation(Deps.Coroutines.test)
-      }
+    commonTest.dependencies {
+      implementation(kotlin("test"))
+      implementation(Deps.Coroutines.test)
     }
-    val androidMain by getting {
-      dependencies {
-        implementation(Deps.Sql.android)
-      }
+    androidMain.dependencies {
+      implementation(Deps.Sql.android)
     }
-    val androidUnitTest by getting {
-      dependencies {
-        implementation(Deps.Sql.jvm)
-      }
+    androidUnitTest.dependencies {
+      implementation(Deps.Sql.jvm)
     }
-    val iosArm64Main by getting
-    val iosSimulatorArm64Main by getting
-    val iosMain by creating {
-      dependsOn(commonMain)
-      iosArm64Main.dependsOn(this)
-      iosSimulatorArm64Main.dependsOn(this)
-
-      dependencies {
-        implementation(Deps.Sql.ios)
-      }
-    }
-    val iosArm64Test by getting
-    val iosSimulatorArm64Test by getting
-    val iosTest by creating {
-      dependsOn(commonTest)
-      iosArm64Test.dependsOn(this)
-      iosSimulatorArm64Test.dependsOn(this)
+    iosMain.dependencies {
+      implementation(Deps.Sql.ios)
     }
   }
 }

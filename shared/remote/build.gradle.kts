@@ -40,47 +40,29 @@ kotlin {
   }
 
   sourceSets {
-    val commonMain by getting {
-      dependencies {
-        implementation(project(":shared:common"))
-        implementation(project(":shared:data"))
+    commonMain.dependencies {
+      implementation(project(":shared:common"))
+      implementation(project(":shared:data"))
 
-        implementation(Deps.Coroutines.core)
-        implementation(Deps.kotlinSerialization)
+      implementation(Deps.Coroutines.core)
+      implementation(Deps.kotlinSerialization)
 
-        implementation(Deps.KtorClient.core)
-        runtimeOnly(Deps.KtorClient.okhttpEngine)
-        implementation(Deps.KtorClient.serialization)
-        implementation(Deps.KtorClient.serializationJson)
-        implementation(Deps.KtorClient.contentNegotiation)
-        implementation(Deps.KtorClient.logging)
-      }
+      implementation(Deps.KtorClient.core)
+      implementation(Deps.KtorClient.serialization)
+      implementation(Deps.KtorClient.serializationJson)
+      implementation(Deps.KtorClient.contentNegotiation)
+      implementation(Deps.KtorClient.logging)
     }
-    val commonTest by getting {
-      dependencies {
-        implementation(kotlin("test"))
-        implementation(Deps.Coroutines.test)
-        implementation(Deps.KtorClient.mock)
-      }
+    commonTest.dependencies {
+      implementation(kotlin("test"))
+      implementation(Deps.Coroutines.test)
+      implementation(Deps.KtorClient.mock)
     }
-    val androidMain by getting
-    val androidUnitTest by getting
-    val iosArm64Main by getting
-    val iosSimulatorArm64Main by getting
-    val iosMain by creating {
-      dependsOn(commonMain)
-      iosArm64Main.dependsOn(this)
-      iosSimulatorArm64Main.dependsOn(this)
-      dependencies {
-        implementation(Deps.KtorClient.darwinEngine)
-      }
+    androidMain.dependencies {
+      runtimeOnly(Deps.KtorClient.okhttpEngine)
     }
-    val iosArm64Test by getting
-    val iosSimulatorArm64Test by getting
-    val iosTest by creating {
-      dependsOn(commonTest)
-      iosArm64Test.dependsOn(this)
-      iosSimulatorArm64Test.dependsOn(this)
+    iosMain.dependencies {
+      implementation(Deps.KtorClient.darwinEngine)
     }
   }
 }
