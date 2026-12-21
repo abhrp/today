@@ -50,6 +50,8 @@ kotlin {
     val commonTest by getting {
       dependencies {
         implementation(kotlin("test"))
+        implementation(Deps.Coroutines.test)
+        implementation(Deps.KtorClient.mock)
       }
     }
     val androidMain by getting {

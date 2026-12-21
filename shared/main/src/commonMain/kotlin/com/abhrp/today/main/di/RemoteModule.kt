@@ -15,7 +15,7 @@ import org.kodein.di.singleton
 val remoteModule = DI.Module("Shared/Remote") {
   bind<ApiConfig>() with singleton { ApiConfig(instance(), isDebug = NetworkConstants.IS_DEBUG) }
   bind<ResponseProcessor>() with singleton { ResponseProcessor() }
-  bind<NetworkInteractor>() with singleton { NetworkInteractor(instance(), instance()) }
+  bind<NetworkInteractor>() with singleton { NetworkInteractor(instance<ApiConfig>(), instance()) }
   bind<NewsRemote>() with singleton { NewsRemoteImpl(instance()) }
   bind<ArticleRemote>() with singleton { ArticleRemoteImpl(instance()) }
 }

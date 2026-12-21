@@ -60,6 +60,7 @@ object Deps {
     val serializationJson by lazy { "io.ktor:ktor-serialization-kotlinx-json:$ktorVersion" }
     val contentNegotiation by lazy { "io.ktor:ktor-client-content-negotiation:$ktorVersion" }
     val logging by lazy { "io.ktor:ktor-client-logging:$ktorVersion" }
+    val mock by lazy { "io.ktor:ktor-client-mock:$ktorVersion" }
   }
 
   object Sql {

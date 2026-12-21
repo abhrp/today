@@ -3,13 +3,16 @@ package com.abhrp.today.remote.config
 import com.abhrp.today.common.entities.Request
 import com.abhrp.today.common.entities.ResultState
 import com.abhrp.today.common.logging.AppLogger
+import io.ktor.client.HttpClient
 import io.ktor.client.request.get
+import kotlin.coroutines.cancellation.CancellationException
 
 class NetworkInteractor(
-  apiConfig: ApiConfig,
-  val responseProcessor: ResponseProcessor
+  val client: HttpClient,
+  val responseProcessor: ResponseProcessor,
 ) {
-  val client = apiConfig.httpClient
+  constructor(apiConfig: ApiConfig, responseProcessor: ResponseProcessor) :
+    this(apiConfig.httpClient, responseProcessor)
 
   suspend inline fun <reified T : Any> executeGET(
     url: String,
@@ -24,6 +27,9 @@ class NetworkInteractor(
         }
       }
       responseProcessor.process(response)
+    } catch (e: CancellationException) {
+      // Never turn cancellation into a result: the caller's scope must stop.
+      throw e
     } catch (e: Exception) {
       AppLogger.e("GET request failed", e)
       ResultState.Error(e.message)

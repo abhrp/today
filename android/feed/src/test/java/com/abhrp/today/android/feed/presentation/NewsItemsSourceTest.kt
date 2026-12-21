@@ -8,10 +8,13 @@ import com.abhrp.today.common.entities.ResultState
 import com.abhrp.today.common.entities.news_feed.NewsItem
 import com.abhrp.today.common.entities.news_feed.NewsResponse
 import com.abhrp.today.main.interactors.get_news.GetNewsInteractor
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Instant
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -97,6 +100,21 @@ class NewsItemsSourceTest {
     val page = result as LoadResult.Page
     assertEquals(1, page.prevKey)
     assertEquals(3, page.nextKey)
+  }
+
+  @Test
+  fun cancellationPropagatesInsteadOfBecomingLoadError() {
+    val cancelling = object : GetNewsInteractor {
+      override suspend fun execute(pageNo: Int): ResultState<NewsResponse> = throw CancellationException("scope cancelled")
+    }
+
+    assertThrows(CancellationException::class.java) {
+      runBlocking {
+        NewsItemsSource(cancelling).load(
+          PagingSource.LoadParams.Refresh(key = null, loadSize = pageSize, placeholdersEnabled = false)
+        )
+      }
+    }
   }
 
   @Test

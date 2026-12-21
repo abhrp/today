@@ -4,6 +4,7 @@ import com.abhrp.today.common.entities.ResultState
 import com.abhrp.today.common.logging.AppLogger
 import io.ktor.client.call.body
 import io.ktor.client.statement.HttpResponse
+import kotlin.coroutines.cancellation.CancellationException
 
 class ResponseProcessor {
 
@@ -12,6 +13,8 @@ class ResponseProcessor {
       if (response.status.value in 200..299) {
         return ResultState.Success(response.body())
       }
+    } catch (e: CancellationException) {
+      throw e
     } catch (e: Exception) {
       val error = e.message
       AppLogger.e("Error while processing response ", e)

@@ -6,6 +6,7 @@ import com.abhrp.today.common.entities.news_feed.NewsItem
 import com.abhrp.today.common.entities.ResultState.Success
 import com.abhrp.today.main.interactors.get_news.GetNewsInteractor
 import java.io.IOException
+import kotlin.coroutines.cancellation.CancellationException
 
 class NewsItemsSource(
   private val getNewsInteractor: GetNewsInteractor,
@@ -32,6 +33,8 @@ class NewsItemsSource(
         prevKey = if (nextPage == 1) null else nextPage - 1,
         nextKey = if (items.isEmpty()) null else response.data?.currentPage?.plus(1),
       )
+    } catch (e: CancellationException) {
+      throw e
     } catch (e: Exception) {
       LoadResult.Error(e)
     }
