@@ -4,11 +4,22 @@ import com.abhrp.today.cache.Database
 import com.abhrp.today.common.entities.news_feed.NewsItem
 import com.abhrp.today.data.store.feed.NewsCache
 import kotlin.time.Instant
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.withContext
 
-class NewsCacheImpl(database: Database) : NewsCache {
+/**
+ * SQLDelight's execute calls block, so every query runs on [ioDispatcher] rather than on the
+ * caller's dispatcher, which for ViewModels and Paging is the main thread.
+ */
+class NewsCacheImpl(
+  database: Database,
+  private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
+) : NewsCache {
   private val query = database.dbQuery
 
-  override suspend fun saveAllNewsItem(list: List<NewsItem>) {
+  override suspend fun saveAllNewsItem(list: List<NewsItem>): Unit = withContext(ioDispatcher) {
     // One transaction: a single fsync instead of one per row, and all-or-nothing.
     query.transaction {
       list.forEach { item ->
@@ -27,11 +38,12 @@ class NewsCacheImpl(database: Database) : NewsCache {
     }
   }
 
-  override suspend fun getAllNewsItem(): List<NewsItem> =
+  override suspend fun getAllNewsItem(): List<NewsItem> = withContext(ioDispatcher) {
     query.selectAllNewsItem(::mapAllNewsItems).executeAsList()
+  }
 
   override suspend fun removeAllNewsItems() {
-    query.removeAllNewsItem()
+    withContext(ioDispatcher) { query.removeAllNewsItem() }
   }
 
   private fun mapAllNewsItems(

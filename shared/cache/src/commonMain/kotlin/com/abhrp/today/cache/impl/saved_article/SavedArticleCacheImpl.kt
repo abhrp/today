@@ -7,16 +7,27 @@ import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.withContext
 import kotlin.time.Instant
 
-class SavedArticleCacheImpl(database: Database): SavedArticleCache {
+/**
+ * SQLDelight's execute calls block, so every query runs on [ioDispatcher] rather than on the
+ * caller's dispatcher, which for ViewModels is the main thread.
+ */
+class SavedArticleCacheImpl(
+  database: Database,
+  private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
+) : SavedArticleCache {
   private val query = database.dbQuery
 
   override suspend fun saveArticle(itemId: String) {
-    query.insertSavedArticle(itemId)
+    withContext(ioDispatcher) { query.insertSavedArticle(itemId) }
   }
 
-  override suspend fun getAllSavedArticles(): List<ArticleResponse> {
+  override suspend fun getAllSavedArticles(): List<ArticleResponse> = withContext(ioDispatcher) {
     val articleIds = query.selectAllSavedArticle().executeAsList()
     val articlesList = mutableListOf<Deferred<ArticleResponse?>>()
     coroutineScope {
@@ -27,11 +38,11 @@ class SavedArticleCacheImpl(database: Database): SavedArticleCache {
         articlesList.add(article)
       }
     }
-    return articlesList.awaitAll().filterNotNull()
+    articlesList.awaitAll().filterNotNull()
   }
 
-  override suspend fun getSavedArticle(itemId: String): String? {
-    return query.selectSavedArticle(itemId).executeAsOneOrNull()
+  override suspend fun getSavedArticle(itemId: String): String? = withContext(ioDispatcher) {
+    query.selectSavedArticle(itemId).executeAsOneOrNull()
   }
 
   private fun mapArticle(

@@ -8,16 +8,31 @@ import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.withContext
 import kotlin.time.Instant
 
-class ArticleCacheImpl(database: Database) : ArticleCache {
+/**
+ * SQLDelight's execute calls block, so every query runs on [ioDispatcher] rather than on the
+ * caller's dispatcher, which for ViewModels is the main thread.
+ */
+class ArticleCacheImpl(
+  database: Database,
+  private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
+) : ArticleCache {
   private val query = database.dbQuery
 
-  override suspend fun getNewsItem(itemId: String): NewsItem? {
-    return query.selectNewsItem(itemId = itemId, mapper = ::mapNewsItem).executeAsOneOrNull()
+  override suspend fun getNewsItem(itemId: String): NewsItem? = withContext(ioDispatcher) {
+    query.selectNewsItem(itemId = itemId, mapper = ::mapNewsItem).executeAsOneOrNull()
   }
 
   override suspend fun saveArticle(articleResponse: ArticleResponse) {
+    withContext(ioDispatcher) { insertArticle(articleResponse) }
+  }
+
+  private fun insertArticle(articleResponse: ArticleResponse) {
     query.insertArticle(
       id = articleResponse.id,
       type = articleResponse.type,
@@ -35,8 +50,8 @@ class ArticleCacheImpl(database: Database) : ArticleCache {
     )
   }
 
-  override suspend fun getArticle(id: String): ArticleResponse? {
-      return query.selectArticle(id, mapper = ::mapArticle).executeAsOneOrNull()
+  override suspend fun getArticle(id: String): ArticleResponse? = withContext(ioDispatcher) {
+    query.selectArticle(id, mapper = ::mapArticle).executeAsOneOrNull()
   }
 
   private fun mapArticle(
@@ -90,11 +105,11 @@ class ArticleCacheImpl(database: Database) : ArticleCache {
   )
 
   override suspend fun saveArticleOnDevice(itemId: String) {
-    query.insertSavedArticle(itemId)
+    withContext(ioDispatcher) { query.insertSavedArticle(itemId) }
   }
 
   override suspend fun getAllSavedArticles(): List<ArticleResponse> {
-     val articleIds = query.selectAllSavedArticle().executeAsList()
+     val articleIds = withContext(ioDispatcher) { query.selectAllSavedArticle().executeAsList() }
      val articlesList = mutableListOf<Deferred<ArticleResponse?>>()
      coroutineScope {
        for (id in articleIds) {
@@ -107,7 +122,7 @@ class ArticleCacheImpl(database: Database) : ArticleCache {
      return articlesList.awaitAll().filterNotNull()
   }
 
-  override suspend fun getSavedArticle(itemId: String): String? {
-    return query.selectSavedArticle(itemId).executeAsOneOrNull()
+  override suspend fun getSavedArticle(itemId: String): String? = withContext(ioDispatcher) {
+    query.selectSavedArticle(itemId).executeAsOneOrNull()
   }
 }
