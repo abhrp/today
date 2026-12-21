@@ -10,7 +10,7 @@ Today fetches articles from a news API (via Firebase Cloud Functions), displays 
 |-------|-----------|
 | **Shared Logic** | Kotlin Multiplatform (2.5) |
 | **Android UI** | Jetpack Compose |
-| **iOS UI** | SwiftUI (first feed page) |
+| **iOS UI** | SwiftUI (iOS 17+), same features as Android |
 | **DI** | Koin (one graph for shared code, Android and iOS) |
 | **Navigation (Android)** | Navigation Compose with type-safe routes |
 | **Networking** | Ktor Client (OkHttp on Android, Darwin on iOS) |
@@ -31,13 +31,16 @@ Today/
 │   ├── browser/                # In-app WebView browser
 │   └── core/                   # Shared Android components (navigation, theme, UI widgets)
 ├── shared/                     # Kotlin Multiplatform modules
-│   ├── common/                 # Logging and small platform utilities
+│   ├── common/                 # Logging, link policy and small platform utilities
 │   ├── domain/                 # Domain models, typed errors, use cases, repository interfaces
 │   ├── data/                   # Repository implementations, data store interfaces
 │   ├── remote/                 # Ktor networking, API DTOs and their mapping to domain models
 │   ├── cache/                  # SQLDelight database and its mapping to domain models
-│   └── main/                   # Koin graph (sharedModules) and the iOS entry point
+│   └── main/                   # Koin graph (sharedModules) and the Swift-facing API
 ├── iOS/                        # iOS app (SwiftUI)
+│   ├── todayiOS/               # App, Bridge (Kotlin → Swift), Feed, Article, Saved, Browser
+│   ├── todayiOSTests/          # Unit tests with in-memory fakes
+│   └── todayiOSUITests/        # End-to-end flow against the live API
 ├── buildSrc/                   # Dependency and version management
 └── .github/workflows/          # CI configuration
 ```
@@ -53,7 +56,7 @@ flowchart TB
   subgraph platforms["Platform apps"]
     direction LR
     app[":android:app<br/>TodayApplication · NavHost · startKoin"]
-    ios["iOS app (SwiftUI)<br/>ContentView"]
+    ios["iOS app (SwiftUI)<br/>RootView · Router · Services"]
   end
 
   subgraph features["Android features"]
@@ -67,7 +70,7 @@ flowchart TB
   core[":android:core<br/>ViewState · routes · LinkPolicy · theme"]
 
   subgraph shared["Kotlin Multiplatform"]
-    main[":shared:main<br/>Koin graph (sharedModules) · iOS NewsFeed"]
+    main[":shared:main<br/>Koin graph (sharedModules) · iOS facades"]
     domain[":shared:domain<br/>models · Outcome / DomainError<br/>use cases · repository interfaces"]
     data[":shared:data<br/>repositories · store interfaces"]
     remote[":shared:remote<br/>Ktor · DTOs → domain"]
@@ -127,7 +130,9 @@ sequenceDiagram
   and SQLDelight rows are mapped to domain models where they are read. Network failures become a
   `DomainError` (`Network`, `Http(code)`, `Parsing`, `NotFound`, `Unknown`).
 - **main** builds the single Koin graph (`sharedModules()`). Android adds its feature ViewModels to it
-  in `TodayApplication`; iOS reaches it through `NewsFeed`.
+  in `TodayApplication`. iOS reaches it through `Today` (`feed`, `articles`, `saved`, `links`): small
+  facades with plain models and an `AppError` that Swift can read. The Swift `Bridge/` folder wraps them
+  in protocols, so the SwiftUI screens and their tests never touch Kotlin types.
 - Android screens hold a `StateFlow` of `ViewState` and turn a `DomainError` into a localized message.
 
 ## Prerequisites
@@ -135,7 +140,7 @@ sequenceDiagram
 - **JDK**: 17 or 21
 - **Android Studio**: Hedgehog (2023.1.1) or later
 - **Android SDK**: API 34 (compileSdk), minimum API 26
-- **Xcode**: 15+ (for iOS development)
+- **Xcode**: 16+ with an iOS 17+ simulator (for iOS development)
 
 ## Setup
 
@@ -166,7 +171,7 @@ sequenceDiagram
    ./gradlew :android:app:assembleDebug
    ```
 
-   iOS: open `iOS/todayiOS.xcodeproj` in Xcode and run the `todayiOS` scheme (iOS 15+).
+   iOS: open `iOS/todayiOS.xcodeproj` in Xcode and run the `todayiOS` scheme (iOS 17+).
    A build phase runs `./gradlew :shared:main:embedAndSignAppleFrameworkForXcode`, which builds
    the shared code as the `TodayShared` framework, so Xcode needs a JDK on its `PATH` or
    `JAVA_HOME`.
@@ -183,6 +188,8 @@ sequenceDiagram
 | `./gradlew :android:app:connectedDebugAndroidTest` | Run Android instrumentation tests |
 | `./gradlew :shared:common:test` | Run shared module tests (replace `common` with module name) |
 | `./gradlew :shared:main:linkDebugFrameworkIosSimulatorArm64` | Build the iOS shared framework for the simulator |
+| `./gradlew :shared:main:iosSimulatorArm64Test` | Run shared tests on the iOS simulator |
+| `cd iOS && xcodebuild test -scheme todayiOS -destination 'platform=iOS Simulator,name=<iPhone>'` | Run the Swift unit and UI tests (UI tests use the live API) |
 | `./gradlew generateSqlDelightInterface` | Regenerate SQLDelight database interfaces |
 
 ## Database migrations

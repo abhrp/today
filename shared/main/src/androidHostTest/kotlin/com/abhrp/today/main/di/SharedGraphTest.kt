@@ -12,6 +12,13 @@ import com.abhrp.today.domain.usecase.ObserveArticleSavedUseCase
 import com.abhrp.today.domain.usecase.ObserveSavedArticlesUseCase
 import com.abhrp.today.domain.usecase.RemoveSavedArticleUseCase
 import com.abhrp.today.domain.usecase.SaveArticleUseCase
+import com.abhrp.today.main.api.AppError
+import com.abhrp.today.main.api.ArticleReader
+import com.abhrp.today.main.api.ErrorKind
+import com.abhrp.today.main.api.FeedSource
+import com.abhrp.today.main.api.Links
+import com.abhrp.today.main.api.SavedArticles
+import com.abhrp.today.main.api.apiModule
 import com.abhrp.today.remote.config.NetworkInteractor
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
@@ -44,7 +51,7 @@ class SharedGraphTest {
 
   private val koin = koinApplication {
     allowOverride(true)
-    modules(sharedModules() + deviceFree)
+    modules(sharedModules() + apiModule() + deviceFree)
   }.koin
 
   @AfterTest
@@ -67,5 +74,16 @@ class SharedGraphTest {
     assertEquals(Outcome.Failure(DomainError.Http(503)), koin.get<GetNewsUseCase>()(pageNo = 1))
     assertEquals(emptyList(), koin.get<ObserveSavedArticlesUseCase>()().first())
     assertEquals(false, koin.get<ObserveArticleSavedUseCase>()("world/2026/dec/21/story").first())
+  }
+
+  @Test
+  fun iosFacadesResolveAndReportTypedErrors() = runTest {
+    koin.get<ArticleReader>()
+    koin.get<SavedArticles>()
+    koin.get<Links>()
+
+    val error = kotlin.runCatching { koin.get<FeedSource>().page(1) }.exceptionOrNull()
+    assertEquals(ErrorKind.HTTP, (error as AppError).kind)
+    assertEquals(503, error.httpCode)
   }
 }

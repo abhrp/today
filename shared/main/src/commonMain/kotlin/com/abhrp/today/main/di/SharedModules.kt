@@ -38,22 +38,24 @@ class AppEnvironment(
 
 /**
  * The single dependency graph for shared code, used by Android (with its feature modules added)
- * and iOS. [platformModule] supplies the platform-specific pieces: DatabaseDriverFactory,
+ * and iOS. Every call builds new Module objects: Koin keeps a single's instance in its module, so
+ * reusing one Module across Koin apps (as tests do) would share instances between them.
+ * [platformModule] supplies the platform-specific pieces: DatabaseDriverFactory,
  * Identity and [AppEnvironment].
  */
 fun sharedModules(): List<Module> =
-  listOf(platformModule(), remoteModule, cacheModule, dataModule, domainModule)
+  listOf(platformModule(), remoteModule(), cacheModule(), dataModule(), domainModule())
 
 internal expect fun platformModule(): Module
 
-private val remoteModule = module {
+private fun remoteModule() = module {
   single { ApiConfig(identity = get(), isDebug = get<AppEnvironment>().isDebug) }
   single { NetworkInteractor(get<ApiConfig>()) }
   single<NewsRemote> { NewsRemoteImpl(get()) }
   single<ArticleRemote> { ArticleRemoteImpl(get()) }
 }
 
-private val cacheModule = module {
+private fun cacheModule() = module {
   // One database (and so one SQLite connection) for the whole process.
   single { Database(get<DatabaseDriverFactory>()) }
   single<NewsCache> { NewsCacheImpl(get()) }
@@ -61,13 +63,13 @@ private val cacheModule = module {
   single<SavedArticleCache> { SavedArticleCacheImpl(get()) }
 }
 
-private val dataModule = module {
+private fun dataModule() = module {
   single<NewsRepository> { NewsRepositoryImpl(get(), get()) }
   single<ArticleRepository> { ArticleRepositoryImpl(get(), get()) }
   single<SavedArticleRepository> { SavedArticleRepositoryImpl(get()) }
 }
 
-private val domainModule = module {
+private fun domainModule() = module {
   factory { GetNewsUseCase(get()) }
   factory { GetArticleUseCase(get()) }
   factory { GetFeedItemUseCase(get()) }

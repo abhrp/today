@@ -1,10 +1,10 @@
-package com.abhrp.today.android.core.links
+package com.abhrp.today.common.links
 
-import com.abhrp.today.android.core.links.LinkPolicy.Destination
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
-import org.junit.Test
+import com.abhrp.today.common.links.LinkPolicy.Destination
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import kotlin.test.Test
 
 class LinkPolicyTest {
 
@@ -45,5 +45,21 @@ class LinkPolicyTest {
     assertFalse(LinkPolicy.isInAppBrowsable("http://www.theguardian.com/uk"))
     assertFalse(LinkPolicy.isInAppBrowsable("https://theguardian.com.evil.example/uk"))
     assertFalse(LinkPolicy.isInAppBrowsable("javascript:alert(1)"))
+  }
+
+  @Test
+  fun hostIsTheAuthorityHostNotUserInfoOrPort() {
+    // A Guardian-looking user-info part must not make another host trusted.
+    val tricked = "https://www.theguardian.com@evil.example/world/story"
+    assertEquals(Destination.External(tricked), LinkPolicy.destinationFor(tricked))
+    assertEquals(
+      Destination.Article("world/2026/dec/21/story"),
+      LinkPolicy.destinationFor("https://WWW.TheGuardian.com:443/world/2026/dec/21/story?page=2#block-1"),
+    )
+  }
+
+  @Test
+  fun relativeLinkOpensExternally() {
+    assertEquals(Destination.External("/world/story"), LinkPolicy.destinationFor("/world/story"))
   }
 }

@@ -17,3 +17,6 @@ docs/
 .kotlin/
 .agent
 /android/*/google-services.json
+
+# Xcode per-user state
+xcuserdata/

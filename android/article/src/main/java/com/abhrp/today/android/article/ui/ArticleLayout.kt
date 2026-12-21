@@ -33,7 +33,7 @@ import com.abhrp.today.android.core.components.utils.elapsedTime
 import com.abhrp.today.android.core.components.views.DateView
 import com.abhrp.today.android.core.components.views.Divider
 import com.abhrp.today.android.core.components.views.NewsThumbnailWithTag
-import com.abhrp.today.android.core.links.LinkPolicy
+import com.abhrp.today.common.links.LinkPolicy
 import com.abhrp.today.android.core.links.openExternally
 import com.abhrp.today.android.core.navigation.navigateToArticle
 import com.abhrp.today.android.core.navigation.navigateToBrowser

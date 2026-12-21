@@ -3,7 +3,7 @@ package com.abhrp.today.android.browser
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import com.abhrp.today.android.core.links.LinkPolicy
+import com.abhrp.today.common.links.LinkPolicy
 import com.abhrp.today.android.core.links.openExternally
 
 class BrowserClient : WebViewClient() {
