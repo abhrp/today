@@ -1,6 +1,5 @@
 plugins {
   id("com.android.application")
-  kotlin("android")
   id("com.google.gms.google-services")
   id("com.google.devtools.ksp")
   id("dagger.hilt.android.plugin")
