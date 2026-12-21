@@ -2,6 +2,7 @@ package com.abhrp.today.android.browser
 
 import android.annotation.SuppressLint
 import android.view.ViewGroup
+import android.webkit.ConsoleMessage
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import androidx.compose.runtime.Composable
@@ -10,6 +11,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.navigation.NavHostController
 import com.abhrp.today.android.core.links.openExternally
+import com.abhrp.today.common.logging.AppLogger
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
@@ -34,7 +36,14 @@ fun BrowserView(navHostController: NavHostController, url: String) {
       settings.builtInZoomControls = true
       settings.allowFileAccess = false
       settings.allowContentAccess = false
-      webChromeClient = WebChromeClient()
+      webChromeClient = object : WebChromeClient() {
+        // Unhandled console messages go to logcat as "chromium" lines, in release builds too.
+        // Route them through AppLogger, which drops debug output in release.
+        override fun onConsoleMessage(consoleMessage: ConsoleMessage): Boolean {
+          AppLogger.d("WebView console: ${consoleMessage.message()}")
+          return true
+        }
+      }
       webViewClient = BrowserClient()
       loadUrl(url)
     }

@@ -9,6 +9,7 @@ kotlin {
     namespace = "com.abhrp.today.common"
     compileSdk = AppConfig.compileSdk
     minSdk = AppConfig.minSdk
+    withHostTest {}
   }
 
   listOf(
