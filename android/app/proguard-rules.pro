@@ -35,3 +35,7 @@
 -repackageclasses ''
 -allowaccessmodification
 -optimizations !code/simplification/arithmetic,!code/simplification/cast,!field/*,!class/merging/*
+
+# kotlinx-datetime references java.time.zone.ZoneRulesProvider (JVM only, not in the Android SDK)
+# from a JVM-specific code path; it is never reached on Android.
+-dontwarn java.time.zone.ZoneRulesProvider
