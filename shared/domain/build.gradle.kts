@@ -23,11 +23,13 @@ kotlin {
     val commonMain by getting {
       dependencies {
         implementation(project(":shared:common"))
+        implementation(Deps.Tools.datetime)
       }
     }
     val commonTest by getting {
       dependencies {
         implementation(kotlin("test"))
+        implementation(Deps.Coroutines.test)
       }
     }
     val androidMain by getting

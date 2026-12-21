@@ -40,6 +40,7 @@ object Deps {
   object Coroutines {
     val core by lazy { "org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutinesVersion" }
     val android by lazy { "org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutinesVersion" }
+    val test by lazy { "org.jetbrains.kotlinx:kotlinx-coroutines-test:$coroutinesVersion" }
   }
 
   object Tools {

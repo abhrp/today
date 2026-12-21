@@ -8,5 +8,4 @@ expect object AppDateFormatter {
 
   fun getFormattedDateTime(instant: Instant): String
   fun getCurrentFormattedDate(): String
-  fun getPastDateInDays(days: Int, format: String): String
 }

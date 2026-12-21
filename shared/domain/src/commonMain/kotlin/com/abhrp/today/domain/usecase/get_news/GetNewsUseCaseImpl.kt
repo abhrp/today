@@ -3,17 +3,30 @@ package com.abhrp.today.domain.usecase.get_news
 import com.abhrp.today.common.entities.news_feed.NewsRequest
 import com.abhrp.today.common.entities.news_feed.NewsResponse
 import com.abhrp.today.common.entities.ResultState
-import com.abhrp.today.common.utils.AppDateFormatter.getPastDateInDays
 import com.abhrp.today.domain.repository.NewsRepository
+import kotlin.time.Clock
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.minus
+import kotlinx.datetime.todayIn
 
-class GetNewsUseCaseImpl(private val repository: NewsRepository) : GetNewsUseCase {
+class GetNewsUseCaseImpl(
+  private val repository: NewsRepository,
+  private val clock: Clock = Clock.System,
+  private val timeZone: TimeZone = TimeZone.currentSystemDefault(),
+) : GetNewsUseCase {
   override suspend fun execute(pageNo: Int): ResultState<NewsResponse> {
-    val dateFormat = "YYYY-MM-dd"
+    // LocalDate.toString() is ISO-8601 (yyyy-MM-dd) and locale independent.
+    val today = clock.todayIn(timeZone)
     val request = NewsRequest(
       pageNo = pageNo,
-      fromDate = getPastDateInDays(5, dateFormat),
-      toDate = getPastDateInDays(0, dateFormat),
+      fromDate = today.minus(FEED_WINDOW_DAYS, DateTimeUnit.DAY).toString(),
+      toDate = today.toString(),
     )
     return repository.getNews(request)
+  }
+
+  private companion object {
+    const val FEED_WINDOW_DAYS = 5
   }
 }
