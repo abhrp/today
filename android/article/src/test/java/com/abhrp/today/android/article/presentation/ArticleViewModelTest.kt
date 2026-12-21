@@ -1,6 +1,8 @@
 package com.abhrp.today.android.article.presentation
 
+import androidx.lifecycle.SavedStateHandle
 import com.abhrp.today.android.article.mapper.ArticleViewMapper
+import com.abhrp.today.android.core.navigation.NavParams
 import com.abhrp.today.android.core.resource.ViewState
 import com.abhrp.today.common.entities.ResultState
 import com.abhrp.today.common.entities.aritcle.ArticleResponse
@@ -11,6 +13,7 @@ import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
 
 class ArticleViewModelTest {
@@ -29,7 +32,20 @@ class ArticleViewModelTest {
   }
 
   private val getArticle = FakeGetArticle()
-  private val viewModel = ArticleViewModel(getArticle, MissingNewsItem(), ArticleViewMapper())
+
+  // Launched from init on viewModelScope, which needs a Main dispatcher.
+  @get:Rule
+  val mainDispatcher = MainDispatcherRule()
+
+  private fun viewModel(vararg args: Pair<String, String>) = ArticleViewModel(
+    SavedStateHandle(mapOf(*args)),
+    getArticle,
+    MissingNewsItem(),
+    ArticleViewMapper(),
+  )
+
+  // No navigation arguments: init emits an error without calling the interactor.
+  private val viewModel by lazy { viewModel() }
 
   @Test
   fun feedItemMissingFromCacheEmitsErrorInsteadOfCrashing() = runTest {
@@ -66,5 +82,24 @@ class ArticleViewModelTest {
     // which renders nothing.
     assertTrue(last is ViewState.Error)
     assertTrue(!last.error.isNullOrBlank())
+  }
+
+  @Test
+  fun loadsOnceFromSavedStateHandleArguments() = runTest {
+    val vm = viewModel(NavParams.ARTICLE_ID to "world/2026/dec/20/story")
+
+    assertEquals("offline", vm.state.value.error)
+    // Reading state again, as a recreated screen does after rotation, must not fetch again.
+    vm.state.value
+    assertEquals(listOf("world/2026/dec/20/story"), getArticle.requestedIds)
+  }
+
+  @Test
+  fun retryFetchesAgain() = runTest {
+    val vm = viewModel(NavParams.ARTICLE_ID to "world/2026/dec/20/story")
+
+    vm.retry()
+
+    assertEquals(2, getArticle.requestedIds.size)
   }
 }

@@ -147,10 +147,8 @@ fun NewsApp() {
           composable(SEARCH) { ComingSoon() }
           composable(SAVED) { ComingSoon() }
           composable(ACCOUNT) { ComingSoon() }
-          composable(ARTICLE) { backStackEntry ->
-            val itemId = backStackEntry.arguments?.getString(NavParams.ITEM_ID)
-            val articleId = backStackEntry.arguments?.getString(NavParams.ARTICLE_ID)
-            ArticleScreen(navController, itemId, articleId)
+          composable(ARTICLE) {
+            ArticleScreen(navController)
           }
           composable(BROWSER) { backStackEntry ->
             val url = backStackEntry.arguments?.getString(NavParams.URL)

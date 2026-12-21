@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -20,11 +19,12 @@ import com.abhrp.today.android.core.resource.ViewState.Loading
 import com.abhrp.today.android.core.resource.ViewState.Success
 
 @Composable
-fun ArticleScreen(navHostController: NavHostController, itemId: String? = null, articleId: String? = null) {
-  val viewModel = hiltViewModel<ArticleViewModel>()
-  val viewState by remember(viewModel) {
-    viewModel.fetchArticle(itemId, articleId)
-  }.collectAsState(initial = Empty())
+fun ArticleScreen(
+  navHostController: NavHostController,
+  viewModel: ArticleViewModel = hiltViewModel(),
+) {
+  // The ViewModel reads itemId/articleId from the back stack entry's SavedStateHandle.
+  val viewState by viewModel.state.collectAsState()
 
   when (viewState) {
     is Loading -> {
@@ -41,7 +41,10 @@ fun ArticleScreen(navHostController: NavHostController, itemId: String? = null, 
       }
     }
     is Error -> {
-      ErrorView(error = stringResource(id = R.string.failure_message, viewState.error.orEmpty()))
+      ErrorView(
+        error = stringResource(id = R.string.failure_message, viewState.error.orEmpty()),
+        onRetry = viewModel::retry,
+      )
     }
     is Empty -> {
 
