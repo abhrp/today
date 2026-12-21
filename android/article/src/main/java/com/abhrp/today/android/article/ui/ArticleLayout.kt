@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -23,6 +24,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.text.HtmlCompat
 import androidx.navigation.NavHostController
 import com.abhrp.today.android.article.entities.ArticleView
+import com.abhrp.today.android.core.R
 import com.abhrp.today.android.core.components.utils.elapsedTime
 import com.abhrp.today.android.core.components.views.DateView
 import com.abhrp.today.android.core.components.views.Divider
@@ -51,7 +53,7 @@ fun ArticleLayout(navHostController: NavHostController, data: ArticleView, modif
     ArticleImage(viewItem = data)
     ArticleByLine(byline = data.byline)
     DateView(
-      date = "Last updated ${elapsedTime(instant = data.lastModifiedDateTime)}",
+      date = stringResource(id = R.string.last_updated, elapsedTime(instant = data.lastModifiedDateTime)),
       color = MaterialTheme.colors.onSurface,
       textAlign = TextAlign.End,
       style = MaterialTheme.typography.subtitle2,

@@ -75,7 +75,10 @@ fun NewsApp() {
     if (isBackButtonVisible) {
       {
         IconButton(onClick = { navController.popBackStack() }) {
-          Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+          Icon(
+            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+            contentDescription = stringResource(id = R.string.navigate_up),
+          )
         }
       }
     } else {
@@ -91,7 +94,7 @@ fun NewsApp() {
       TopAppBar(title = {
         Column {
           Text(
-            text = "Today",
+            text = stringResource(id = R.string.app_name),
             color = onBarBackgroundColor,
             fontSize = 24.sp,
           )
@@ -117,24 +120,34 @@ fun NewsApp() {
         backgroundColor = barBackgroundColor,
       ) {
         BottomAppBarItem(
-          icon = Icons.Sharp.Home, appRoute = HOME, selectedState = selectedTab
+          icon = Icons.Sharp.Home,
+          label = stringResource(id = R.string.tab_home),
+          appRoute = HOME,
+          selectedState = selectedTab,
         ) {
           navController.navigateToTab(HOME)
         }
         BottomAppBarItem(
-          icon = Icons.Sharp.Search, appRoute = SEARCH, selectedState = selectedTab
+          icon = Icons.Sharp.Search,
+          label = stringResource(id = R.string.tab_search),
+          appRoute = SEARCH,
+          selectedState = selectedTab,
         ) {
           navController.navigateToTab(SEARCH)
         }
         BottomAppBarItem(
-          icon = Icons.Filled.Bookmark, appRoute = SAVED, selectedState = selectedTab
+          icon = Icons.Filled.Bookmark,
+          label = stringResource(id = R.string.tab_saved),
+          appRoute = SAVED,
+          selectedState = selectedTab,
         ) {
           navController.navigateToTab(SAVED)
         }
         BottomAppBarItem(
           icon = Icons.Sharp.AccountCircle,
+          label = stringResource(id = R.string.tab_account),
           appRoute = ACCOUNT,
-          selectedState = selectedTab
+          selectedState = selectedTab,
         ) {
           navController.navigateToTab(ACCOUNT)
         }
@@ -165,11 +178,16 @@ fun NewsApp() {
 
 @Composable
 fun RowScope.BottomAppBarItem(
-  icon: ImageVector, appRoute: String, selectedState: String, onClick: () -> Unit
+  icon: ImageVector,
+  label: String,
+  appRoute: String,
+  selectedState: String,
+  onClick: () -> Unit,
 ) {
   BottomNavigationItem(
     icon = {
-      Icon(icon, appRoute)
+      // Localized label for screen readers; the route is an internal id.
+      Icon(icon, contentDescription = label)
     },
     selectedContentColor = MaterialTheme.colors.onBackground,
     unselectedContentColor = MaterialTheme.colors.onBackground.copy(alpha = 0.4f),
