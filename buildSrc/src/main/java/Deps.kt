@@ -49,6 +49,7 @@ object Deps {
   object KtorClient {
     val core by lazy { "io.ktor:ktor-client-core:$ktorVersion" }
     val okhttpEngine by lazy { "io.ktor:ktor-client-okhttp:$ktorVersion" }
+    val darwinEngine by lazy { "io.ktor:ktor-client-darwin:$ktorVersion" }
     val serialization by lazy { "io.ktor:ktor-client-serialization:$ktorVersion" }
     val serializationJson by lazy { "io.ktor:ktor-serialization-kotlinx-json:$ktorVersion" }
     val contentNegotiation by lazy { "io.ktor:ktor-client-content-negotiation:$ktorVersion" }

@@ -173,7 +173,7 @@
     			);
     			runOnlyForDeploymentPostprocessing = 0;
     			shellPath = /bin/sh;
-    			shellScript = "cd \"$SRCROOT/..\"\n./gradlew :todayRemote:embedAndSignAppleFrameworkForXcode\n";
+    			shellScript = "cd \"$SRCROOT/..\"\n./gradlew :shared:main:embedAndSignAppleFrameworkForXcode\n";
     		};
     /* End PBXShellScriptBuildPhase section */
 
@@ -241,7 +241,7 @@
     				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
     				GCC_WARN_UNUSED_FUNCTION = YES;
     				GCC_WARN_UNUSED_VARIABLE = YES;
-    				IPHONEOS_DEPLOYMENT_TARGET = 14.1;
+    				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
     				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
     				MTL_FAST_MATH = YES;
     				ONLY_ACTIVE_ARCH = YES;
@@ -296,7 +296,7 @@
     				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
     				GCC_WARN_UNUSED_FUNCTION = YES;
     				GCC_WARN_UNUSED_VARIABLE = YES;
-    				IPHONEOS_DEPLOYMENT_TARGET = 14.1;
+    				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
     				MTL_ENABLE_DEBUG_INFO = NO;
     				MTL_FAST_MATH = YES;
     				SDKROOT = iphoneos;
@@ -313,7 +313,7 @@
     				CODE_SIGN_STYLE = Automatic;
 		DEVELOPMENT_ASSET_PATHS = "\"todayiOS/Preview Content\"";
     				ENABLE_PREVIEWS = YES;
-    				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../todayRemote/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
+    				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../shared/main/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
     				INFOPLIST_FILE = todayiOS/Info.plist;
     				LD_RUNPATH_SEARCH_PATHS = (
     					"$(inherited)",
@@ -322,7 +322,7 @@
     				OTHER_LDFLAGS = (
     					"$(inherited)",
     					"-framework",
-    					todayRemote,
+    					TodayShared,
     				);
     				PRODUCT_BUNDLE_IDENTIFIER = orgIdentifier.todayiOS;
     				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -338,7 +338,7 @@
     				CODE_SIGN_STYLE = Automatic;
     				DEVELOPMENT_ASSET_PATHS = "\"todayiOS/Preview Content\"";
     				ENABLE_PREVIEWS = YES;
-    				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../todayRemote/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
+    				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../shared/main/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
     				INFOPLIST_FILE = todayiOS/Info.plist;
     				LD_RUNPATH_SEARCH_PATHS = (
     					"$(inherited)",
@@ -347,7 +347,7 @@
     				OTHER_LDFLAGS = (
     					"$(inherited)",
     					"-framework",
-    					todayRemote,
+    					TodayShared,
     				);
     				PRODUCT_BUNDLE_IDENTIFIER = orgIdentifier.todayiOS;
     				PRODUCT_NAME = "$(TARGET_NAME)";

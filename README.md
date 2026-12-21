@@ -10,7 +10,7 @@ Today fetches articles from a news API (via Firebase Cloud Functions), displays 
 |-------|-----------|
 | **Shared Logic** | Kotlin Multiplatform (1.9.22) |
 | **Android UI** | Jetpack Compose |
-| **iOS UI** | SwiftUI (skeleton) |
+| **iOS UI** | SwiftUI (first feed page) |
 | **DI (Android)** | Dagger Hilt |
 | **DI (Shared/iOS)** | Kodein |
 | **Networking** | Ktor Client (OkHttp engine) |
@@ -95,6 +95,11 @@ Presentation (Android/iOS)
    ./gradlew :android:app:assembleDebug
    ```
 
+   iOS: open `iOS/todayiOS.xcodeproj` in Xcode and run the `todayiOS` scheme (iOS 15+).
+   A build phase runs `./gradlew :shared:main:embedAndSignAppleFrameworkForXcode`, which builds
+   the shared code as the `TodayShared` framework, so Xcode needs a JDK on its `PATH` or
+   `JAVA_HOME`.
+
 ## Build Commands
 
 | Command | Description |
@@ -106,6 +111,7 @@ Presentation (Android/iOS)
 | `./gradlew :android:app:testDebugUnitTest` | Run Android unit tests |
 | `./gradlew :android:app:connectedDebugAndroidTest` | Run Android instrumentation tests |
 | `./gradlew :shared:common:test` | Run shared module tests (replace `common` with module name) |
+| `./gradlew :shared:main:linkDebugFrameworkIosSimulatorArm64` | Build the iOS shared framework for the simulator |
 | `./gradlew generateSqlDelightInterface` | Regenerate SQLDelight database interfaces |
 
 ## Module Dependency Graph

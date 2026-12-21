@@ -71,6 +71,9 @@ kotlin {
       dependsOn(commonMain)
       iosArm64Main.dependsOn(this)
       iosSimulatorArm64Main.dependsOn(this)
+      dependencies {
+        implementation(Deps.KtorClient.darwinEngine)
+      }
     }
     val iosArm64Test by getting
     val iosSimulatorArm64Test by getting
