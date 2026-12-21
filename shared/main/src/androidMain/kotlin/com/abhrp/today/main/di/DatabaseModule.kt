@@ -18,6 +18,7 @@ internal object DatabaseModule {
   fun provideDatabaseFactory(@ApplicationContext context: Context): DatabaseDriverFactory =
     DatabaseDriverFactory(context)
 
+  @Singleton
   @Provides
   fun provideDatabase(databaseDriverFactory: DatabaseDriverFactory) =
     Database(databaseDriverFactory)
