@@ -35,6 +35,7 @@ kotlin {
     val commonTest by getting {
       dependencies {
         implementation(kotlin("test"))
+        implementation(Deps.Coroutines.test)
       }
     }
     val androidMain by getting {
@@ -42,7 +43,11 @@ kotlin {
         implementation(Deps.Sql.android)
       }
     }
-    val androidUnitTest by getting
+    val androidUnitTest by getting {
+      dependencies {
+        implementation(Deps.Sql.jvm)
+      }
+    }
     val iosArm64Main by getting
     val iosSimulatorArm64Main by getting
     val iosMain by creating {

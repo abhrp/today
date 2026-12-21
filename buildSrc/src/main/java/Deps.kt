@@ -66,6 +66,7 @@ object Deps {
     val runtime by lazy { "app.cash.sqldelight:runtime:$sqlDelightVersion" }
     val android by lazy { "app.cash.sqldelight:android-driver:$sqlDelightVersion" }
     val ios by lazy { "app.cash.sqldelight:native-driver:$sqlDelightVersion" }
+    val jvm by lazy { "app.cash.sqldelight:sqlite-driver:$sqlDelightVersion" }
   }
 
   object AndroidX {

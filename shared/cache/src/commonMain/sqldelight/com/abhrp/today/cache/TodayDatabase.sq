@@ -11,7 +11,7 @@ pageNo INTEGER NOT NULL DEFAULT 1
 );
 
 insertNewsItem:
-INSERT INTO NewsItem(itemId, id, type, title, url, date, imageUrl, sectionName, pageNo)
+INSERT OR REPLACE INTO NewsItem(itemId, id, type, title, url, date, imageUrl, sectionName, pageNo)
 VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?);
 
 removeAllNewsItem:
@@ -40,7 +40,7 @@ sectionId TEXT NOT NULL
 );
 
 insertArticle:
-INSERT INTO Article(id, type, title, subTitle, byline, body, bodyText, date, lastModified, imageUrl, publication, sectionName, sectionId)
+INSERT OR REPLACE INTO Article(id, type, title, subTitle, byline, body, bodyText, date, lastModified, imageUrl, publication, sectionName, sectionId)
 VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
 
 selectArticle:
@@ -51,7 +51,7 @@ id TEXT PRIMARY KEY NOT NULL
 );
 
 insertSavedArticle:
-INSERT INTO SAVEDARTICLE(id) VALUES (?);
+INSERT OR IGNORE INTO SAVEDARTICLE(id) VALUES (?);
 
 selectAllSavedArticle:
 SELECT * FROM SAVEDARTICLE;

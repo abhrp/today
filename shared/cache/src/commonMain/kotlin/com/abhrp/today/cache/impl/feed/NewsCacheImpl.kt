@@ -9,18 +9,21 @@ class NewsCacheImpl(database: Database) : NewsCache {
   private val query = database.dbQuery
 
   override suspend fun saveAllNewsItem(list: List<NewsItem>) {
-    list.forEach { item ->
-      query.insertNewsItem(
-        itemId = item.itemId,
-        id = item.id,
-        type = item.type,
-        title = item.title,
-        url = item.url,
-        date = item.date.toString(),
-        imageUrl = item.imageUrl,
-        sectionName = item.sectionName,
-        pageNo = 1,
-      )
+    // One transaction: a single fsync instead of one per row, and all-or-nothing.
+    query.transaction {
+      list.forEach { item ->
+        query.insertNewsItem(
+          itemId = item.itemId,
+          id = item.id,
+          type = item.type,
+          title = item.title,
+          url = item.url,
+          date = item.date.toString(),
+          imageUrl = item.imageUrl,
+          sectionName = item.sectionName,
+          pageNo = 1,
+        )
+      }
     }
   }
 
