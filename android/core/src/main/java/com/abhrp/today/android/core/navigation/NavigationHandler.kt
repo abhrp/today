@@ -1,5 +1,6 @@
 package com.abhrp.today.android.core.navigation
 
+import android.net.Uri
 import androidx.navigation.NavHostController
 import com.abhrp.today.android.core.navigation.AppRoutes.BROWSER
 
@@ -42,8 +43,8 @@ object ArticleNav: NavigationHandler {
 
   override fun navigate(navHostController: NavHostController) {
     val path = when {
-      !articleId.isNullOrBlank() -> "Article?articleId=$articleId"
-      !itemId.isNullOrBlank() -> "Article?itemId=$itemId"
+      !articleId.isNullOrBlank() -> "Article?articleId=${Uri.encode(articleId)}"
+      !itemId.isNullOrBlank() -> "Article?itemId=${Uri.encode(itemId)}"
       else -> null
     }
     itemId = null
@@ -64,7 +65,8 @@ object BrowserNav: NavigationHandler {
 
   override fun navigate(navHostController: NavHostController) {
     url?.let {
-      val path = BROWSER.replace("{url}", it)
+      // Encode so "?", "&", "#" in the target URL are not parsed as part of the route.
+      val path = BROWSER.replace("{url}", Uri.encode(it))
       navHostController.navigate(path)
     }
     url = null
