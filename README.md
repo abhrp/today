@@ -43,14 +43,78 @@ Today/
 
 ### Architecture
 
-The project follows **Clean Architecture** with dependencies flowing inward:
+The project follows **Clean Architecture**: every arrow points toward `shared:domain`, which depends on nothing else in the project.
 
+#### Modules
+
+```mermaid
+flowchart TB
+  subgraph platforms["Platform apps"]
+    direction LR
+    app[":android:app<br/>TodayApplication · NavHost · startKoin"]
+    ios["iOS app (SwiftUI)<br/>ContentView"]
+  end
+
+  subgraph features["Android features"]
+    direction LR
+    feed[":android:feed<br/>FeedViewModel · NewsItemsSource"]
+    article[":android:article<br/>ArticleViewModel"]
+    browser[":android:browser<br/>WebView"]
+  end
+
+  core[":android:core<br/>ViewState · routes · LinkPolicy · theme"]
+
+  subgraph shared["Kotlin Multiplatform"]
+    main[":shared:main<br/>Koin graph (sharedModules) · iOS NewsFeed"]
+    domain[":shared:domain<br/>models · Outcome / DomainError<br/>use cases · repository interfaces"]
+    data[":shared:data<br/>repositories · store interfaces"]
+    remote[":shared:remote<br/>Ktor · DTOs → domain"]
+    cache[":shared:cache<br/>SQLDelight · rows → domain"]
+  end
+
+  api[("News API<br/>Cloud Function")]
+  db[("SQLite<br/>today.db")]
+
+  app --> features
+  app -->|"sharedModules()"| main
+  ios -->|"TodayShared framework"| main
+  features --> core
+  features -->|"use cases (feed, article)"| domain
+  core -->|"DomainError, ViewState"| domain
+  main --> data & remote & cache
+  remote & cache -->|"implement store interfaces"| data
+  data --> domain
+  remote -.->|HTTPS| api
+  cache -.-> db
 ```
-Presentation (Android ViewModels / iOS NewsFeed)
-  └── Use Cases (shared:domain)
-       └── Repositories (shared:data)
-            ├── Remote (shared:remote) ── Ktor ── API
-            └── Cache (shared:cache) ── SQLDelight ── Local DB
+
+`:shared:common` (logging, date formatting) is used by most modules and left out of the diagram.
+
+#### Loading a feed page
+
+```mermaid
+sequenceDiagram
+  participant UI as HomeScreen
+  participant VM as FeedViewModel / NewsItemsSource
+  participant UC as GetNewsUseCase
+  participant Repo as NewsRepositoryImpl
+  participant Remote as NewsRemoteImpl
+  participant Cache as NewsCacheImpl
+
+  UI->>VM: collect PagingData
+  VM->>UC: invoke(pageNo)
+  UC->>Repo: getFeed(FeedQuery: page, last 5 days)
+  Repo->>Remote: getFeed(query)
+  alt network OK
+    Remote-->>Repo: Outcome.Success(FeedPage)
+    Repo->>Cache: save page (page 1 clears older pages)
+  else network failed
+    Remote-->>Repo: Outcome.Failure(DomainError)
+    Repo->>Cache: getNewsItems(pageNo)
+    Note over Repo,Cache: cached page if there is one,<br/>otherwise the error is passed up
+  end
+  Repo-->>VM: Outcome
+  VM-->>UI: LoadResult.Page, or LoadResult.Error → message + Retry
 ```
 
 - **domain** holds the models (`NewsItem`, `Article`, `FeedPage`), the `Outcome`/`DomainError` result
