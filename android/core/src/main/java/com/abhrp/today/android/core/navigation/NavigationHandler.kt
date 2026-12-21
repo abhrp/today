@@ -2,73 +2,43 @@ package com.abhrp.today.android.core.navigation
 
 import android.net.Uri
 import androidx.navigation.NavHostController
-import com.abhrp.today.android.core.navigation.AppRoutes.BROWSER
 
-sealed interface NavigationHandler {
-  fun navigate(navHostController: NavHostController)
-}
-
-object AppRoutes: NavigationHandler {
+object AppRoutes {
   const val HOME = "Home"
   const val SEARCH = "Search"
   const val SAVED = "Saved"
   const val ACCOUNT = "Account"
   const val ARTICLE = "Article?itemId={itemId}&articleId={articleId}"
   const val BROWSER = "Browser?url={url}"
-
-  override fun navigate(navHostController: NavHostController) = Unit
 }
 
-object NavParams: NavigationHandler {
+object NavParams {
   const val ITEM_ID = "itemId"
   const val ARTICLE_ID = "articleId"
   const val URL = "url"
-
-  override fun navigate(navHostController: NavHostController) = Unit
 }
 
-object ArticleNav: NavigationHandler {
-  private var itemId: String? = null
-  private var articleId: String? = null
-
-  fun itemId(id: String): ArticleNav {
-    itemId = id
-    return this
-  }
-
-  fun articleId(id: String): ArticleNav {
-    articleId = id
-    return this
-  }
-
-  override fun navigate(navHostController: NavHostController) {
-    val path = when {
-      !articleId.isNullOrBlank() -> "Article?articleId=${Uri.encode(articleId)}"
-      !itemId.isNullOrBlank() -> "Article?itemId=${Uri.encode(itemId)}"
-      else -> null
-    }
-    itemId = null
-    articleId = null
-    if (path != null) {
-      navHostController.navigate(path)
-    }
+/**
+ * Route builders are pure functions: no state is kept between calls, so concurrent or
+ * abandoned navigations cannot leak arguments into each other.
+ * Arguments are encoded so "?", "&", "#" and "/" are not parsed as part of the route.
+ */
+object ArticleNav {
+  fun route(itemId: String? = null, articleId: String? = null): String? = when {
+    !articleId.isNullOrBlank() -> "Article?${NavParams.ARTICLE_ID}=${Uri.encode(articleId)}"
+    !itemId.isNullOrBlank() -> "Article?${NavParams.ITEM_ID}=${Uri.encode(itemId)}"
+    else -> null
   }
 }
 
-object BrowserNav: NavigationHandler {
-  private var url: String? = null
+object BrowserNav {
+  fun route(url: String): String = AppRoutes.BROWSER.replace("{url}", Uri.encode(url))
+}
 
-  fun url(url: String): BrowserNav {
-    this.url = url
-    return this
-  }
+fun NavHostController.navigateToArticle(itemId: String? = null, articleId: String? = null) {
+  ArticleNav.route(itemId = itemId, articleId = articleId)?.let { navigate(it) }
+}
 
-  override fun navigate(navHostController: NavHostController) {
-    url?.let {
-      // Encode so "?", "&", "#" in the target URL are not parsed as part of the route.
-      val path = BROWSER.replace("{url}", Uri.encode(it))
-      navHostController.navigate(path)
-    }
-    url = null
-  }
+fun NavHostController.navigateToBrowser(url: String) {
+  navigate(BrowserNav.route(url))
 }

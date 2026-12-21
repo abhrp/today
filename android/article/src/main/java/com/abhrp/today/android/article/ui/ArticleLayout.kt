@@ -26,8 +26,8 @@ import com.abhrp.today.android.core.components.utils.elapsedTime
 import com.abhrp.today.android.core.components.views.DateView
 import com.abhrp.today.android.core.components.views.Divider
 import com.abhrp.today.android.core.components.views.NewsThumbnailWithTag
-import com.abhrp.today.android.core.navigation.ArticleNav
-import com.abhrp.today.android.core.navigation.BrowserNav
+import com.abhrp.today.android.core.navigation.navigateToArticle
+import com.abhrp.today.android.core.navigation.navigateToBrowser
 import com.abhrp.today.common.logging.AppLogger
 import com.ireward.htmlcompose.HtmlText
 
@@ -143,12 +143,8 @@ private fun handleNavigation(navHostController: NavHostController, link: String)
   val host = uri.host
   val path = uri.path?.removePrefix("/")
   if (host == "www.theguardian.com" && !path.isNullOrBlank()) {
-    ArticleNav
-      .articleId(path)
-      .navigate(navHostController)
+    navHostController.navigateToArticle(articleId = path)
   } else {
-    BrowserNav
-      .url(link)
-      .navigate(navHostController)
+    navHostController.navigateToBrowser(link)
   }
 }

@@ -20,16 +20,14 @@ import com.abhrp.today.android.core.components.utils.elapsedTime
 import com.abhrp.today.android.core.components.views.DateView
 import com.abhrp.today.android.core.components.views.Divider
 import com.abhrp.today.android.core.components.views.NewsThumbnailWithTag
-import com.abhrp.today.android.core.navigation.ArticleNav
+import com.abhrp.today.android.core.navigation.navigateToArticle
 import com.abhrp.today.common.entities.news_feed.NewsItem
 import kotlin.time.Instant
 
 @Composable
 fun FeedItem(viewItem: NewsItem, isLast: Boolean, navHostController: NavHostController) {
   Column(modifier = Modifier.clickable {
-    ArticleNav
-      .itemId(viewItem.itemId)
-      .navigate(navHostController)
+    navHostController.navigateToArticle(itemId = viewItem.itemId)
   }) {
     val current = LocalConfiguration.current
     val cardWidth = current.screenWidthDp.minus(16)
