@@ -70,4 +70,6 @@ dependencies {
   implementation(Deps.Accompanist.systemUiController)
 
   debugImplementation(Deps.Compose.uiTooling)
+
+  testImplementation(Deps.Testing.junit)
 }
