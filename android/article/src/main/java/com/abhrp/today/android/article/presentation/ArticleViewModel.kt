@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import com.abhrp.today.android.article.entities.ArticleView
 import com.abhrp.today.android.article.mapper.ArticleViewMapper
 import com.abhrp.today.android.core.resource.ViewState
+import com.abhrp.today.common.entities.ResultState
 import com.abhrp.today.common.logging.AppLogger
 import com.abhrp.today.main.interactors.get_article.GetArticleInteractor
 import com.abhrp.today.main.interactors.get_article.GetNewsItemFromCacheInteractor
@@ -26,15 +27,13 @@ class ArticleViewModel @Inject constructor(
       emit(ViewState.Error(ARTICLE_UNAVAILABLE))
       return@flow
     }
-    val response = getArticleInteractor.execute(id)
-    if (response.error != null) {
-      emit(ViewState.Error(response.error))
-    } else {
-      emit(articleViewMapper.map(response))
+    when (val response = getArticleInteractor.execute(id)) {
+      is ResultState.Error -> emit(ViewState.Error(response.error))
+      is ResultState.Success -> emit(articleViewMapper.map(response))
     }
   }.catch { e ->
     AppLogger.e("Failed to load article", e)
-    emit(ViewState.Error(e.message ?: ARTICLE_UNAVAILABLE))
+    emit(ViewState.Error(e.message))
   }
 
   /**

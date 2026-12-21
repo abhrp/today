@@ -13,7 +13,7 @@ import javax.inject.Inject
 class ArticleViewMapper @Inject constructor() :
   ResourceMapper<ResultState<ArticleResponse>, ViewState<ArticleView>> {
   override suspend fun map(resource: ResultState<ArticleResponse>): ViewState<ArticleView> {
-    val data = resource.data ?: return ViewState.Empty()
+    val data = resource.data ?: return ViewState.Error(resource.error)
     val articleView =  ArticleView(
       headerImageUrl = data.imageUrl,
       headline = data.title,

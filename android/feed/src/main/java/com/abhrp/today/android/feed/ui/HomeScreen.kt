@@ -13,6 +13,7 @@ import com.abhrp.today.android.core.components.views.ErrorView
 import com.abhrp.today.android.core.components.views.ProgressLoader
 import com.abhrp.today.android.core.R
 import com.abhrp.today.android.feed.presentation.FeedViewModel
+import com.abhrp.today.common.entities.ResultState
 
 @Composable
 fun HomeScreen(
@@ -33,14 +34,14 @@ fun HomeScreen(
       loadState.refresh is LoadState.Error -> {
         val e = loadState.refresh as LoadState.Error
         ErrorView(
-          error = stringResource(id = R.string.failure_message, e.error.message.orEmpty()),
+          error = stringResource(id = R.string.failure_message, e.error.message ?: ResultState.UNKNOWN_ERROR),
           onRetry = { retry() },
         )
       }
       loadState.append is LoadState.Error -> {
         val e = loadState.append as LoadState.Error
         ErrorView(
-          error = stringResource(id = R.string.failure_message, e.error.message.orEmpty()),
+          error = stringResource(id = R.string.failure_message, e.error.message ?: ResultState.UNKNOWN_ERROR),
           onRetry = { retry() },
         )
       }

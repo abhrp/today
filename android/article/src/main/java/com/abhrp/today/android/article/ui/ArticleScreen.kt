@@ -41,7 +41,7 @@ fun ArticleScreen(navHostController: NavHostController, itemId: String? = null, 
       }
     }
     is Error -> {
-      ErrorView(error = stringResource(id = R.string.failure_message, viewState.error.toString()))
+      ErrorView(error = stringResource(id = R.string.failure_message, viewState.error.orEmpty()))
     }
     is Empty -> {
 

@@ -17,9 +17,10 @@ class ArticleViewModelTest {
 
   private class FakeGetArticle : GetArticleInteractor {
     val requestedIds = mutableListOf<String>()
+    var result: ResultState<ArticleResponse> = ResultState.Error("offline")
     override suspend fun execute(id: String): ResultState<ArticleResponse> {
       requestedIds += id
-      return ResultState.Error("offline")
+      return result
     }
   }
 
@@ -53,5 +54,17 @@ class ArticleViewModelTest {
   fun noIdsEmitsError() = runTest {
     val states = viewModel.fetchArticle().toList()
     assertTrue(states.last() is ViewState.Error)
+  }
+
+  @Test
+  fun errorWithoutMessageStillRendersError() = runTest {
+    getArticle.result = ResultState.Error(null)
+
+    val last = viewModel.fetchArticle(articleId = "world/2026/dec/20/story").toList().last()
+
+    // Before the fix a null message fell through to the mapper and became ViewState.Empty,
+    // which renders nothing.
+    assertTrue(last is ViewState.Error)
+    assertTrue(!last.error.isNullOrBlank())
   }
 }
