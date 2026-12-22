@@ -5,6 +5,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.viewinterop.UIKitInteropProperties
 import androidx.compose.ui.viewinterop.UIKitView
 import com.abhrp.today.common.links.LinkPolicy
 import kotlin.time.Duration.Companion.milliseconds
@@ -60,7 +61,12 @@ internal actual fun WebPage(
       delay(200.milliseconds)
     }
   }
-  UIKitView(factory = { webView }, modifier = modifier)
+  UIKitView(
+    factory = { webView },
+    modifier = modifier,
+    // Off by default, which would hide the page from VoiceOver.
+    properties = UIKitInteropProperties(isNativeAccessibilityEnabled = true),
+  )
 }
 
 private class BrowserDelegate(

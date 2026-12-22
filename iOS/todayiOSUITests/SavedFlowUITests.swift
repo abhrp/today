@@ -76,6 +76,25 @@ final class SavedFlowUITests: XCTestCase {
 		XCTAssertTrue(app.buttons.matching(identifier: "feed.row").firstMatch.waitForExistence(timeout: timeout))
 	}
 
+	func testBrowserShowsThePageAndSwipingFromTheEdgeClosesIt() {
+		app.terminate()
+		// Starts on a browser page, as if it had been left open. Quoted: arguments are property lists.
+		let screens = #"{"tab":"HOME","opened":[{"browser":{"url":"https://www.theguardian.com/uk"}}]}"#
+		app.launchArguments = ["-openScreens", "\"" + screens.replacingOccurrences(of: "\"", with: "\\\"") + "\""]
+		app.launch()
+
+		XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: timeout), "no web page")
+		XCTAssertTrue(app.webViews.links.firstMatch.waitForExistence(timeout: timeout), "page did not load")
+		XCTAssertTrue(app.buttons["Open in browser"].exists)
+		XCTAssertFalse(app.buttons["Back"].isEnabled)
+		snapshot("06-browser")
+
+		let edge = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5))
+		edge.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)))
+		XCTAssertTrue(app.buttons.matching(identifier: "feed.row").firstMatch.waitForExistence(timeout: timeout))
+		XCTAssertFalse(app.webViews.firstMatch.exists)
+	}
+
 	// MARK: Helpers
 
 	private func openFirstStory() {
