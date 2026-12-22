@@ -4,21 +4,12 @@ object Versions {
   const val koinVersion = "4.2.2"
   const val coroutinesVersion = "1.11.0"
   const val ktorVersion = "3.6.3"
-  const val androidLifecycleVersion = "2.11.1"
   const val composeVersion = "1.13.1"
   const val composeActiviyVersion = "1.13.1"
   const val composeCoilVersion = "3.7.0"
-  // composeCompilerVersion removed — Kotlin 2.x uses the Compose Compiler plugin instead
-  const val composeMaterialVersion = "1.13.1"
-  // material-icons-* stopped publishing at 1.7.8
-  const val composeMaterialIconsVersion = "1.7.8"
-  const val composeNavigationVersion = "2.10.2"
-  const val composeRuntimeVersion = "1.13.1"
-  const val composeUiVersion = "1.13.1"
   const val multiplatformNavigationVersion = "2.10.0"
   const val multiplatformLifecycleVersion = "2.11.0"
   const val htmlParserVersion = "0.7.0"
-  const val coreKtxVersion = "1.20.0"
   const val firebaseBOMVersion = "35.3.0"
   const val loggingLibVersion = "2.2.1"
   const val jUnitExtVersion = "1.3.0"
@@ -26,5 +17,4 @@ object Versions {
   const val pagingComposeVersion = "3.5.3"
   const val browserVersion = "1.10.0"
   const val dateTimeVersion = "0.9.0"
-  const val materialVersion = "1.14.0"
 }
