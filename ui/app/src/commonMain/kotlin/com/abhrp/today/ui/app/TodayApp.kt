@@ -140,6 +140,8 @@ fun TodayApp(screenStore: ScreenStore? = null) {
             if (tab == selectedTab) {
               navController.popBackStack(tab.route, inclusive = false)
             } else {
+              // Set here too: a tab can come back with an article open, which is no tab itself.
+              selectedTab = tab
               navController.navigateToTab(tab.route)
             }
           }

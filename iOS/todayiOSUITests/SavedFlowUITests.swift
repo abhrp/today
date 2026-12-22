@@ -98,6 +98,11 @@ final class SavedFlowUITests: XCTestCase {
 
 	func testReselectingTheTabClosesTheArticle() {
 		openFirstStory()
+		// Another tab and back: the article is still open and Home is the selected tab.
+		tab("Saved").tap()
+		XCTAssertTrue(waitFor { !self.app.buttons["Navigate up"].exists })
+		tab("Home").tap()
+		XCTAssertTrue(app.buttons["article.saveToggle"].waitForExistence(timeout: 5))
 		tab("Home").tap()
 		XCTAssertTrue(app.buttons.matching(identifier: "feed.row").firstMatch.waitForExistence(timeout: 5))
 		XCTAssertFalse(app.buttons["article.saveToggle"].exists)
