@@ -30,6 +30,9 @@
     <string name="undo">Undo</string>
     <string name="saved_empty_title">Nothing saved yet</string>
     <string name="saved_empty_message">Tap the bookmark on an article to keep it here. Saved articles open even when you are offline.</string>
+    <string name="browser_back">Back</string>
+    <string name="browser_forward">Forward</string>
+    <string name="browser_open_externally">Open in browser</string>
     <string name="app_name">Today</string>
     <string name="coming_soon">Coming soon</string>
     <string name="navigate_up">Navigate up</string>

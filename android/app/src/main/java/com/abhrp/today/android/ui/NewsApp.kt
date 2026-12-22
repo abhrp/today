@@ -45,7 +45,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.abhrp.today.android.R
 import com.abhrp.today.ui.article.ui.ArticleScreen
-import com.abhrp.today.android.browser.BrowserView
+import com.abhrp.today.ui.browser.BrowserScreen
 import com.abhrp.today.ui.core.theme.NewsAppTheme
 import com.abhrp.today.ui.core.navigation.AccountRoute
 import com.abhrp.today.ui.core.navigation.ArticleRoute
@@ -147,7 +147,7 @@ fun NewsApp() {
             ArticleScreen(navController)
           }
           composable<BrowserRoute> { backStackEntry ->
-            BrowserView(navHostController = navController, url = backStackEntry.toRoute<BrowserRoute>().url)
+            BrowserScreen(navHostController = navController, url = backStackEntry.toRoute<BrowserRoute>().url)
           }
         }
       }
