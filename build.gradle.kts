@@ -13,6 +13,7 @@ buildscript {
     classpath("com.google.gms:google-services:${PluginVersions.googleServicesVersion}")
     classpath("app.cash.sqldelight:gradle-plugin:${PluginVersions.sqlDelightVersion}")
     classpath("com.codingfeline.buildkonfig:buildkonfig-gradle-plugin:${PluginVersions.buildKonfigVersion}")
+    classpath("org.jetbrains.compose:compose-gradle-plugin:${PluginVersions.composeMultiplatformVersion}")
     classpath("org.jetbrains.kotlin:compose-compiler-gradle-plugin:${PluginVersions.kotlinVersion}")
   }
 }

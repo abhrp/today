@@ -4,7 +4,7 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import com.abhrp.today.common.links.LinkPolicy
-import com.abhrp.today.android.core.links.openExternally
+import com.abhrp.today.ui.core.links.openExternally
 
 class BrowserClient : WebViewClient() {
 

@@ -49,7 +49,7 @@ dependencies {
   implementation(project(":android:browser"))
   implementation(project(":android:feed"))
   implementation(project(":android:saved"))
-  implementation(project(":android:core"))
+  implementation(project(":ui:core"))
   implementation(project(":shared:common"))
   implementation(project(":shared:main"))
 

@@ -1,7 +1,7 @@
 package com.abhrp.today.android.article.presentation
 
-import com.abhrp.today.android.core.navigation.ArticleRoute
-import com.abhrp.today.android.core.resource.ViewState
+import com.abhrp.today.ui.core.navigation.ArticleRoute
+import com.abhrp.today.ui.core.resource.ViewState
 import com.abhrp.today.domain.model.Article
 import com.abhrp.today.domain.model.NewsItem
 import com.abhrp.today.domain.repository.ArticleRepository

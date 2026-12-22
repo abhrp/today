@@ -29,6 +29,7 @@ object Deps {
     val koinCore by lazy { "io.insert-koin:koin-core:$koinVersion" }
     val koinAndroid by lazy { "io.insert-koin:koin-android:$koinVersion" }
     val koinCompose by lazy { "io.insert-koin:koin-androidx-compose:$koinVersion" }
+    val koinComposeViewModel by lazy { "io.insert-koin:koin-compose-viewmodel:$koinVersion" }
     val koinTest by lazy { "io.insert-koin:koin-test:$koinVersion" }
   }
 
@@ -98,6 +99,23 @@ object Deps {
     val coilNetwork by lazy { "io.coil-kt.coil3:coil-network-ktor3:$composeCoilVersion" }
     val paging by lazy { "androidx.paging:paging-compose:$pagingComposeVersion" }
     val pagingTesting by lazy { "androidx.paging:paging-testing:$pagingComposeVersion" }
+  }
+
+  /** Compose Multiplatform. On Android these resolve to the androidx artifacts. */
+  object ComposeMultiplatform {
+    private const val version = PluginVersions.composeMultiplatformVersion
+    val runtime by lazy { "org.jetbrains.compose.runtime:runtime:$version" }
+    val foundation by lazy { "org.jetbrains.compose.foundation:foundation:$version" }
+    val material by lazy { "org.jetbrains.compose.material:material:$version" }
+    val ui by lazy { "org.jetbrains.compose.ui:ui:$version" }
+    val uiTest by lazy { "org.jetbrains.compose.ui:ui-test:$version" }
+    val resources by lazy { "org.jetbrains.compose.components:components-resources:$version" }
+    val navigation by lazy {
+      "org.jetbrains.androidx.navigation:navigation-compose:${Versions.multiplatformNavigationVersion}"
+    }
+    val viewModel by lazy {
+      "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose:${Versions.multiplatformLifecycleVersion}"
+    }
   }
 
   object Testing {

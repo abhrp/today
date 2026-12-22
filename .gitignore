@@ -12,6 +12,7 @@ local.properties
 docs/
 /shared/*/build
 /android/*/build
+/ui/*/build
 .claude
 .vscode
 .kotlin/

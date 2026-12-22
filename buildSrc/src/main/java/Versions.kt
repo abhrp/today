@@ -15,6 +15,8 @@ object Versions {
   const val composeNavigationVersion = "2.10.2"
   const val composeRuntimeVersion = "1.13.1"
   const val composeUiVersion = "1.13.1"
+  const val multiplatformNavigationVersion = "2.10.0"
+  const val multiplatformLifecycleVersion = "2.11.0"
   const val coreKtxVersion = "1.20.0"
   const val firebaseBOMVersion = "35.3.0"
   const val loggingLibVersion = "2.2.1"

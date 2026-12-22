@@ -4,8 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.abhrp.today.android.article.entities.ArticleView
 import com.abhrp.today.android.article.mapper.toArticleView
-import com.abhrp.today.android.core.navigation.ArticleRoute
-import com.abhrp.today.android.core.resource.ViewState
+import com.abhrp.today.ui.core.navigation.ArticleRoute
+import com.abhrp.today.ui.core.resource.ViewState
 import com.abhrp.today.common.logging.AppLogger
 import com.abhrp.today.domain.result.DomainError
 import com.abhrp.today.domain.result.Outcome

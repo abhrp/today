@@ -1,6 +1,6 @@
 package com.abhrp.today.android.saved.presentation
 
-import com.abhrp.today.android.core.resource.ViewState
+import com.abhrp.today.ui.core.resource.ViewState
 import com.abhrp.today.domain.model.Article
 import com.abhrp.today.domain.model.SavedArticle
 import com.abhrp.today.domain.repository.SavedArticleRepository

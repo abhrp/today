@@ -3,7 +3,7 @@ package com.abhrp.today.android.article.di
 import androidx.lifecycle.SavedStateHandle
 import androidx.navigation.toRoute
 import com.abhrp.today.android.article.presentation.ArticleViewModel
-import com.abhrp.today.android.core.navigation.ArticleRoute
+import com.abhrp.today.ui.core.navigation.ArticleRoute
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 

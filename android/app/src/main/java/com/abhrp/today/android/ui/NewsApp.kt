@@ -46,16 +46,16 @@ import androidx.navigation.toRoute
 import com.abhrp.today.android.R
 import com.abhrp.today.android.article.ui.ArticleScreen
 import com.abhrp.today.android.browser.BrowserView
-import com.abhrp.today.android.core.components.theme.NewsAppTheme
-import com.abhrp.today.android.core.navigation.AccountRoute
-import com.abhrp.today.android.core.navigation.ArticleRoute
-import com.abhrp.today.android.core.navigation.BrowserRoute
-import com.abhrp.today.android.core.navigation.HomeRoute
-import com.abhrp.today.android.core.navigation.SavedRoute
-import com.abhrp.today.android.core.navigation.SearchRoute
+import com.abhrp.today.ui.core.theme.NewsAppTheme
+import com.abhrp.today.ui.core.navigation.AccountRoute
+import com.abhrp.today.ui.core.navigation.ArticleRoute
+import com.abhrp.today.ui.core.navigation.BrowserRoute
+import com.abhrp.today.ui.core.navigation.HomeRoute
+import com.abhrp.today.ui.core.navigation.SavedRoute
+import com.abhrp.today.ui.core.navigation.SearchRoute
 import com.abhrp.today.android.feed.ui.HomeScreen
 import com.abhrp.today.android.saved.ui.SavedScreen
-import com.abhrp.today.android.core.components.utils.rememberCurrentDate
+import com.abhrp.today.ui.core.utils.rememberCurrentDate
 
 @Composable
 fun NewsApp() {

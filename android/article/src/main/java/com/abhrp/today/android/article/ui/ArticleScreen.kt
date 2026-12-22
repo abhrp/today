@@ -6,14 +6,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
 import com.abhrp.today.android.article.presentation.ArticleViewModel
-import com.abhrp.today.android.core.R
-import com.abhrp.today.android.core.components.views.ErrorView
-import com.abhrp.today.android.core.components.views.ProgressLoader
-import com.abhrp.today.android.core.errors.message
-import com.abhrp.today.android.core.resource.ViewState
+import com.abhrp.today.ui.core.errors.message
+import com.abhrp.today.ui.core.resource.ViewState
+import com.abhrp.today.ui.core.resources.Res
+import com.abhrp.today.ui.core.resources.failure_message
+import com.abhrp.today.ui.core.views.ErrorView
+import com.abhrp.today.ui.core.views.ProgressLoader
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -41,7 +42,7 @@ fun ArticleScreen(
     }
     is ViewState.Error -> {
       ErrorView(
-        error = stringResource(id = R.string.failure_message, viewState.error.message()),
+        error = stringResource(Res.string.failure_message, viewState.error.message()),
         onRetry = viewModel::retry,
       )
     }

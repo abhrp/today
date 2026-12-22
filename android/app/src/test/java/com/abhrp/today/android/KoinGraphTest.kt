@@ -3,7 +3,7 @@ package com.abhrp.today.android
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import app.cash.sqldelight.db.SqlDriver
-import com.abhrp.today.android.core.navigation.ArticleRoute
+import com.abhrp.today.ui.core.navigation.ArticleRoute
 import io.ktor.client.HttpClient
 import kotlin.time.Clock
 import kotlinx.coroutines.CoroutineDispatcher

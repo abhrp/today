@@ -42,7 +42,7 @@ kotlin {
 dependencies {
   implementation(project(":shared:common"))
   implementation(project(":shared:domain"))
-  implementation(project(":android:core"))
+  implementation(project(":ui:core"))
 
   implementation(Deps.AndroidX.coreKtx)
   implementation(Deps.AndroidX.appCompat)

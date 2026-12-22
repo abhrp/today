@@ -15,11 +15,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import com.abhrp.today.android.core.components.utils.elapsedTime
-import com.abhrp.today.android.core.components.views.DateView
-import com.abhrp.today.android.core.components.views.Divider
-import com.abhrp.today.android.core.components.views.NewsThumbnailWithTag
-import com.abhrp.today.android.core.navigation.navigateToArticle
+import com.abhrp.today.ui.core.utils.elapsedTime
+import com.abhrp.today.ui.core.views.DateView
+import com.abhrp.today.ui.core.views.Divider
+import com.abhrp.today.ui.core.views.NewsThumbnailWithTag
+import com.abhrp.today.ui.core.navigation.navigateToArticle
 import com.abhrp.today.domain.model.NewsItem
 
 @Composable

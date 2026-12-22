@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="seconds_ago">
+        <item quantity="one">%1$d sec ago</item>
+        <item quantity="other">%1$d secs ago</item>
+    </plurals>
+    <plurals name="mins_ago">
+        <item quantity="one">%1$d min ago</item>
+        <item quantity="other">%1$d mins ago</item>
+    </plurals>
+    <plurals name="hours_ago">
+        <item quantity="one">%1$d hour ago</item>
+        <item quantity="other">%1$d hours ago</item>
+    </plurals>
+    <string name="day_ago">1 day ago</string>
+    <string name="failure_message">Oh! Something went wrong. \n %1$s</string>
+    <string name="retry">Retry</string>
+    <string name="last_updated">Last updated %1$s</string>
+    <string name="error_network">You seem to be offline. Check your connection and try again.</string>
+    <string name="error_http">The server returned an error (HTTP %1$d).</string>
+    <string name="error_parsing">The server sent something the app could not read.</string>
+    <string name="error_not_found">This article is no longer available. Go back and refresh the feed.</string>
+    <string name="error_unknown">Please try again.</string>
+    <string name="save_article">Save article</string>
+    <string name="remove_saved_article">Remove from Saved</string>
+    <string name="saved_at">Saved %1$s</string>
+    <string name="saved_removed">Removed from Saved</string>
+    <string name="undo">Undo</string>
+    <string name="saved_empty_title">Nothing saved yet</string>
+    <string name="saved_empty_message">Tap the bookmark on an article to keep it here. Saved articles open even when you are offline.</string>
+    <string name="app_name">Today</string>
+    <string name="coming_soon">Coming soon</string>
+    <string name="navigate_up">Navigate up</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_search">Search</string>
+    <string name="tab_saved">Saved</string>
+    <string name="tab_account">Account</string>
+</resources>

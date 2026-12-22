@@ -4,7 +4,7 @@ import androidx.paging.PagingConfig
 import androidx.paging.PagingSource
 import androidx.paging.PagingSource.LoadResult
 import androidx.paging.PagingState
-import com.abhrp.today.android.core.errors.DomainException
+import com.abhrp.today.ui.core.errors.DomainException
 import com.abhrp.today.domain.model.FeedPage
 import com.abhrp.today.domain.model.FeedQuery
 import com.abhrp.today.domain.model.NewsItem

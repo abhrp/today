@@ -10,7 +10,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.navigation.NavHostController
-import com.abhrp.today.android.core.links.openExternally
+import com.abhrp.today.ui.core.links.openExternally
 import com.abhrp.today.common.logging.AppLogger
 
 @SuppressLint("SetJavaScriptEnabled")

@@ -2,7 +2,7 @@ package com.abhrp.today.android.saved.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.abhrp.today.android.core.resource.ViewState
+import com.abhrp.today.ui.core.resource.ViewState
 import com.abhrp.today.common.logging.AppLogger
 import com.abhrp.today.domain.model.SavedArticle
 import com.abhrp.today.domain.result.DomainError

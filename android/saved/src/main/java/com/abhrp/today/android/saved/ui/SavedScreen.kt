@@ -24,9 +24,6 @@ import androidx.compose.material.SnackbarHost
 import androidx.compose.material.SnackbarHostState
 import androidx.compose.material.SnackbarResult
 import androidx.compose.material.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -34,24 +31,32 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import com.abhrp.today.android.core.R
-import com.abhrp.today.android.core.components.utils.elapsedTime
-import com.abhrp.today.android.core.components.views.Divider
-import com.abhrp.today.android.core.components.views.ErrorView
-import com.abhrp.today.android.core.components.views.NewsThumbnailWithTag
-import com.abhrp.today.android.core.components.views.ProgressLoader
-import com.abhrp.today.android.core.errors.message
-import com.abhrp.today.android.core.navigation.navigateToArticle
-import com.abhrp.today.android.core.resource.ViewState
 import com.abhrp.today.android.saved.presentation.SavedViewModel
 import com.abhrp.today.domain.model.SavedArticle
+import com.abhrp.today.ui.core.errors.message
+import com.abhrp.today.ui.core.navigation.navigateToArticle
+import com.abhrp.today.ui.core.resource.ViewState
+import com.abhrp.today.ui.core.resources.Res
+import com.abhrp.today.ui.core.resources.failure_message
+import com.abhrp.today.ui.core.resources.remove_saved_article
+import com.abhrp.today.ui.core.resources.saved_at
+import com.abhrp.today.ui.core.resources.saved_empty_message
+import com.abhrp.today.ui.core.resources.saved_empty_title
+import com.abhrp.today.ui.core.resources.saved_removed
+import com.abhrp.today.ui.core.resources.undo
+import com.abhrp.today.ui.core.theme.AppIcons
+import com.abhrp.today.ui.core.utils.elapsedTime
+import com.abhrp.today.ui.core.views.Divider
+import com.abhrp.today.ui.core.views.ErrorView
+import com.abhrp.today.ui.core.views.NewsThumbnailWithTag
+import com.abhrp.today.ui.core.views.ProgressLoader
 import kotlin.time.Instant
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -62,14 +67,14 @@ fun SavedScreen(
   val state by viewModel.state.collectAsState()
   val snackbarHostState = remember { SnackbarHostState() }
   val scope = rememberCoroutineScope()
-  val removedMessage = stringResource(id = R.string.saved_removed)
-  val undoLabel = stringResource(id = R.string.undo)
+  val removedMessage = stringResource(Res.string.saved_removed)
+  val undoLabel = stringResource(Res.string.undo)
 
   Box(modifier = Modifier.fillMaxSize()) {
     when (val current = state) {
       ViewState.Loading -> ProgressLoader(modifier = Modifier.fillMaxSize())
       is ViewState.Error -> ErrorView(
-        error = stringResource(id = R.string.failure_message, current.error.message()),
+        error = stringResource(Res.string.failure_message, current.error.message()),
       )
       is ViewState.Success -> if (current.data.isEmpty()) {
         SavedEmpty()
@@ -158,7 +163,7 @@ private fun SavedArticleRow(saved: SavedArticle, onOpen: () -> Unit, onRemove: (
       // Bookmarks made before save times were recorded have none to show.
       if (saved.savedAt > Instant.fromEpochMilliseconds(0)) {
         Text(
-          text = stringResource(id = R.string.saved_at, elapsedTime(instant = saved.savedAt)),
+          text = stringResource(Res.string.saved_at, elapsedTime(instant = saved.savedAt)),
           style = MaterialTheme.typography.caption,
           color = MaterialTheme.colors.onSurface.copy(alpha = 0.8f),
         )
@@ -166,8 +171,8 @@ private fun SavedArticleRow(saved: SavedArticle, onOpen: () -> Unit, onRemove: (
     }
     IconButton(onClick = onRemove) {
       Icon(
-        imageVector = Icons.Filled.Bookmark,
-        contentDescription = stringResource(id = R.string.remove_saved_article),
+        imageVector = AppIcons.Bookmark,
+        contentDescription = stringResource(Res.string.remove_saved_article),
         tint = MaterialTheme.colors.primary,
       )
     }
@@ -184,20 +189,20 @@ private fun SavedEmpty() {
       .padding(horizontal = 32.dp),
   ) {
     Icon(
-      imageVector = Icons.Filled.BookmarkBorder,
+      imageVector = AppIcons.BookmarkBorder,
       contentDescription = null,
       tint = MaterialTheme.colors.onBackground.copy(alpha = 0.4f),
       modifier = Modifier.size(64.dp),
     )
     Spacer(modifier = Modifier.height(16.dp))
     Text(
-      text = stringResource(id = R.string.saved_empty_title),
+      text = stringResource(Res.string.saved_empty_title),
       style = MaterialTheme.typography.h6,
       color = MaterialTheme.colors.onBackground,
     )
     Spacer(modifier = Modifier.height(8.dp))
     Text(
-      text = stringResource(id = R.string.saved_empty_message),
+      text = stringResource(Res.string.saved_empty_message),
       style = MaterialTheme.typography.body2,
       color = MaterialTheme.colors.onBackground.copy(alpha = 0.8f),
       textAlign = TextAlign.Center,

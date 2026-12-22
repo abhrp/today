@@ -2,7 +2,7 @@ package com.abhrp.today.android.feed.presentation
 
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
-import com.abhrp.today.android.core.errors.DomainException
+import com.abhrp.today.ui.core.errors.DomainException
 import com.abhrp.today.domain.model.NewsItem
 import com.abhrp.today.common.logging.AppLogger
 import com.abhrp.today.domain.result.DomainError
