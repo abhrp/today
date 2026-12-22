@@ -8,6 +8,8 @@ final class SavedFlowUITests: XCTestCase {
 
 	override func setUp() {
 		continueAfterFailure = false
+		// Overrides the stored screens for this launch, so each test starts on the feed.
+		app.launchArguments = ["-openScreens", "none"]
 		app.launch()
 	}
 
@@ -26,15 +28,15 @@ final class SavedFlowUITests: XCTestCase {
 		XCTAssertTrue(waitForLabel(toggle, "Remove from Saved"))
 		snapshot("02-article-saved")
 
-		app.navigationBars.buttons.firstMatch.tap()
-		app.tabBars.buttons["Saved"].tap()
+		app.buttons["Navigate up"].tap()
+		tab("Saved").tap()
 		let rows = app.buttons.matching(identifier: "saved.row")
 		XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: timeout), "saved list is empty")
 		let count = rows.count
 		snapshot("03-saved")
 
 		app.buttons.matching(identifier: "saved.remove").firstMatch.tap()
-		let undo = app.buttons["saved.undo"]
+		let undo = app.buttons["Undo"]
 		XCTAssertTrue(undo.waitForExistence(timeout: 5), "no undo offered")
 		XCTAssertTrue(waitFor { rows.count == count - 1 })
 		snapshot("04-undo")
@@ -50,14 +52,42 @@ final class SavedFlowUITests: XCTestCase {
 	}
 
 	func testTabsSwitchAndComingSoonTabsShowPlaceholder() {
-		XCTAssertTrue(app.tabBars.buttons["Home"].waitForExistence(timeout: timeout))
-		app.tabBars.buttons["Search"].tap()
+		XCTAssertTrue(tab("Home").waitForExistence(timeout: timeout))
+		tab("Search").tap()
 		XCTAssertTrue(app.staticTexts["Coming soon"].waitForExistence(timeout: 5))
-		app.tabBars.buttons["Account"].tap()
+		tab("Account").tap()
 		XCTAssertTrue(app.staticTexts["Coming soon"].waitForExistence(timeout: 5))
 	}
 
+	func testReselectingTheTabClosesTheArticle() {
+		openFirstStory()
+		tab("Home").tap()
+		XCTAssertTrue(app.buttons.matching(identifier: "feed.row").firstMatch.waitForExistence(timeout: 5))
+		XCTAssertFalse(app.buttons["article.saveToggle"].exists)
+	}
+
+	func testOpenArticleComesBackAfterTheAppIsEnded() {
+		openFirstStory()
+		app.terminate()
+		app.launchArguments = []
+		app.launch()
+		XCTAssertTrue(app.buttons["article.saveToggle"].waitForExistence(timeout: timeout), "article was not reopened")
+		app.buttons["Navigate up"].tap()
+		XCTAssertTrue(app.buttons.matching(identifier: "feed.row").firstMatch.waitForExistence(timeout: timeout))
+	}
+
 	// MARK: Helpers
+
+	private func openFirstStory() {
+		let firstStory = app.buttons.matching(identifier: "feed.row").firstMatch
+		XCTAssertTrue(firstStory.waitForExistence(timeout: timeout), "feed did not load")
+		firstStory.tap()
+		XCTAssertTrue(app.buttons["article.saveToggle"].waitForExistence(timeout: timeout), "article did not load")
+	}
+
+	private func tab(_ label: String) -> XCUIElement {
+		app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
+	}
 
 	private func waitForLabel(_ element: XCUIElement, _ label: String) -> Bool {
 		waitFor { element.label == label }

@@ -32,16 +32,6 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "A10000000000000000000102"
-               BuildableName = "todayiOSTests.xctest"
-               BlueprintName = "todayiOSTests"
-               ReferencedContainer = "container:todayiOS.xcodeproj">
-            </BuildableReference>
-         </TestableReference>
-         <TestableReference
-            skipped = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
                BlueprintIdentifier = "A10000000000000000000103"
                BuildableName = "todayiOSUITests.xctest"
                BlueprintName = "todayiOSUITests"

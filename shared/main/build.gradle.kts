@@ -18,11 +18,13 @@ kotlin {
     iosArm64(),
     iosSimulatorArm64()
   ).forEach {
+    it.binaries.all {
+      // SQLDelight's native driver calls the system SQLite library.
+      linkerOpts.add("-lsqlite3")
+    }
     it.binaries.framework {
       // Swift module name for the iOS app: `import TodayShared`.
       baseName = "TodayShared"
-      // SQLDelight's native driver calls the system SQLite library.
-      linkerOpts.add("-lsqlite3")
     }
   }
 

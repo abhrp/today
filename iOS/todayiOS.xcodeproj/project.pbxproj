@@ -7,13 +7,6 @@
 	objects = {
 
 /* Begin PBXContainerItemProxy section */
-		A10000000000000000000301 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = A10000000000000000000001 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = A10000000000000000000101;
-			remoteInfo = todayiOS;
-		};
 		A10000000000000000000302 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = A10000000000000000000001 /* Project object */;
@@ -25,7 +18,6 @@
 
 /* Begin PBXFileReference section */
 		A10000000000000000000201 /* todayiOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = todayiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A10000000000000000000202 /* todayiOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = todayiOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000203 /* todayiOSUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = todayiOSUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -48,11 +40,6 @@
 			path = todayiOS;
 			sourceTree = "<group>";
 		};
-		A10000000000000000000402 /* todayiOSTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = todayiOSTests;
-			sourceTree = "<group>";
-		};
 		A10000000000000000000403 /* todayiOSUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = todayiOSUITests;
@@ -62,13 +49,6 @@
 
 /* Begin PBXFrameworksBuildPhase section */
 		A10000000000000000000612 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		A10000000000000000000622 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -89,7 +69,6 @@
 			isa = PBXGroup;
 			children = (
 				A10000000000000000000401 /* todayiOS */,
-				A10000000000000000000402 /* todayiOSTests */,
 				A10000000000000000000403 /* todayiOSUITests */,
 				A10000000000000000000003 /* Products */,
 			);
@@ -99,7 +78,6 @@
 			isa = PBXGroup;
 			children = (
 				A10000000000000000000201 /* todayiOS.app */,
-				A10000000000000000000202 /* todayiOSTests.xctest */,
 				A10000000000000000000203 /* todayiOSUITests.xctest */,
 			);
 			name = Products;
@@ -128,27 +106,6 @@
 			productName = todayiOS;
 			productReference = A10000000000000000000201 /* todayiOS.app */;
 			productType = "com.apple.product-type.application";
-		};
-		A10000000000000000000102 /* todayiOSTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = A10000000000000000000821 /* Build configuration list for PBXNativeTarget "todayiOSTests" */;
-			buildPhases = (
-				A10000000000000000000621 /* Sources */,
-				A10000000000000000000622 /* Frameworks */,
-				A10000000000000000000623 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				A10000000000000000000701 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				A10000000000000000000402 /* todayiOSTests */,
-			);
-			name = todayiOSTests;
-			productName = todayiOSTests;
-			productReference = A10000000000000000000202 /* todayiOSTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
 		};
 		A10000000000000000000103 /* todayiOSUITests */ = {
 			isa = PBXNativeTarget;
@@ -184,10 +141,6 @@
 					A10000000000000000000101 = {
 						CreatedOnToolsVersion = 11.3;
 					};
-					A10000000000000000000102 = {
-						CreatedOnToolsVersion = 16.0;
-						TestTargetID = A10000000000000000000101;
-					};
 					A10000000000000000000103 = {
 						CreatedOnToolsVersion = 16.0;
 						TestTargetID = A10000000000000000000101;
@@ -209,7 +162,6 @@
 			projectRoot = "";
 			targets = (
 				A10000000000000000000101 /* todayiOS */,
-				A10000000000000000000102 /* todayiOSTests */,
 				A10000000000000000000103 /* todayiOSUITests */,
 			);
 		};
@@ -217,13 +169,6 @@
 
 /* Begin PBXResourcesBuildPhase section */
 		A10000000000000000000613 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		A10000000000000000000623 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -269,13 +214,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A10000000000000000000621 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		A10000000000000000000631 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -286,11 +224,6 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		A10000000000000000000701 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = A10000000000000000000101 /* todayiOS */;
-			targetProxy = A10000000000000000000301 /* PBXContainerItemProxy */;
-		};
 		A10000000000000000000702 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = A10000000000000000000101 /* todayiOS */;
@@ -363,7 +296,6 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"todayiOS/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../shared/main/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
 				INFOPLIST_FILE = todayiOS/Info.plist;
@@ -390,7 +322,6 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"todayiOS/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../shared/main/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
 				INFOPLIST_FILE = todayiOS/Info.plist;
@@ -407,38 +338,6 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.abhrp.today.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-		A10000000000000000000822 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../shared/main/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.abhrp.today.iosTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/todayiOS.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/todayiOS";
-			};
-			name = Debug;
-		};
-		A10000000000000000000823 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../shared/main/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.abhrp.today.iosTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/todayiOS.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/todayiOS";
 			};
 			name = Release;
 		};
@@ -487,15 +386,6 @@
 			buildConfigurations = (
 				A10000000000000000000812 /* Debug */,
 				A10000000000000000000813 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		A10000000000000000000821 /* Build configuration list for PBXNativeTarget "todayiOSTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				A10000000000000000000822 /* Debug */,
-				A10000000000000000000823 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
