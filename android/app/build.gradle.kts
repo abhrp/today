@@ -48,7 +48,7 @@ dependencies {
   implementation(project(":android:article"))
   implementation(project(":android:browser"))
   implementation(project(":ui:feed"))
-  implementation(project(":android:saved"))
+  implementation(project(":ui:saved"))
   implementation(project(":ui:core"))
   implementation(project(":shared:common"))
   implementation(project(":shared:main"))

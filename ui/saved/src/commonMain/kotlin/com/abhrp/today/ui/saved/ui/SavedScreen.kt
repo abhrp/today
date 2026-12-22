@@ -1,5 +1,6 @@
-package com.abhrp.today.android.saved.ui
+package com.abhrp.today.ui.saved.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,6 +17,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.DismissDirection
+import androidx.compose.material.DismissValue
+import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.Icon
 import androidx.compose.material.IconButton
 import androidx.compose.material.MaterialTheme
@@ -23,19 +27,23 @@ import androidx.compose.material.SnackbarDuration
 import androidx.compose.material.SnackbarHost
 import androidx.compose.material.SnackbarHostState
 import androidx.compose.material.SnackbarResult
+import androidx.compose.material.SwipeToDismiss
 import androidx.compose.material.Text
+import androidx.compose.material.rememberDismissState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import com.abhrp.today.android.saved.presentation.SavedViewModel
+import com.abhrp.today.ui.saved.presentation.SavedViewModel
 import com.abhrp.today.domain.model.SavedArticle
 import com.abhrp.today.ui.core.errors.message
 import com.abhrp.today.ui.core.navigation.navigateToArticle
@@ -114,7 +122,9 @@ private fun SavedList(
     modifier = Modifier.fillMaxSize(),
   ) {
     itemsIndexed(items, key = { _, saved -> saved.article.id }) { index, saved ->
-      SavedArticleRow(saved = saved, onOpen = { onOpen(saved) }, onRemove = { onRemove(saved) })
+      SwipeToRemove(onRemove = { onRemove(saved) }) {
+        SavedArticleRow(saved = saved, onOpen = { onOpen(saved) }, onRemove = { onRemove(saved) })
+      }
       if (index < items.lastIndex) {
         Divider(
           thickness = 1.dp,
@@ -126,6 +136,32 @@ private fun SavedList(
   }
 }
 
+@OptIn(ExperimentalMaterialApi::class)
+@Composable
+private fun SwipeToRemove(onRemove: () -> Unit, content: @Composable () -> Unit) {
+  val currentOnRemove by rememberUpdatedState(onRemove)
+  val state = rememberDismissState(confirmStateChange = { value ->
+    if (value == DismissValue.DismissedToStart) currentOnRemove()
+    // Never settle as dismissed: the row goes when the store drops it, and this state outlives
+    // the row, so an undone removal would come back swiped away.
+    false
+  })
+  SwipeToDismiss(
+    state = state,
+    directions = setOf(DismissDirection.EndToStart),
+    background = {
+      Box(
+        contentAlignment = Alignment.CenterEnd,
+        modifier = Modifier.fillMaxSize().background(MaterialTheme.colors.primary).padding(horizontal = 24.dp),
+      ) {
+        Icon(imageVector = AppIcons.Bookmark, contentDescription = null, tint = MaterialTheme.colors.onPrimary)
+      }
+    },
+  ) {
+    Box(modifier = Modifier.background(MaterialTheme.colors.background)) { content() }
+  }
+}
+
 @Composable
 private fun SavedArticleRow(saved: SavedArticle, onOpen: () -> Unit, onRemove: () -> Unit) {
   val article = saved.article
@@ -133,6 +169,7 @@ private fun SavedArticleRow(saved: SavedArticle, onOpen: () -> Unit, onRemove: (
     verticalAlignment = Alignment.CenterVertically,
     modifier = Modifier
       .fillMaxWidth()
+      .testTag("saved.row")
       .clickable(onClick = onOpen)
       .padding(vertical = 12.dp),
   ) {
@@ -169,7 +206,7 @@ private fun SavedArticleRow(saved: SavedArticle, onOpen: () -> Unit, onRemove: (
         )
       }
     }
-    IconButton(onClick = onRemove) {
+    IconButton(onClick = onRemove, modifier = Modifier.testTag("saved.remove")) {
       Icon(
         imageVector = AppIcons.Bookmark,
         contentDescription = stringResource(Res.string.remove_saved_article),

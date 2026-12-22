@@ -1,4 +1,4 @@
-package com.abhrp.today.android.saved.presentation
+package com.abhrp.today.ui.saved.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

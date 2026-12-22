@@ -54,7 +54,7 @@ import com.abhrp.today.ui.core.navigation.HomeRoute
 import com.abhrp.today.ui.core.navigation.SavedRoute
 import com.abhrp.today.ui.core.navigation.SearchRoute
 import com.abhrp.today.ui.feed.ui.HomeScreen
-import com.abhrp.today.android.saved.ui.SavedScreen
+import com.abhrp.today.ui.saved.ui.SavedScreen
 import com.abhrp.today.ui.core.utils.rememberCurrentDate
 
 @Composable

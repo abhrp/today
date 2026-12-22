@@ -1,6 +1,6 @@
-package com.abhrp.today.android.saved.di
+package com.abhrp.today.ui.saved.di
 
-import com.abhrp.today.android.saved.presentation.SavedViewModel
+import com.abhrp.today.ui.saved.presentation.SavedViewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 

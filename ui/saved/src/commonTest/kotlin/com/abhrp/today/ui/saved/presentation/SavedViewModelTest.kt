@@ -1,4 +1,4 @@
-package com.abhrp.today.android.saved.presentation
+package com.abhrp.today.ui.saved.presentation
 
 import com.abhrp.today.ui.core.resource.ViewState
 import com.abhrp.today.domain.model.Article
@@ -8,18 +8,24 @@ import com.abhrp.today.domain.result.DomainError
 import com.abhrp.today.domain.usecase.ObserveSavedArticlesUseCase
 import com.abhrp.today.domain.usecase.RemoveSavedArticleUseCase
 import com.abhrp.today.domain.usecase.SaveArticleUseCase
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.time.Instant
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.assertEquals
-import org.junit.Rule
-import org.junit.Test
+import kotlinx.coroutines.test.setMain
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class SavedViewModelTest {
   /** Bookmarks in memory, listed newest save first like the SQLDelight query. */
   private class FakeSavedRepository(articles: List<Article>) : SavedArticleRepository {
@@ -43,8 +49,11 @@ class SavedViewModelTest {
     override fun observeIsSaved(articleId: String): Flow<Boolean> = saved.map { articleId in it }
   }
 
-  @get:Rule
-  val mainDispatcher = MainDispatcherRule()
+  @BeforeTest
+  fun setMain() = Dispatchers.setMain(UnconfinedTestDispatcher())
+
+  @AfterTest
+  fun resetMain() = Dispatchers.resetMain()
 
   private val first = article("world/2026/dec/20/first")
   private val second = article("world/2026/dec/21/second")
