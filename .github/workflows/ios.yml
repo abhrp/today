@@ -40,16 +40,11 @@ jobs:
             printf 'BASE_URL=%s\n' "$BASE_URL"
             printf 'BASE_PATH=%s\n' "$BASE_PATH"
           } > ./local.properties
-      - name: Shared tests on the iOS simulator
-        run: ./gradlew :shared:common:iosSimulatorArm64Test :shared:main:iosSimulatorArm64Test --stacktrace
-      # Unit tests only: the UI tests talk to the live API and stay a local check.
-      - name: Swift unit tests
+      - name: Shared and UI tests on the iOS simulator
+        run: ./gradlew iosSimulatorArm64Test --stacktrace
+      # Build only: the UI tests in the Xcode project talk to the live API and stay a local check.
+      - name: Build the iOS app
         working-directory: iOS
         run: |
-          SIM=$(xcrun simctl list devices available -j | python3 -c '
-          import json, sys
-          devices = json.load(sys.stdin)["devices"]
-          print(next(d["udid"] for runtime, list in sorted(devices.items(), reverse=True)
-                     if "iOS" in runtime for d in list if d["name"].startswith("iPhone")))')
-          xcodebuild test -project todayiOS.xcodeproj -scheme todayiOS \
-            -destination "id=$SIM" -only-testing:todayiOSTests CODE_SIGNING_ALLOWED=NO
+          xcodebuild build -project todayiOS.xcodeproj -scheme todayiOS \
+            -destination "generic/platform=iOS Simulator" ARCHS=arm64 CODE_SIGNING_ALLOWED=NO

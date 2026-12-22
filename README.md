@@ -9,10 +9,10 @@ Today fetches articles from a news API (via Firebase Cloud Functions), displays 
 | Layer | Technology |
 |-------|-----------|
 | **Shared Logic** | Kotlin Multiplatform (2.5) |
-| **Android UI** | Jetpack Compose |
-| **iOS UI** | SwiftUI (iOS 17+), same features as Android |
-| **DI** | Koin (one graph for shared code, Android and iOS) |
-| **Navigation (Android)** | Navigation Compose with type-safe routes |
+| **UI** | Compose Multiplatform, one UI for Android and iOS (17+) |
+| **DI** | Koin (one graph for Android and iOS) |
+| **Navigation** | Navigation Compose with type-safe routes |
+| **Images** | Coil 3 |
 | **Networking** | Ktor Client (OkHttp on Android, Darwin on iOS) |
 | **Database** | SQLDelight |
 | **Serialization** | kotlinx.serialization |
@@ -23,24 +23,24 @@ Today fetches articles from a news API (via Firebase Cloud Functions), displays 
 
 ```
 Today/
-├── android/                    # Android platform modules
-│   ├── app/                    # Application entry point, navigation, theme
-│   ├── feed/                   # News feed feature (ViewModel, PagingSource, UI)
-│   ├── article/                # Article detail feature (ViewModel, HTML rendering, save toggle)
+├── android/app/                # Android host: Activity, Application, Firebase
+├── iOS/                        # iOS host
+│   ├── todayiOS/               # SwiftUI App that shows the Compose view controller
+│   └── todayiOSUITests/        # End-to-end flows against the live API
+├── ui/                         # Compose Multiplatform screens
+│   ├── app/                    # Root composable: theme, tabs, navigation; uiModules()
+│   ├── feed/                   # News feed (ViewModel, PagingSource, UI)
+│   ├── article/                # Article detail (ViewModel, HTML parsing and rendering, save button)
 │   ├── saved/                  # Saved articles tab (bookmarks, readable offline)
-│   ├── browser/                # In-app WebView browser
-│   └── core/                   # Shared Android components (navigation, theme, UI widgets)
-├── shared/                     # Kotlin Multiplatform modules
+│   ├── browser/                # In-app browser (WebView / WKWebView)
+│   └── core/                   # Theme, font, icons, strings, routes, shared widgets
+├── shared/                     # Logic without UI
 │   ├── common/                 # Logging, link policy and small platform utilities
 │   ├── domain/                 # Domain models, typed errors, use cases, repository interfaces
 │   ├── data/                   # Repository implementations, data store interfaces
 │   ├── remote/                 # Ktor networking, API DTOs and their mapping to domain models
 │   ├── cache/                  # SQLDelight database and its mapping to domain models
-│   └── main/                   # Koin graph (sharedModules) and the Swift-facing API
-├── iOS/                        # iOS app (SwiftUI)
-│   ├── todayiOS/               # App, Bridge (Kotlin → Swift), Feed, Article, Saved, Browser
-│   ├── todayiOSTests/          # Unit tests with in-memory fakes
-│   └── todayiOSUITests/        # End-to-end flow against the live API
+│   └── main/                   # Koin graph (sharedModules) and the iOS framework (TodayShared)
 ├── buildSrc/                   # Dependency and version management
 └── .github/workflows/          # CI configuration
 ```
@@ -53,24 +53,23 @@ The project follows **Clean Architecture**: every arrow points toward `shared:do
 
 ```mermaid
 flowchart TB
-  subgraph platforms["Platform apps"]
+  subgraph platforms["Platform hosts"]
     direction LR
-    app[":android:app<br/>TodayApplication · NavHost · startKoin"]
-    ios["iOS app (SwiftUI)<br/>RootView · Router · Services"]
+    app[":android:app<br/>MainActivity · startKoin"]
+    ios["iOS app<br/>TodayApp.swift"]
   end
 
-  subgraph features["Android features"]
-    direction LR
-    feed[":android:feed<br/>FeedViewModel · NewsItemsSource"]
-    article[":android:article<br/>ArticleViewModel"]
-    saved[":android:saved<br/>SavedViewModel"]
-    browser[":android:browser<br/>WebView"]
+  subgraph ui["Compose Multiplatform"]
+    uiapp[":ui:app<br/>TodayApp() · NavHost · uiModules()"]
+    feed[":ui:feed<br/>FeedViewModel · NewsItemsSource"]
+    article[":ui:article<br/>ArticleViewModel · HTML blocks"]
+    saved[":ui:saved<br/>SavedViewModel"]
+    browser[":ui:browser<br/>WebView · WKWebView"]
+    uicore[":ui:core<br/>theme · strings · routes · ViewState"]
   end
-
-  core[":android:core<br/>ViewState · routes · LinkPolicy · theme"]
 
   subgraph shared["Kotlin Multiplatform"]
-    main[":shared:main<br/>Koin graph (sharedModules) · iOS facades"]
+    main[":shared:main<br/>Koin graph (sharedModules) · iOS framework"]
     domain[":shared:domain<br/>models · Outcome / DomainError<br/>use cases · repository interfaces"]
     data[":shared:data<br/>repositories · store interfaces"]
     remote[":shared:remote<br/>Ktor · DTOs → domain"]
@@ -80,12 +79,14 @@ flowchart TB
   api[("News API<br/>Cloud Function")]
   db[("SQLite<br/>today.db")]
 
-  app --> features
+  app -->|"TodayApp()"| uiapp
   app -->|"sharedModules()"| main
   ios -->|"TodayShared framework"| main
-  features --> core
-  features -->|"use cases (feed, article, saved)"| domain
-  core -->|"DomainError, ViewState"| domain
+  main -->|"iOS only: MainViewController"| uiapp
+  uiapp --> feed & article & saved & browser
+  feed & article & saved & browser --> uicore
+  feed & article & saved -->|"use cases"| domain
+  uicore -->|DomainError| domain
   main --> data & remote & cache
   remote & cache -->|"implement store interfaces"| data
   data --> domain
@@ -93,7 +94,7 @@ flowchart TB
   cache -.-> db
 ```
 
-`:shared:common` (logging, date formatting) is used by most modules and left out of the diagram.
+`:shared:common` (logging, link policy, date formatting) is used by most modules and left out of the diagram.
 
 #### Loading a feed page
 
@@ -129,11 +130,13 @@ sequenceDiagram
 - **remote** and **cache** implement the store interfaces and keep their own types internal: API DTOs
   and SQLDelight rows are mapped to domain models where they are read. Network failures become a
   `DomainError` (`Network`, `Http(code)`, `Parsing`, `NotFound`, `Unknown`).
-- **main** builds the single Koin graph (`sharedModules()`). Android adds its feature ViewModels to it
-  in `TodayApplication`. iOS reaches it through `Today` (`feed`, `articles`, `saved`, `links`): small
-  facades with plain models and an `AppError` that Swift can read. The Swift `Bridge/` folder wraps them
-  in protocols, so the SwiftUI screens and their tests never touch Kotlin types.
-- Android screens hold a `StateFlow` of `ViewState` and turn a `DomainError` into a localized message.
+- **main** builds the shared Koin graph (`sharedModules()`) and, for iOS, the `TodayShared` framework:
+  `startToday()` starts Koin and `MainViewController()` returns the whole UI as a view controller.
+- **ui** holds every screen once, for both platforms. ViewModels expose a `StateFlow` of `ViewState`, and a
+  `DomainError` becomes a localized message. Platform code (`expect`/`actual`) is limited to the web view,
+  opening links in other apps and the system bars.
+- Strings, the font and images are Compose resources in `ui/core`, read through the generated `Res` class.
+- Article HTML is parsed into blocks that Compose draws, so nothing in an article can run scripts.
 
 ## Prerequisites
 
@@ -173,7 +176,7 @@ sequenceDiagram
 
    iOS: open `iOS/todayiOS.xcodeproj` in Xcode and run the `todayiOS` scheme (iOS 17+).
    A build phase runs `./gradlew :shared:main:embedAndSignAppleFrameworkForXcode`, which builds
-   the shared code as the `TodayShared` framework, so Xcode needs a JDK on its `PATH` or
+   the shared code and UI as the `TodayShared` framework, so Xcode needs a JDK on its `PATH` or
    `JAVA_HOME`.
 
 ## Build Commands
@@ -186,10 +189,10 @@ sequenceDiagram
 | `./gradlew test` | Run all unit tests |
 | `./gradlew :android:app:testDebugUnitTest` | Run Android unit tests |
 | `./gradlew :android:app:connectedDebugAndroidTest` | Run Android instrumentation tests |
-| `./gradlew :shared:common:test` | Run shared module tests (replace `common` with module name) |
+| `./gradlew :ui:feed:test` | Run one module's tests on the JVM (any `ui` or `shared` module) |
 | `./gradlew :shared:main:linkDebugFrameworkIosSimulatorArm64` | Build the iOS shared framework for the simulator |
-| `./gradlew :shared:main:iosSimulatorArm64Test` | Run shared tests on the iOS simulator |
-| `cd iOS && xcodebuild test -scheme todayiOS -destination 'platform=iOS Simulator,name=<iPhone>'` | Run the Swift unit and UI tests (UI tests use the live API) |
+| `./gradlew iosSimulatorArm64Test` | Run all tests on the iOS simulator, including the Compose UI tests |
+| `cd iOS && xcodebuild test -scheme todayiOS -destination 'platform=iOS Simulator,name=<iPhone>'` | Run the iOS end-to-end tests (they use the live API) |
 | `./gradlew generateSqlDelightInterface` | Regenerate SQLDelight database interfaces |
 
 ## Database migrations

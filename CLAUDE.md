@@ -6,32 +6,31 @@ Multi-module Kotlin Multiplatform (KMP) project for Android and iOS, following C
 
 ## Tech Stack
 - **Languages**: Kotlin (2.5), Swift
-- **UI (Android)**: Jetpack Compose
-- **UI (iOS)**: SwiftUI
-- **DI**: Koin (single graph for shared code, Android and iOS)
+- **UI**: Compose Multiplatform (Material 2), shared by Android and iOS; Swift only hosts it
+- **DI**: Koin (single graph for Android and iOS)
+- **Images**: Coil 3
 - **Networking**: Ktor Client
 - **Database**: SQLDelight (Local caching)
 - **Concurrency**: Coroutines
 - **Serialization**: kotlinx.serialization
 - **Logging**: Kermit
 - **Date/Time**: kotlinx-datetime
-- **Testing**: JUnit 4 (Android/Shared), Espresso, Compose UI Test
+- **Testing**: kotlin.test (JVM and iOS simulator), Compose UI tests in `ui/*/src/iosTest`, XCUITest
 
 ## Project Structure
-- `android/`: Android-specific modules
-    - `app`: Application entry point and UI orchestration
-    - `feed`, `article`, `saved`, `browser`, `core`: Feature and utility modules
+- `android/app`: Android host (Activity, Application, Firebase)
+- `ui/`: Compose Multiplatform modules
+    - `app`: root composable `TodayApp()`, tabs, navigation, `uiModules()`
+    - `feed`, `article`, `saved`, `browser`: screens with their ViewModels
+    - `core`: theme, icons, strings and font (`Res`), routes, shared widgets
 - `shared/`: Multiplatform modules
-    - `main`: KMP bridging and DI setup
+    - `main`: DI setup and the iOS framework `TodayShared` (`startToday()`, `MainViewController()`)
     - `domain`: Business logic, UseCases, and Repository interfaces
     - `data`: Repository implementations and DataStore logic
     - `remote`: Ktor networking logic
     - `cache`: SQLDelight database and local storage
     - `common`: Shared utilities and data models
-- `iOS/`: iOS app (SwiftUI, iOS 17+)
-    - `todayiOS/Bridge`: Swift protocols over the Kotlin facades (`Today.shared` in `shared/main` iosMain); screens only see these
-    - `todayiOS/App`, `Feed`, `Article`, `Saved`, `Browser`, `Common`: screens and `@Observable` models
-    - `todayiOSTests` (fakes, no network), `todayiOSUITests` (live API)
+- `iOS/`: iOS host (iOS 17+): `todayiOS/TodayApp.swift` shows the Compose view controller; `todayiOSUITests` runs against the live API
 - `buildSrc/`: Dependency and version management
 
 ## Build & Test Commands
@@ -42,8 +41,8 @@ Multi-module Kotlin Multiplatform (KMP) project for Android and iOS, following C
     - Shared: `./gradlew :shared:common:test` (replace `common` with module name)
     - Android Unit: `./gradlew :android:app:testDebugUnitTest`
     - Android Instrumentation: `./gradlew :android:app:connectedDebugAndroidTest`
-    - Shared on iOS: `./gradlew :shared:main:iosSimulatorArm64Test`
-    - iOS app: `cd iOS && xcodebuild test -scheme todayiOS -destination 'platform=iOS Simulator,name=<iPhone>'` (add `-only-testing:todayiOSTests` to skip the live-API UI tests)
+    - On the iOS simulator, with Compose UI tests: `./gradlew iosSimulatorArm64Test`
+    - iOS end to end (live API): `cd iOS && xcodebuild test -scheme todayiOS -destination 'platform=iOS Simulator,name=<iPhone>'`
     - Native Gradle tasks and xcodebuild need full Xcode: set `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` if `xcode-select` points at the Command Line Tools
 - **SQLDelight**: `./gradlew generateSqlDelightInterface`
 - **Schema changes**: never edit a released table in place; add `shared/cache/src/commonMain/sqldelight/migrations/N.sqm` and the `databases/N.db` snapshot (see README "Database migrations")
@@ -52,7 +51,8 @@ Multi-module Kotlin Multiplatform (KMP) project for Android and iOS, following C
 - **Clean Architecture**: Separation of concerns between `domain`, `data`, and presentation layers.
 - **Repository Pattern**: Data abstraction for remote and local sources.
 - **UseCase Pattern**: Business logic encapsulated in single-purpose classes.
-- **DI Strategy**: Shared bindings live in `shared/main` (`sharedModules()`); Android feature modules add their ViewModels in their own Koin module (`feedModule`, `articleModule`, `savedModule`), registered in `TodayApplication`. iOS uses `apiModule()` (facades in `shared/main/.../api`); every facade call goes through `guarded {}` so Swift only ever sees `AppError`.
+- **DI Strategy**: Shared bindings live in `shared/main` (`sharedModules()`); each screen module declares its ViewModels in its own Koin module (`feedModule`, `articleModule`, `savedModule`), listed in `uiModules()` in `ui/app`. Android starts Koin in `TodayApplication`, iOS in `startToday()`.
+- **UI code**: Goes in `commonMain`; use `expect`/`actual` only for what Compose lacks (web view, opening other apps, system bars). Strings go in `ui/core/src/commonMain/composeResources`. Use `testTag` for elements the iOS UI tests look up.
 - **Naming**: Follow standard Kotlin and Swift naming conventions.
 - **Formatting**: Use 2-space indentation (common in this project's Gradle files and Kotlin source).
 
