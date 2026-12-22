@@ -4,6 +4,12 @@ A Kotlin Multiplatform (KMP) news reader app for Android and iOS, built with Cle
 
 Today fetches articles from a news API (via Firebase Cloud Functions), displays a paginated feed, renders full article content with HTML, and supports saving articles for offline reading.
 
+- **Home**: the feed, filtered by section if wanted, with editors' picks, most viewed stories and, if the reader turns it on, news about their city or country
+- **Search**: articles by text, section and order, with recent searches kept on the device
+- **Saved**: articles to read offline
+- **Settings**: local news on or off, and the edition that editors' picks and most viewed come from
+- **Articles** end with related stories
+
 ## Tech Stack
 
 | Layer | Technology |
@@ -29,9 +35,12 @@ Today/
 │   └── todayiOSUITests/        # End-to-end flows against the live API
 ├── ui/                         # Compose Multiplatform screens
 │   ├── app/                    # Root composable: theme, tabs, navigation; uiModules()
-│   ├── feed/                   # News feed (ViewModel, PagingSource, UI)
+│   ├── feed/                   # Home: feed, sections, editors' picks, local news; most viewed
 │   ├── article/                # Article detail (ViewModel, HTML parsing and rendering, save button)
 │   ├── saved/                  # Saved articles tab (bookmarks, readable offline)
+│   ├── search/                 # Search tab
+│   ├── settings/               # Settings tab
+│   ├── stories/                # Story lists shared by the screens: paging, rows, carousel, section filter
 │   ├── browser/                # In-app browser (WebView / WKWebView)
 │   └── core/                   # Theme, font, icons, strings, routes, shared widgets
 ├── shared/                     # Logic without UI
@@ -40,6 +49,7 @@ Today/
 │   ├── data/                   # Repository implementations, data store interfaces
 │   ├── remote/                 # Ktor networking, API DTOs and their mapping to domain models
 │   ├── cache/                  # SQLDelight database and its mapping to domain models
+│   ├── location/               # Finds the city and country the device is in
 │   └── main/                   # Koin graph (sharedModules) and the iOS framework (TodayShared)
 ├── buildSrc/                   # Dependency and version management
 └── .github/workflows/          # CI configuration
@@ -61,9 +71,12 @@ flowchart TB
 
   subgraph ui["Compose Multiplatform"]
     uiapp[":ui:app<br/>TodayApp() · NavHost · uiModules()"]
-    feed[":ui:feed<br/>FeedViewModel · NewsItemsSource"]
+    feed[":ui:feed<br/>FeedViewModel"]
+    search[":ui:search<br/>SearchViewModel"]
     article[":ui:article<br/>ArticleViewModel · HTML blocks"]
     saved[":ui:saved<br/>SavedViewModel"]
+    settings[":ui:settings<br/>SettingsViewModel"]
+    stories[":ui:stories<br/>NewsItemsSource · story rows"]
     browser[":ui:browser<br/>WebView · WKWebView"]
     uicore[":ui:core<br/>theme · strings · routes · ViewState"]
   end
@@ -74,6 +87,7 @@ flowchart TB
     data[":shared:data<br/>repositories · store interfaces"]
     remote[":shared:remote<br/>Ktor · DTOs → domain"]
     cache[":shared:cache<br/>SQLDelight · rows → domain"]
+    location[":shared:location<br/>PlaceFinder"]
   end
 
   api[("News API<br/>Cloud Function")]
@@ -83,11 +97,13 @@ flowchart TB
   app -->|"sharedModules()"| main
   ios -->|"TodayShared framework"| main
   main -->|"iOS only: MainViewController"| uiapp
-  uiapp --> feed & article & saved & browser
-  feed & article & saved & browser --> uicore
-  feed & article & saved -->|"use cases"| domain
+  uiapp --> feed & search & article & saved & settings & browser
+  feed & search & article --> stories
+  stories & saved & settings & browser --> uicore
+  feed & search & article & saved & settings -->|"use cases"| domain
   uicore -->|DomainError| domain
-  main --> data & remote & cache
+  main --> data & remote & cache & location
+  location -->|"implements PlaceFinder"| domain
   remote & cache -->|"implement store interfaces"| data
   data --> domain
   remote -.->|HTTPS| api
@@ -130,11 +146,14 @@ sequenceDiagram
 - **remote** and **cache** implement the store interfaces and keep their own types internal: API DTOs
   and SQLDelight rows are mapped to domain models where they are read. Network failures become a
   `DomainError` (`Network`, `Http(code)`, `Parsing`, `NotFound`, `Unknown`).
+- **location** implements the `PlaceFinder` of **domain**. The approximate position goes only to the
+  system's geocoder; the news API gets the city and country. The position is never stored or logged, and
+  search texts and places are masked in the debug HTTP log.
 - **main** builds the shared Koin graph (`sharedModules()`) and, for iOS, the `TodayShared` framework:
   `startToday()` starts Koin and `MainViewController()` returns the whole UI as a view controller.
 - **ui** holds every screen once, for both platforms. ViewModels expose a `StateFlow` of `ViewState`, and a
   `DomainError` becomes a localized message. Platform code (`expect`/`actual`) is limited to the web view,
-  opening links in other apps and the system bars.
+  opening links and settings in other apps, the location permission and the system bars.
 - Strings, the font and images are Compose resources in `ui/core`, read through the generated `Res` class.
 - Article HTML is parsed into blocks that Compose draws, so nothing in an article can run scripts.
 
@@ -219,7 +238,7 @@ Secrets are managed via `local.properties` (local development) and GitHub Secret
 
 ### Build Variants
 
-- **Debug**: Verbose logging (HTTP traffic logged with the API key redacted)
+- **Debug**: Verbose logging (HTTP traffic logged with the API key, search texts and places redacted)
 - **Release**: R8 minification and resource shrinking enabled; no HTTP logging, and only warnings and errors reach logcat, without exception messages or stack traces
 
 ## License

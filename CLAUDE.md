@@ -21,7 +21,8 @@ Multi-module Kotlin Multiplatform (KMP) project for Android and iOS, following C
 - `android/app`: Android host (Activity, Application, Firebase)
 - `ui/`: Compose Multiplatform modules
     - `app`: root composable `TodayApp()`, tabs, navigation, `uiModules()`
-    - `feed`, `article`, `saved`, `browser`: screens with their ViewModels
+    - `feed`, `search`, `article`, `saved`, `settings`, `browser`: screens with their ViewModels
+    - `stories`: story lists shared by the screens (paging, rows, carousel, section filter)
     - `core`: theme, icons, strings and font (`Res`), routes, shared widgets
 - `shared/`: Multiplatform modules
     - `main`: DI setup and the iOS framework `TodayShared` (`startToday()`, `MainViewController()`)
@@ -29,6 +30,7 @@ Multi-module Kotlin Multiplatform (KMP) project for Android and iOS, following C
     - `data`: Repository implementations and DataStore logic
     - `remote`: Ktor networking logic
     - `cache`: SQLDelight database and local storage
+    - `location`: `PlaceFinder` implementations (device location to city and country)
     - `common`: Shared utilities and data models
 - `iOS/`: iOS host (iOS 17+): `todayiOS/TodayApp.swift` shows the Compose view controller; `todayiOSUITests` runs against the live API
 - `buildSrc/`: Dependency and version management
@@ -51,10 +53,15 @@ Multi-module Kotlin Multiplatform (KMP) project for Android and iOS, following C
 - **Clean Architecture**: Separation of concerns between `domain`, `data`, and presentation layers.
 - **Repository Pattern**: Data abstraction for remote and local sources.
 - **UseCase Pattern**: Business logic encapsulated in single-purpose classes.
-- **DI Strategy**: Shared bindings live in `shared/main` (`sharedModules()`); each screen module declares its ViewModels in its own Koin module (`feedModule`, `articleModule`, `savedModule`), listed in `uiModules()` in `ui/app`. Android starts Koin in `TodayApplication`, iOS in `startToday()`.
-- **UI code**: Goes in `commonMain`; use `expect`/`actual` only for what Compose lacks (web view, opening other apps, system bars). Strings go in `ui/core/src/commonMain/composeResources`. Use `testTag` for elements the iOS UI tests look up.
+- **DI Strategy**: Shared bindings live in `shared/main` (`sharedModules()`); each screen module declares its ViewModels in its own Koin module (`feedModule`, `articleModule`, `savedModule`, `searchModule`, `settingsModule`), listed in `uiModules()` in `ui/app`. Android starts Koin in `TodayApplication`, iOS in `startToday()`.
+- **UI code**: Goes in `commonMain`; use `expect`/`actual` only for what Compose lacks (web view, opening other apps, location permission, system bars). Strings go in `ui/core/src/commonMain/composeResources`. Use `testTag` for elements the iOS UI tests look up.
 - **Naming**: Follow standard Kotlin and Swift naming conventions.
 - **Formatting**: Use 2-space indentation (common in this project's Gradle files and Kotlin source).
+
+## API limits and privacy
+- **Quota**: The news API allows 500 requests a day for all users together. Load only what the reader asks for or sees; no requests while typing.
+- **Story identity**: `itemId` is new in every response; compare stories by `articleId`.
+- **Private values**: Search texts and places must not reach the log; add such query parameters to `privateParams` in `LogRedaction.kt`. Device coordinates are never stored, logged or sent to the API.
 
 ## Configuration
 - **Secrets**: Requires `local.properties` with:
