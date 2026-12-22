@@ -1,6 +1,9 @@
 plugins {
   kotlin("multiplatform")
   id("com.android.kotlin.multiplatform.library")
+  // For the iOS framework, which contains the UI and its resources.
+  id("org.jetbrains.compose")
+  id("org.jetbrains.kotlin.plugin.compose")
 }
 
 kotlin {
@@ -36,12 +39,18 @@ kotlin {
       implementation(project(":shared:cache"))
       // sharedModules() returns Koin modules, so apps get Koin through this module.
       api(Deps.DI.koinCore)
+      // The Compose compiler runs on every target and needs the runtime on each.
+      implementation(Deps.ComposeMultiplatform.runtime)
     }
     commonTest.dependencies {
       implementation(kotlin("test"))
     }
     androidMain.dependencies {
       implementation(Deps.DI.koinAndroid)
+    }
+    iosMain.dependencies {
+      implementation(project(":ui:app"))
+      implementation(Deps.ComposeMultiplatform.ui)
     }
     getByName("androidHostTest").dependencies {
       implementation(Deps.Coroutines.test)
