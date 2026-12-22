@@ -9,6 +9,7 @@ import androidx.navigation.toRoute
 import com.abhrp.today.common.logging.AppLogger
 import com.abhrp.today.ui.core.navigation.ArticleRoute
 import com.abhrp.today.ui.core.navigation.BrowserRoute
+import kotlinx.coroutines.flow.first
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -30,6 +31,8 @@ internal data class OpenScreens(val tab: TopLevelTab, val opened: List<Opened>) 
 @Composable
 internal fun KeepOpenScreens(navController: NavHostController, store: ScreenStore) {
   LaunchedEffect(navController, store) {
+    // The first entry arrives once NavHost has set the graph; navigating before that throws.
+    navController.currentBackStackEntryFlow.first()
     store.load()?.let { saved ->
       try {
         navController.open(Json.decodeFromString<OpenScreens>(saved))

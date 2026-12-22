@@ -1,5 +1,6 @@
 package com.abhrp.today.ui.app
 
+import androidx.compose.material.Scaffold
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.runComposeUiTest
@@ -31,15 +32,18 @@ class ScreenStoreTest {
   private fun ComposeUiTest.launchApp(store: ScreenStore) {
     setContent {
       navController = rememberNavController()
-      NavHost(navController, startDestination = HomeRoute) {
-        composable<HomeRoute> {}
-        composable<SearchRoute> {}
-        composable<SavedRoute> {}
-        composable<AccountRoute> {}
-        composable<ArticleRoute> {}
-        composable<BrowserRoute> {}
-      }
       KeepOpenScreens(navController, store)
+      // As in TodayApp: Scaffold composes its content, and so sets the graph, only during layout.
+      Scaffold {
+        NavHost(navController, startDestination = HomeRoute) {
+          composable<HomeRoute> {}
+          composable<SearchRoute> {}
+          composable<SavedRoute> {}
+          composable<AccountRoute> {}
+          composable<ArticleRoute> {}
+          composable<BrowserRoute> {}
+        }
+      }
     }
     waitForIdle()
   }
