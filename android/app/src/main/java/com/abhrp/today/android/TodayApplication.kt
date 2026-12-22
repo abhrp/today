@@ -2,7 +2,7 @@ package com.abhrp.today.android
 
 import android.app.Application
 import com.abhrp.today.android.article.di.articleModule
-import com.abhrp.today.android.feed.di.feedModule
+import com.abhrp.today.ui.feed.di.feedModule
 import com.abhrp.today.android.saved.di.savedModule
 import com.abhrp.today.common.logging.AppLogger
 import com.abhrp.today.main.di.sharedModules

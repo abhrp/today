@@ -15,6 +15,8 @@
     <string name="day_ago">1 day ago</string>
     <string name="failure_message">Oh! Something went wrong. \n %1$s</string>
     <string name="retry">Retry</string>
+    <string name="feed_more_failed">Couldn’t load more stories.</string>
+    <string name="feed_refresh_failed">Couldn’t refresh the feed.</string>
     <string name="last_updated">Last updated %1$s</string>
     <string name="error_network">You seem to be offline. Check your connection and try again.</string>
     <string name="error_http">The server returned an error (HTTP %1$d).</string>
