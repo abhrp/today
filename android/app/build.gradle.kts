@@ -45,7 +45,7 @@ kotlin {
 }
 
 dependencies {
-  implementation(project(":android:article"))
+  implementation(project(":ui:article"))
   implementation(project(":android:browser"))
   implementation(project(":ui:feed"))
   implementation(project(":ui:saved"))

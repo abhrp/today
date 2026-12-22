@@ -3,7 +3,6 @@ import java.net.URI
 buildscript {
   repositories {
     mavenCentral()
-    maven(url = "https://jitpack.io")
     google()
   }
   dependencies {
@@ -21,7 +20,6 @@ buildscript {
 allprojects {
   repositories {
     mavenCentral()
-    maven(url = "https://jitpack.io")
     google()
   }
 }

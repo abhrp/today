@@ -44,7 +44,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.abhrp.today.android.R
-import com.abhrp.today.android.article.ui.ArticleScreen
+import com.abhrp.today.ui.article.ui.ArticleScreen
 import com.abhrp.today.android.browser.BrowserView
 import com.abhrp.today.ui.core.theme.NewsAppTheme
 import com.abhrp.today.ui.core.navigation.AccountRoute
