@@ -26,7 +26,7 @@ import com.abhrp.today.domain.model.NewsItem
 @Composable
 fun FeedItem(viewItem: NewsItem, isLast: Boolean, navHostController: NavHostController) {
   Column(modifier = Modifier.testTag("feed.row").clickable {
-    navHostController.navigateToArticle(itemId = viewItem.itemId)
+    navHostController.navigateToArticle(itemId = viewItem.itemId, articleId = viewItem.articleId)
   }) {
     NewsThumbnailWithTag(
       imageUrl = viewItem.imageUrl,

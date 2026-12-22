@@ -45,42 +45,19 @@ kotlin {
 }
 
 dependencies {
-  implementation(project(":ui:article"))
-  implementation(project(":ui:browser"))
-  implementation(project(":ui:feed"))
-  implementation(project(":ui:saved"))
-  implementation(project(":ui:core"))
+  implementation(project(":ui:app"))
   implementation(project(":shared:common"))
   implementation(project(":shared:main"))
 
   implementation(platform(Deps.Firebase.bom))
 
-  implementation(Deps.AndroidX.coreKtx)
   implementation(Deps.AndroidX.appCompat)
 
-  implementation(Deps.Lifecycle.livedata)
-  implementation(Deps.Lifecycle.viewModel)
-  implementation(Deps.Lifecycle.runtime)
-
-  implementation(Deps.Google.material)
-
-  implementation(Deps.Coroutines.android)
-
-  implementation(Deps.Compose.ui)
-  debugImplementation(Deps.Compose.uiTooling)
-  implementation(Deps.Compose.uiToolingPreview)
-  implementation(Deps.Compose.foundation)
-  implementation(Deps.Compose.material)
-  implementation(Deps.Compose.googleFonts)
-  implementation(Deps.Compose.materialIconsCore)
-  implementation(Deps.Compose.materialIconsExt)
-  implementation(Deps.Compose.runtime)
   implementation(Deps.Compose.activity)
-  implementation(Deps.Compose.navigation)
   implementation(Deps.DI.koinAndroid)
-  implementation(Deps.DI.koinCompose)
 
   testImplementation(Deps.Testing.junit)
+  testImplementation(project(":ui:core"))
   testImplementation(Deps.DI.koinTest)
   // Types named in KoinGraphTest.
   testImplementation(Deps.KtorClient.core)

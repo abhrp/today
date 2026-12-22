@@ -1,11 +1,9 @@
-package com.abhrp.today.android.ui
+package com.abhrp.today.ui.app
 
-import androidx.annotation.StringRes
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.BottomAppBar
@@ -16,12 +14,6 @@ import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Scaffold
 import androidx.compose.material.Text
 import androidx.compose.material.TopAppBar
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.sharp.AccountCircle
-import androidx.compose.material.icons.sharp.Home
-import androidx.compose.material.icons.sharp.Search
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -32,33 +24,48 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import androidx.navigation.NavHostController
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import com.abhrp.today.android.R
 import com.abhrp.today.ui.article.ui.ArticleScreen
 import com.abhrp.today.ui.browser.BrowserScreen
-import com.abhrp.today.ui.core.theme.NewsAppTheme
 import com.abhrp.today.ui.core.navigation.AccountRoute
 import com.abhrp.today.ui.core.navigation.ArticleRoute
 import com.abhrp.today.ui.core.navigation.BrowserRoute
 import com.abhrp.today.ui.core.navigation.HomeRoute
 import com.abhrp.today.ui.core.navigation.SavedRoute
 import com.abhrp.today.ui.core.navigation.SearchRoute
+import com.abhrp.today.ui.core.resources.Res
+import com.abhrp.today.ui.core.resources.app_name
+import com.abhrp.today.ui.core.resources.coming_soon
+import com.abhrp.today.ui.core.resources.navigate_up
+import com.abhrp.today.ui.core.resources.tab_account
+import com.abhrp.today.ui.core.resources.tab_home
+import com.abhrp.today.ui.core.resources.tab_saved
+import com.abhrp.today.ui.core.resources.tab_search
+import com.abhrp.today.ui.core.theme.AppIcons
+import com.abhrp.today.ui.core.theme.NewsAppTheme
+import com.abhrp.today.ui.core.utils.rememberCurrentDate
 import com.abhrp.today.ui.feed.ui.HomeScreen
 import com.abhrp.today.ui.saved.ui.SavedScreen
-import com.abhrp.today.ui.core.utils.rememberCurrentDate
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 
+/**
+ * The whole app UI: theme, top bar, tabs and screens.
+ *
+ * @param screenStore keeps the open screens across launches, for platforms that do not restore
+ *   saved instance state after ending the app.
+ */
 @Composable
-fun NewsApp() {
+fun TodayApp(screenStore: ScreenStore? = null) {
   // Last top-level tab visited; stays highlighted while an article or browser page is open.
   var selectedTab by rememberSaveable { mutableStateOf(TopLevelTab.HOME) }
   val navController: NavHostController = rememberNavController()
@@ -74,13 +81,14 @@ fun NewsApp() {
       navController.removeOnDestinationChangedListener(listener)
     }
   }
+  if (screenStore != null) KeepOpenScreens(navController, screenStore)
   val navigationIcon: (@Composable () -> Unit)? =
     if (isBackButtonVisible) {
       {
         IconButton(onClick = { navController.popBackStack() }) {
           Icon(
-            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-            contentDescription = stringResource(id = R.string.navigate_up),
+            imageVector = AppIcons.ArrowBack,
+            contentDescription = stringResource(Res.string.navigate_up),
           )
         }
       }
@@ -88,16 +96,14 @@ fun NewsApp() {
       null
     }
   val currentDate by rememberCurrentDate()
-  NewsAppTheme(
-    useDarkTheme = isSystemInDarkTheme()
-  ) {
+  NewsAppTheme {
     val barBackgroundColor = MaterialTheme.colors.background
     val onBarBackgroundColor = MaterialTheme.colors.onBackground
     Scaffold(topBar = {
       TopAppBar(title = {
         Column {
           Text(
-            text = stringResource(id = R.string.app_name),
+            text = stringResource(Res.string.app_name),
             color = onBarBackgroundColor,
             fontSize = 24.sp,
           )
@@ -125,10 +131,14 @@ fun NewsApp() {
         TopLevelTab.entries.forEach { tab ->
           BottomAppBarItem(
             icon = tab.icon,
-            label = stringResource(id = tab.label),
+            label = stringResource(tab.label),
             selected = selectedTab == tab,
           ) {
-            navController.navigateToTab(tab.route)
+            if (tab == selectedTab) {
+              navController.popBackStack(tab.route, inclusive = false)
+            } else {
+              navController.navigateToTab(tab.route)
+            }
           }
         }
       }
@@ -156,7 +166,7 @@ fun NewsApp() {
 }
 
 @Composable
-fun RowScope.BottomAppBarItem(
+private fun RowScope.BottomAppBarItem(
   icon: ImageVector,
   label: String,
   selected: Boolean,
@@ -175,15 +185,15 @@ fun RowScope.BottomAppBarItem(
 }
 
 /** Bottom navigation tabs, in display order. */
-private enum class TopLevelTab(val route: Any, val icon: ImageVector, @StringRes val label: Int) {
-  HOME(HomeRoute, Icons.Sharp.Home, R.string.tab_home),
-  SEARCH(SearchRoute, Icons.Sharp.Search, R.string.tab_search),
-  SAVED(SavedRoute, Icons.Filled.Bookmark, R.string.tab_saved),
-  ACCOUNT(AccountRoute, Icons.Sharp.AccountCircle, R.string.tab_account),
+internal enum class TopLevelTab(val route: Any, val icon: ImageVector, val label: StringResource) {
+  HOME(HomeRoute, AppIcons.Home, Res.string.tab_home),
+  SEARCH(SearchRoute, AppIcons.Search, Res.string.tab_search),
+  SAVED(SavedRoute, AppIcons.Bookmark, Res.string.tab_saved),
+  ACCOUNT(AccountRoute, AppIcons.AccountCircle, Res.string.tab_account),
 }
 
 /** Standard bottom-nav behaviour: one copy of each tab, per-tab state saved and restored. */
-private fun NavHostController.navigateToTab(route: Any) {
+internal fun NavHostController.navigateToTab(route: Any) {
   navigate(route) {
     popUpTo(graph.findStartDestination().id) { saveState = true }
     launchSingleTop = true
@@ -195,7 +205,7 @@ private fun NavHostController.navigateToTab(route: Any) {
 private fun ComingSoon() {
   Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
     Text(
-      text = stringResource(id = R.string.coming_soon),
+      text = stringResource(Res.string.coming_soon),
       style = MaterialTheme.typography.h6,
       color = MaterialTheme.colors.onBackground,
     )

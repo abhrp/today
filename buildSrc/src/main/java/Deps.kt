@@ -25,6 +25,8 @@ import Versions.pagingComposeVersion
 object Deps {
   val kotlinSerialization by lazy { "org.jetbrains.kotlinx:kotlinx-serialization-core:$kotlinSerializationVersion" }
 
+  val kotlinSerializationJson by lazy { "org.jetbrains.kotlinx:kotlinx-serialization-json:$kotlinSerializationVersion" }
+
   object DI {
     val koinCore by lazy { "io.insert-koin:koin-core:$koinVersion" }
     val koinAndroid by lazy { "io.insert-koin:koin-android:$koinVersion" }

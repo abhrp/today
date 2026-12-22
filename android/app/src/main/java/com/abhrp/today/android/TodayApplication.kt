@@ -1,9 +1,7 @@
 package com.abhrp.today.android
 
 import android.app.Application
-import com.abhrp.today.ui.article.di.articleModule
-import com.abhrp.today.ui.feed.di.feedModule
-import com.abhrp.today.ui.saved.di.savedModule
+import com.abhrp.today.ui.app.uiModules
 import com.abhrp.today.common.logging.AppLogger
 import com.abhrp.today.main.di.sharedModules
 import org.koin.android.ext.koin.androidContext
@@ -22,5 +20,5 @@ class TodayApplication : Application() {
   }
 }
 
-/** The whole graph: shared code (also used by iOS) plus the Android feature screens. */
-internal fun appModules(): List<Module> = sharedModules() + listOf(feedModule, articleModule, savedModule)
+/** The whole graph: data and domain, plus the screens. iOS uses the same modules. */
+internal fun appModules(): List<Module> = sharedModules() + uiModules()

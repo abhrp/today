@@ -1,10 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Today</string>
-    <string name="coming_soon">Coming soon</string>
-    <string name="navigate_up">Navigate up</string>
-    <string name="tab_home">Home</string>
-    <string name="tab_search">Search</string>
-    <string name="tab_saved">Saved</string>
-    <string name="tab_account">Account</string>
 </resources>
