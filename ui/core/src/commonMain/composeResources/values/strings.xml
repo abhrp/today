@@ -36,6 +36,8 @@
     <string name="search_empty">No stories found for “%1$s”</string>
     <string name="search_recent">Recent searches</string>
     <string name="search_recent_clear">Clear</string>
+    <string name="editors_picks">Editors’ picks</string>
+    <string name="most_viewed">Most viewed</string>
     <string name="section_all">All</string>
     <string name="section_more">More</string>
     <string name="order_relevance">Relevance</string>

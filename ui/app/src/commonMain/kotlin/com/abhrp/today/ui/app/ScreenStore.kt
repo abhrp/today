@@ -9,6 +9,7 @@ import androidx.navigation.toRoute
 import com.abhrp.today.common.logging.AppLogger
 import com.abhrp.today.ui.core.navigation.ArticleRoute
 import com.abhrp.today.ui.core.navigation.BrowserRoute
+import com.abhrp.today.ui.core.navigation.MostViewedRoute
 import kotlinx.coroutines.flow.first
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.Serializable
@@ -24,7 +25,13 @@ interface ScreenStore {
 @Serializable
 internal data class OpenScreens(val tab: TopLevelTab, val opened: List<Opened>) {
   @Serializable
-  data class Opened(val article: ArticleRoute? = null, val browser: BrowserRoute? = null)
+  data class Opened(
+    val article: ArticleRoute? = null,
+    val browser: BrowserRoute? = null,
+    val mostViewed: MostViewedRoute? = null,
+  ) {
+    val route: Any? get() = article ?: browser ?: mostViewed
+  }
 }
 
 /** Reopens the screens from the last launch, then records every change. */
@@ -49,7 +56,7 @@ internal fun KeepOpenScreens(navController: NavHostController, store: ScreenStor
 
 private fun NavHostController.open(screens: OpenScreens) {
   if (screens.tab != TopLevelTab.HOME) navigateToTab(screens.tab.route)
-  screens.opened.forEach { screen -> (screen.article ?: screen.browser)?.let { navigate(it) } }
+  screens.opened.forEach { screen -> screen.route?.let { navigate(it) } }
 }
 
 private fun openScreens(stack: List<NavBackStackEntry>): OpenScreens? {
@@ -62,6 +69,7 @@ private fun openScreens(stack: List<NavBackStackEntry>): OpenScreens? {
       when {
         entry.destination.hasRoute<ArticleRoute>() -> OpenScreens.Opened(article = entry.toRoute<ArticleRoute>())
         entry.destination.hasRoute<BrowserRoute>() -> OpenScreens.Opened(browser = entry.toRoute<BrowserRoute>())
+        entry.destination.hasRoute<MostViewedRoute>() -> OpenScreens.Opened(mostViewed = MostViewedRoute)
         else -> null
       }
     },

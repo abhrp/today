@@ -38,7 +38,8 @@ import com.abhrp.today.ui.core.views.ProgressLoader
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * A paged list of stories with pull to refresh; [onRefresh] is for what is shown around the list. Before the first story arrives it shows progress,
+ * A paged list of stories with pull to refresh; [onRefresh] is for what is shown around the list,
+ * such as the [header] above the first story. Before the first story arrives it shows progress,
  * an error with Retry, or [empty] when there is nothing to list.
  */
 @Composable
@@ -46,12 +47,13 @@ fun PagedStories(
   items: LazyPagingItems<NewsItem>,
   navHostController: NavHostController,
   onRefresh: () -> Unit = {},
+  header: @Composable () -> Unit = {},
   empty: @Composable () -> Unit = {},
 ) {
   val refresh = items.loadState.refresh
   when {
     // With stories on screen, loading and failures are shown in the list instead.
-    items.itemCount > 0 -> StoryList(items, navHostController, onRefresh)
+    items.itemCount > 0 -> StoryList(items, navHostController, onRefresh, header)
     refresh is LoadState.Error -> ErrorView(
       error = stringResource(Res.string.failure_message, refresh.error.toDomainError().message()),
       onRetry = items::retry,
@@ -67,6 +69,7 @@ private fun StoryList(
   newsItems: LazyPagingItems<NewsItem>,
   navHostController: NavHostController,
   onRefresh: () -> Unit,
+  header: @Composable () -> Unit,
 ) {
   val refresh = newsItems.loadState.refresh
   val append = newsItems.loadState.append
@@ -89,6 +92,9 @@ private fun StoryList(
           InlineError(stringResource(Res.string.feed_refresh_failed), refresh.error, newsItems::retry)
         }
       }
+      // Always there, even while empty: were it added later, the list would stay at the first story
+      // and leave the header out of sight above it.
+      item(key = "header") { header() }
       items(
         count = newsItems.itemCount,
         key = newsItems.itemKey { it.articleId },

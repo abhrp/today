@@ -10,6 +10,7 @@ object NetworkConstants {
   const val GET_NEWS_API = "news"
   const val GET_ARTICLE_API = "article/"
   const val SECTIONS_API = "sections"
+  const val TOP_STORIES_API = "top-stories"
   const val SEARCH_API = "search"
   const val SEARCH_TEXT_PARAM = "q"
   const val API_KEY_PARAM = "api_key"

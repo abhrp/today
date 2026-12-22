@@ -18,6 +18,9 @@ data object SavedRoute
 @Serializable
 data object AccountRoute
 
+@Serializable
+data object MostViewedRoute
+
 /** Opens an article by [articleId], or by feed [itemId] when the article id is not known yet. */
 @Serializable
 data class ArticleRoute(val itemId: String? = null, val articleId: String? = null) {

@@ -1,15 +1,18 @@
 package com.abhrp.today.remote.impl
 
 import com.abhrp.today.domain.model.Article
+import com.abhrp.today.domain.model.Edition
 import com.abhrp.today.domain.model.FeedPage
 import com.abhrp.today.domain.model.FeedQuery
 import com.abhrp.today.domain.model.SearchRequest
 import com.abhrp.today.domain.model.StoryOrder
+import com.abhrp.today.domain.model.TopStories
 import com.abhrp.today.domain.result.Outcome
 import com.abhrp.today.remote.config.NetworkInteractor
 import com.abhrp.today.remote.impl.article.ArticleRemoteImpl
 import com.abhrp.today.remote.impl.feed.NewsRemoteImpl
 import com.abhrp.today.remote.impl.search.SearchRemoteImpl
+import com.abhrp.today.remote.impl.top_stories.TopStoriesRemoteImpl
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -76,6 +79,20 @@ class RemoteMappingTest {
     assertEquals("search", url.rawSegments.last())
     val sent = listOf("q", "orderBy", "section", "pageNo").map { url.parameters[it] }
     assertEquals(listOf<String?>("climate change", "newest", "science", "2"), sent)
+  }
+
+  @Test
+  fun topStoriesAreReadPerEditionWithoutRepeats() = runTest {
+    fun story(itemId: String, id: String) = """{"itemId":"$itemId","id":"$id","type":"article","title":"T",
+      "url":"","publicationDate":"2026-12-21T10:00:00Z","imageUrl":"","sectionName":"World"}"""
+    val body = """{"editorsPicks":[${story("1", "a")},${story("2", "a")}],"mostViewed":[${story("3", "b")}]}"""
+
+    val result = TopStoriesRemoteImpl(interactor(body)).getTopStories(Edition.US)
+
+    val top = assertIs<Outcome.Success<TopStories>>(result).value
+    assertEquals(listOf("a"), top.editorsPicks.map { it.articleId })
+    assertEquals(listOf("b"), top.mostViewed.map { it.articleId })
+    assertEquals("us", requests.single().url.parameters["edition"])
   }
 
   @Test

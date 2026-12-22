@@ -8,9 +8,11 @@ import androidx.paging.cachedIn
 import com.abhrp.today.common.logging.AppLogger
 import com.abhrp.today.domain.model.NewsItem
 import com.abhrp.today.domain.model.Section
+import com.abhrp.today.domain.model.TopStories
 import com.abhrp.today.domain.result.Outcome
 import com.abhrp.today.domain.usecase.GetNewsUseCase
 import com.abhrp.today.domain.usecase.GetSectionsUseCase
+import com.abhrp.today.domain.usecase.GetTopStoriesUseCase
 import com.abhrp.today.ui.stories.pagedStories
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.Flow
@@ -29,6 +31,7 @@ internal class FeedViewModel(
   private val savedState: SavedStateHandle,
   private val getNews: GetNewsUseCase,
   private val getSections: GetSectionsUseCase,
+  private val getTopStories: GetTopStoriesUseCase,
 ) : ViewModel() {
   /** A feed already opened is kept, so going back to it neither loads again nor loses its place. */
   private val feeds = mutableMapOf<String?, Feed>()
@@ -42,16 +45,23 @@ internal class FeedViewModel(
   /** Empty until loaded; the feed can be read without them. */
   val sections: StateFlow<List<Section>> = _sections.asStateFlow()
 
+  private val _topStories = MutableStateFlow<TopStories?>(null)
+
+  /** Null until loaded, or when they never could be; the feed can be read without them. */
+  val topStories: StateFlow<TopStories?> = _topStories.asStateFlow()
+
   init {
     loadSections()
+    loadTopStories()
   }
 
   fun selectSection(id: String?) {
     savedState[SECTION] = id ?: ALL
   }
 
-  /** Loads what is missing from an earlier failure; the story list refreshes itself. */
+  /** Refreshes what is shown around the story list, which refreshes itself. */
   fun refresh() {
+    if (feed.value.sectionId == null) loadTopStories()
     if (_sections.value.isEmpty()) loadSections()
   }
 
@@ -59,15 +69,20 @@ internal class FeedViewModel(
     Feed(sectionId, pagedStories { pageNo -> getNews(pageNo, sectionId) }.cachedIn(viewModelScope))
   }
 
-  private fun loadSections() {
+  private fun loadSections() = load(_sections) { getSections() }
+
+  private fun loadTopStories() = load(_topStories) { getTopStories() }
+
+  /** Puts what [fetch] returns in [target]. After a failure [target] keeps what it has. */
+  private fun <T : R, R> load(target: MutableStateFlow<R>, fetch: suspend () -> Outcome<T>) {
     viewModelScope.launch {
       try {
-        val result = getSections()
-        if (result is Outcome.Success) _sections.value = result.value
+        val result = fetch()
+        if (result is Outcome.Success) target.value = result.value
       } catch (e: CancellationException) {
         throw e
       } catch (e: Exception) {
-        AppLogger.e("Failed to load sections", e)
+        AppLogger.e("Failed to load part of the home screen", e)
       }
     }
   }

@@ -9,9 +9,17 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.paging.compose.collectAsLazyPagingItems
+import com.abhrp.today.domain.model.TopStories
+import com.abhrp.today.ui.core.navigation.MostViewedRoute
+import com.abhrp.today.ui.core.navigation.navigateToArticle
+import com.abhrp.today.ui.core.resources.Res
+import com.abhrp.today.ui.core.resources.editors_picks
+import com.abhrp.today.ui.core.resources.most_viewed
 import com.abhrp.today.ui.feed.presentation.FeedViewModel
 import com.abhrp.today.ui.stories.PagedStories
 import com.abhrp.today.ui.stories.SectionFilter
+import com.abhrp.today.ui.stories.StoryCarousel
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -20,6 +28,7 @@ fun HomeScreen(navHostController: NavHostController) = HomeScreen(navHostControl
 @Composable
 internal fun HomeScreen(navHostController: NavHostController, viewModel: FeedViewModel) {
   val feed by viewModel.feed.collectAsState()
+  val topStories by viewModel.topStories.collectAsState()
   val sections by viewModel.sections.collectAsState()
   // Each section keeps its own scroll position.
   val lists = rememberSaveableStateHolder()
@@ -30,7 +39,23 @@ internal fun HomeScreen(navHostController: NavHostController, viewModel: FeedVie
         items = feed.stories.collectAsLazyPagingItems(),
         navHostController = navHostController,
         onRefresh = viewModel::refresh,
+        header = {
+          if (feed.sectionId == null) HomeHeader(topStories, navHostController)
+        },
       )
     }
   }
+}
+
+/** What Home shows above the feed of all sections. Parts that did not load are left out. */
+@Composable
+private fun HomeHeader(topStories: TopStories?, navHostController: NavHostController) {
+  if (topStories == null || topStories.editorsPicks.isEmpty()) return
+  StoryCarousel(
+    title = stringResource(Res.string.editors_picks),
+    stories = topStories.editorsPicks,
+    onOpen = { navHostController.navigateToArticle(articleId = it.articleId) },
+    actionLabel = stringResource(Res.string.most_viewed),
+    onAction = { navHostController.navigate(MostViewedRoute) },
+  )
 }

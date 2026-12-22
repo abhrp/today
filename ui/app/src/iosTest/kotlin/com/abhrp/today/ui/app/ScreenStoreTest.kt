@@ -14,6 +14,7 @@ import com.abhrp.today.ui.core.navigation.AccountRoute
 import com.abhrp.today.ui.core.navigation.ArticleRoute
 import com.abhrp.today.ui.core.navigation.BrowserRoute
 import com.abhrp.today.ui.core.navigation.HomeRoute
+import com.abhrp.today.ui.core.navigation.MostViewedRoute
 import com.abhrp.today.ui.core.navigation.SavedRoute
 import com.abhrp.today.ui.core.navigation.SearchRoute
 import kotlin.test.Test
@@ -41,6 +42,7 @@ class ScreenStoreTest {
           composable<SavedRoute> {}
           composable<AccountRoute> {}
           composable<ArticleRoute> {}
+          composable<MostViewedRoute> {}
           composable<BrowserRoute> {}
         }
       }
@@ -57,6 +59,7 @@ class ScreenStoreTest {
     runComposeUiTest {
       launchApp(store)
       navController.navigateToTab(SavedRoute)
+      navController.navigate(MostViewedRoute)
       navController.navigate(article)
       navController.navigate(browser)
       waitForIdle()
@@ -68,6 +71,8 @@ class ScreenStoreTest {
       assertEquals(browser, navController.currentBackStackEntry?.toRoute<BrowserRoute>())
       navController.popBackStack()
       assertEquals(article, navController.currentBackStackEntry?.toRoute<ArticleRoute>())
+      navController.popBackStack()
+      assertTrue(navController.currentDestination!!.hasRoute<MostViewedRoute>())
       navController.popBackStack()
       assertTrue(navController.currentDestination!!.hasRoute<SavedRoute>())
     }
