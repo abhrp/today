@@ -25,5 +25,7 @@ class ArticleRepositoryImpl(
     return Outcome.Success(cached)
   }
 
+  override suspend fun getRelatedStories(id: String) = articleRemote.getRelatedStories(id)
+
   override suspend fun getFeedItem(itemId: String) = articleCache.getNewsItem(itemId)
 }

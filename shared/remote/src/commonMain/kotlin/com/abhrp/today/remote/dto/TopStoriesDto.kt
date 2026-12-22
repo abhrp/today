@@ -10,6 +10,10 @@ internal data class TopStoriesDto(
   @SerialName("mostViewed") val mostViewed: List<NewsItemDto>,
 )
 
+/** The related endpoint's JSON: a list without pages. */
+@Serializable
+internal data class StoriesDto(@SerialName("items") val items: List<NewsItemDto>)
+
 internal fun TopStoriesDto.toDomain() = TopStories(
   editorsPicks = editorsPicks.toStories(),
   mostViewed = mostViewed.toStories(),

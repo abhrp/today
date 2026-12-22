@@ -34,6 +34,7 @@ import com.abhrp.today.domain.usecase.ClearRecentSearchesUseCase
 import com.abhrp.today.domain.usecase.GetArticleUseCase
 import com.abhrp.today.domain.usecase.GetFeedItemUseCase
 import com.abhrp.today.domain.usecase.GetNewsUseCase
+import com.abhrp.today.domain.usecase.GetRelatedStoriesUseCase
 import com.abhrp.today.domain.usecase.GetSectionsUseCase
 import com.abhrp.today.domain.usecase.GetTopStoriesUseCase
 import com.abhrp.today.domain.usecase.ObserveArticleSavedUseCase
@@ -103,6 +104,7 @@ private fun domainModule() = module {
   factory { GetNewsUseCase(get()) }
   factory { GetArticleUseCase(get()) }
   factory { GetFeedItemUseCase(get()) }
+  factory { GetRelatedStoriesUseCase(get()) }
   factory { SaveArticleUseCase(get()) }
   factory { RemoveSavedArticleUseCase(get()) }
   factory { ObserveSavedArticlesUseCase(get()) }

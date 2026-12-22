@@ -35,11 +35,14 @@ internal fun ArticleContent(navHostController: NavHostController, viewModel: Art
     }
     is ViewState.Success -> {
       val isSaved by viewModel.isSaved.collectAsState()
+      val related by viewModel.related.collectAsState()
       ArticleLayout(
         navHostController,
         data = viewState.data,
         isSaved = isSaved,
         onToggleSaved = viewModel::toggleSaved,
+        related = related,
+        onEndReached = viewModel::loadRelated,
       )
     }
     is ViewState.Error -> {

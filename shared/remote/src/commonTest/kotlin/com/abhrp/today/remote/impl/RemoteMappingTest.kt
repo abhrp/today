@@ -96,6 +96,14 @@ class RemoteMappingTest {
   }
 
   @Test
+  fun relatedStoriesKeepTheSlashesOfTheArticleId() = runTest {
+    val result = ArticleRemoteImpl(interactor("""{"items":[]}""")).getRelatedStories("world/2026/dec/21/story")
+
+    assertEquals(Outcome.Success(emptyList()), result)
+    assertEquals("/related/world/2026/dec/21/story", requests.single().url.encodedPath)
+  }
+
+  @Test
   fun articleMapsHeadlineAndOptionalFields() = runTest {
     val body = """
       {"id":"world/2026/dec/21/story","type":"article","headline":"Headline","body":"<p>b</p>",

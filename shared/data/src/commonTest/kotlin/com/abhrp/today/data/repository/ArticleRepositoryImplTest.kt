@@ -33,6 +33,8 @@ class ArticleRepositoryImplTest {
       calls++
       return result
     }
+
+    override suspend fun getRelatedStories(id: String) = error("not used")
   }
 
   private class FakeCache : ArticleCache {

@@ -7,10 +7,12 @@ import com.abhrp.today.ui.article.mapper.toArticleView
 import com.abhrp.today.ui.core.navigation.ArticleRoute
 import com.abhrp.today.ui.core.resource.ViewState
 import com.abhrp.today.common.logging.AppLogger
+import com.abhrp.today.domain.model.NewsItem
 import com.abhrp.today.domain.result.DomainError
 import com.abhrp.today.domain.result.Outcome
 import com.abhrp.today.domain.usecase.GetArticleUseCase
 import com.abhrp.today.domain.usecase.GetFeedItemUseCase
+import com.abhrp.today.domain.usecase.GetRelatedStoriesUseCase
 import com.abhrp.today.domain.usecase.ObserveArticleSavedUseCase
 import com.abhrp.today.domain.usecase.RemoveSavedArticleUseCase
 import com.abhrp.today.domain.usecase.SaveArticleUseCase
@@ -37,6 +39,7 @@ internal class ArticleViewModel(
   private val route: ArticleRoute,
   private val getArticle: GetArticleUseCase,
   private val getFeedItem: GetFeedItemUseCase,
+  private val getRelatedStories: GetRelatedStoriesUseCase,
   private val observeArticleSaved: ObserveArticleSavedUseCase,
   private val saveArticle: SaveArticleUseCase,
   private val removeSavedArticle: RemoveSavedArticleUseCase,
@@ -65,8 +68,35 @@ internal class ArticleViewModel(
     // Eagerly, so toggleSaved always reads the current state.
     .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
+  private val _related = MutableStateFlow(emptyList<NewsItem>())
+
+  /** Stories to read next; empty until [loadRelated] has found some. */
+  val related: StateFlow<List<NewsItem>> = _related.asStateFlow()
+
+  private var relatedJob: Job? = null
+
   init {
     load()
+  }
+
+  /**
+   * Call when the reader gets to the end of the article. Not loaded with the article, because most
+   * readers never get there and the API allows a limited number of requests a day.
+   */
+  fun loadRelated() {
+    val id = loadedArticleId.value ?: return
+    if (relatedJob != null) return
+    relatedJob = viewModelScope.launch {
+      try {
+        val result = getRelatedStories(id)
+        // Failed, for example offline: the article is complete without them.
+        if (result is Outcome.Success) _related.value = result.value
+      } catch (e: CancellationException) {
+        throw e
+      } catch (e: Exception) {
+        AppLogger.e("Failed to load related stories", e)
+      }
+    }
   }
 
   fun retry() = load()

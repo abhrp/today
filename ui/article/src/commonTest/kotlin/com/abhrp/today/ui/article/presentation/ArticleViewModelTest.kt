@@ -11,6 +11,7 @@ import com.abhrp.today.domain.usecase.GetArticleUseCase
 import com.abhrp.today.domain.model.SavedArticle
 import com.abhrp.today.domain.repository.SavedArticleRepository
 import com.abhrp.today.domain.usecase.GetFeedItemUseCase
+import com.abhrp.today.domain.usecase.GetRelatedStoriesUseCase
 import com.abhrp.today.domain.usecase.ObserveArticleSavedUseCase
 import com.abhrp.today.domain.usecase.RemoveSavedArticleUseCase
 import com.abhrp.today.domain.usecase.SaveArticleUseCase
@@ -43,6 +44,14 @@ class ArticleViewModelTest {
     override suspend fun getArticle(id: String): Outcome<Article> {
       requestedIds += id
       return result
+    }
+
+    var relatedRequests = 0
+    var related: Outcome<List<NewsItem>> = Outcome.Success(emptyList())
+
+    override suspend fun getRelatedStories(id: String): Outcome<List<NewsItem>> {
+      relatedRequests++
+      return related
     }
 
     override suspend fun getFeedItem(itemId: String): NewsItem? = null
@@ -78,6 +87,7 @@ class ArticleViewModelTest {
     route,
     GetArticleUseCase(repository),
     GetFeedItemUseCase(repository),
+    GetRelatedStoriesUseCase(repository),
     ObserveArticleSavedUseCase(savedRepository),
     SaveArticleUseCase(savedRepository),
     RemoveSavedArticleUseCase(savedRepository),
@@ -171,6 +181,36 @@ class ArticleViewModelTest {
 
     assertEquals(emptySet<String>(), savedRepository.ids.value)
     assertFalse(vm.isSaved.value)
+  }
+
+  private fun relatedStory(id: String) =
+    NewsItem("item-$id", id, "article", "Title", "", Instant.parse("2026-12-20T10:00:00Z"), "", "World")
+
+  @Test
+  fun relatedStoriesAreLoadedOnceAndOnlyWhenAskedFor() = runTest {
+    repository.result = Outcome.Success(story)
+    repository.related = Outcome.Success((listOf(story.id) + (1..8).map { "related-$it" }).map(::relatedStory))
+    val vm = viewModel(ArticleRoute(articleId = story.id))
+    assertEquals(0, repository.relatedRequests)
+
+    vm.loadRelated()
+    vm.loadRelated()
+
+    assertEquals(1, repository.relatedRequests)
+    // The article itself is left out, and the rest cut to five.
+    assertEquals((1..5).map { "related-$it" }, vm.related.value.map { it.articleId })
+  }
+
+  @Test
+  fun failedRelatedStoriesLeaveTheArticleOnScreen() = runTest {
+    repository.result = Outcome.Success(story)
+    repository.related = Outcome.Failure(DomainError.Network)
+    val vm = viewModel(ArticleRoute(articleId = story.id))
+
+    vm.loadRelated()
+
+    assertEquals(emptyList(), vm.related.value)
+    assertTrue(vm.state.value is ViewState.Success)
   }
 
   private val story = Article(

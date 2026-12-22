@@ -13,20 +13,25 @@ import androidx.compose.material.IconButton
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.abhrp.today.common.links.LinkPolicy
+import com.abhrp.today.domain.model.NewsItem
 import com.abhrp.today.ui.article.entities.ArticleView
 import com.abhrp.today.ui.core.links.rememberExternalLinkOpener
 import com.abhrp.today.ui.core.navigation.navigateToArticle
 import com.abhrp.today.ui.core.navigation.navigateToBrowser
 import com.abhrp.today.ui.core.resources.Res
 import com.abhrp.today.ui.core.resources.last_updated
+import com.abhrp.today.ui.core.resources.related_stories
 import com.abhrp.today.ui.core.resources.remove_saved_article
 import com.abhrp.today.ui.core.resources.save_article
 import com.abhrp.today.ui.core.theme.AppIcons
@@ -34,6 +39,7 @@ import com.abhrp.today.ui.core.utils.elapsedTime
 import com.abhrp.today.ui.core.views.DateView
 import com.abhrp.today.ui.core.views.Divider
 import com.abhrp.today.ui.core.views.NewsThumbnailWithTag
+import com.abhrp.today.ui.stories.CompactStoryRow
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -43,6 +49,8 @@ internal fun ArticleLayout(
   isSaved: Boolean,
   onToggleSaved: () -> Unit,
   modifier: Modifier = Modifier,
+  related: List<NewsItem> = emptyList(),
+  onEndReached: () -> Unit = {},
 ) {
   val openExternally = rememberExternalLinkOpener()
   val onLink = remember(navHostController, openExternally) {
@@ -51,6 +59,25 @@ internal fun ArticleLayout(
   LazyColumn(modifier = modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 8.dp)) {
     item(key = "header") { ArticleHeader(data, isSaved, onToggleSaved) }
     articleBody(data.body, onLink)
+    // Composed only once the reader has scrolled this far.
+    item(key = "end") {
+      LaunchedEffect(Unit) { onEndReached() }
+      RelatedStories(related, onOpen = { navHostController.navigateToArticle(articleId = it.articleId) })
+    }
+  }
+}
+
+@Composable
+private fun RelatedStories(stories: List<NewsItem>, onOpen: (NewsItem) -> Unit) {
+  if (stories.isEmpty()) return
+  Column(modifier = Modifier.padding(top = 16.dp)) {
+    Text(
+      text = stringResource(Res.string.related_stories),
+      style = MaterialTheme.typography.h6,
+      color = MaterialTheme.colors.onBackground,
+      modifier = Modifier.padding(horizontal = 6.dp).semantics { heading() },
+    )
+    stories.forEach { story -> CompactStoryRow(story, onOpen = { onOpen(story) }) }
   }
 }
 

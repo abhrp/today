@@ -23,6 +23,7 @@
     <string name="error_parsing">The server sent something the app could not read.</string>
     <string name="error_not_found">This article is no longer available. Go back and refresh the feed.</string>
     <string name="error_unknown">Please try again.</string>
+    <string name="related_stories">Related</string>
     <string name="save_article">Save article</string>
     <string name="remove_saved_article">Remove from Saved</string>
     <string name="saved_at">Saved %1$s</string>

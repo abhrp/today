@@ -27,6 +27,7 @@ kotlin {
       implementation(project(":shared:common"))
       implementation(project(":shared:domain"))
       implementation(project(":ui:core"))
+      implementation(project(":ui:stories"))
       implementation(Deps.Coroutines.core)
       implementation(Deps.ComposeMultiplatform.viewModel)
       implementation(Deps.DI.koinComposeViewModel)
