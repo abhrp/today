@@ -32,6 +32,7 @@ kotlin {
       implementation(project(":ui:article"))
       implementation(project(":ui:saved"))
       implementation(project(":ui:search"))
+      implementation(project(":ui:settings"))
       implementation(project(":ui:browser"))
       implementation(Deps.Coroutines.core)
       implementation(Deps.kotlinSerializationJson)

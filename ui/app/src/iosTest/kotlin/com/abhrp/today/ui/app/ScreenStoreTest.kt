@@ -10,7 +10,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import com.abhrp.today.ui.core.navigation.AccountRoute
+import com.abhrp.today.ui.core.navigation.SettingsRoute
 import com.abhrp.today.ui.core.navigation.ArticleRoute
 import com.abhrp.today.ui.core.navigation.BrowserRoute
 import com.abhrp.today.ui.core.navigation.HomeRoute
@@ -41,7 +41,7 @@ class ScreenStoreTest {
           composable<HomeRoute> {}
           composable<SearchRoute> {}
           composable<SavedRoute> {}
-          composable<AccountRoute> {}
+          composable<SettingsRoute> {}
           composable<ArticleRoute> {}
           composable<MostViewedRoute> {}
           composable<LocalNewsRoute> {}

@@ -15,6 +15,7 @@ import com.abhrp.today.domain.usecase.GetLocalNewsUseCase
 import com.abhrp.today.domain.usecase.GetNewsUseCase
 import com.abhrp.today.domain.usecase.GetSectionsUseCase
 import com.abhrp.today.domain.usecase.GetTopStoriesUseCase
+import com.abhrp.today.domain.usecase.ObserveEditionUseCase
 import com.abhrp.today.domain.usecase.ObserveLocalNewsChoiceUseCase
 import com.abhrp.today.domain.usecase.SetLocalNewsChoiceUseCase
 import com.abhrp.today.ui.feed.presentation.FeedViewModel
@@ -31,10 +32,13 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class FeedViewModelLocalNewsTest {
+class FeedViewModelTest {
   private val settings = FakeSettings()
   private val finder = FakePlaceFinder()
   private val localNews = FakeLocalNews()
+
+  private val editions = mutableListOf<Edition>()
+  private var topStories: Outcome<TopStories> = Outcome.Success(TopStories(emptyList(), emptyList()))
 
   private fun viewModel(): FeedViewModel {
     val news = object : NewsRepository {
@@ -44,13 +48,17 @@ class FeedViewModelLocalNewsTest {
       override suspend fun getSections() = Outcome.Failure(DomainError.Network)
     }
     val top = object : TopStoriesRepository {
-      override suspend fun getTopStories(edition: Edition) = Outcome.Success(TopStories(emptyList(), emptyList()))
+      override suspend fun getTopStories(edition: Edition): Outcome<TopStories> {
+        editions += edition
+        return topStories
+      }
     }
     return FeedViewModel(
       SavedStateHandle(),
       GetNewsUseCase(news),
       GetSectionsUseCase(sections),
-      GetTopStoriesUseCase(top),
+      GetTopStoriesUseCase(top, settings),
+      ObserveEditionUseCase(settings),
       GetLocalNewsUseCase(localNews, settings, finder),
       ObserveLocalNewsChoiceUseCase(settings),
       SetLocalNewsChoiceUseCase(settings),
@@ -62,6 +70,18 @@ class FeedViewModelLocalNewsTest {
 
   @AfterTest
   fun tearDown() = Dispatchers.resetMain()
+
+  @Test
+  fun changingTheEditionReplacesTheTopStories() {
+    val viewModel = viewModel()
+    topStories = Outcome.Failure(DomainError.Network)
+
+    settings.edition.value = Edition.US
+
+    assertEquals(listOf(Edition.UK, Edition.US), editions)
+    // The other edition's stories are gone even though the new ones did not load.
+    assertEquals(null, viewModel.topStories.value)
+  }
 
   @Test
   fun nothingIsLookedUpBeforeTheReaderAgrees() {

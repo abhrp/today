@@ -1,6 +1,7 @@
+import CoreLocation
 import XCTest
 
-/// End-to-end against the live API: feed, article, saving, the Saved tab and Undo.
+/// End-to-end against the live API: feed, article, saving, search, local news and settings.
 /// Set TEST_RUNNER_SCREENSHOT_DIR when running xcodebuild to also write screenshots there.
 final class SavedFlowUITests: XCTestCase {
 	private let app = XCUIApplication()
@@ -51,12 +52,48 @@ final class SavedFlowUITests: XCTestCase {
 		snapshot("05-saved-article")
 	}
 
-	func testTabsSwitchAndComingSoonTabsShowPlaceholder() {
-		XCTAssertTrue(tab("Home").waitForExistence(timeout: timeout))
+	func testSearchFindsArticles() {
 		tab("Search").tap()
-		XCTAssertTrue(app.staticTexts["Coming soon"].waitForExistence(timeout: 5))
-		tab("Account").tap()
-		XCTAssertTrue(app.staticTexts["Coming soon"].waitForExistence(timeout: 5))
+		let field = app.descendants(matching: .any)["search.field"].firstMatch
+		XCTAssertTrue(field.waitForExistence(timeout: timeout), "no search field")
+		field.tap()
+		field.typeText("climate\n")
+		XCTAssertTrue(app.buttons.matching(identifier: "feed.row").firstMatch.waitForExistence(timeout: timeout), "no results")
+		snapshot("06-search")
+	}
+
+	func testLocalNewsIsShownWhileTurnedOnInSettings() {
+		XCUIDevice.shared.location = XCUILocation(location: CLLocation(latitude: 52.52, longitude: 13.405))
+		app.resetAuthorizationStatus(for: .location) // Ends the app.
+		app.launch()
+
+		tab("Settings").tap()
+		let localNews = app.descendants(matching: .any)["settings.localNews"].firstMatch
+		XCTAssertTrue(localNews.waitForExistence(timeout: timeout), "no settings")
+		// Left on by an earlier run, but no longer allowed.
+		if app.buttons["Open system settings"].waitForExistence(timeout: 2) { localNews.tap() }
+		snapshot("07-settings")
+		localNews.tap()
+		let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Allow While Using App"]
+		XCTAssertTrue(allow.waitForExistence(timeout: 10), "no location prompt")
+		allow.tap()
+
+		// Berlin has no topic of its own, so the server answers with the country's.
+		tab("Home").tap()
+		XCTAssertTrue(element("News for Germany").waitForExistence(timeout: timeout), "no local news")
+		snapshot("08-local-news")
+		app.buttons["See all"].tap()
+		XCTAssertTrue(app.buttons.matching(identifier: "feed.row").firstMatch.waitForExistence(timeout: timeout))
+		XCTAssertTrue(element("News for Germany").waitForExistence(timeout: 5))
+		snapshot("09-local-news-all")
+
+		tab("Settings").tap()
+		XCTAssertTrue(localNews.waitForExistence(timeout: 5))
+		localNews.tap()
+		tab("Home").tap()
+		app.buttons["Navigate up"].tap()
+		XCTAssertTrue(app.buttons["Most viewed"].waitForExistence(timeout: timeout))
+		XCTAssertFalse(element("News for Germany").exists)
 	}
 
 	func testReselectingTheTabClosesTheArticle() {
@@ -87,7 +124,7 @@ final class SavedFlowUITests: XCTestCase {
 		XCTAssertTrue(app.webViews.links.firstMatch.waitForExistence(timeout: timeout), "page did not load")
 		XCTAssertTrue(app.buttons["Open in browser"].exists)
 		XCTAssertFalse(app.buttons["Back"].isEnabled)
-		snapshot("06-browser")
+		snapshot("10-browser")
 
 		let edge = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5))
 		edge.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)))
@@ -104,7 +141,10 @@ final class SavedFlowUITests: XCTestCase {
 		XCTAssertTrue(app.buttons["article.saveToggle"].waitForExistence(timeout: timeout), "article did not load")
 	}
 
-	private func tab(_ label: String) -> XCUIElement {
+	private func tab(_ label: String) -> XCUIElement { element(label) }
+
+	/// Compose reports headings and tabs with types of its own choosing, so any type matches.
+	private func element(_ label: String) -> XCUIElement {
 		app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
 	}
 

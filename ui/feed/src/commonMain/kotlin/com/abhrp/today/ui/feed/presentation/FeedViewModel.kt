@@ -15,6 +15,7 @@ import com.abhrp.today.domain.usecase.GetLocalNewsUseCase
 import com.abhrp.today.domain.usecase.GetNewsUseCase
 import com.abhrp.today.domain.usecase.GetSectionsUseCase
 import com.abhrp.today.domain.usecase.GetTopStoriesUseCase
+import com.abhrp.today.domain.usecase.ObserveEditionUseCase
 import com.abhrp.today.domain.usecase.ObserveLocalNewsChoiceUseCase
 import com.abhrp.today.domain.usecase.SetLocalNewsChoiceUseCase
 import com.abhrp.today.ui.stories.pagedStories
@@ -40,6 +41,7 @@ internal class FeedViewModel(
   private val getNews: GetNewsUseCase,
   private val getSections: GetSectionsUseCase,
   private val getTopStories: GetTopStoriesUseCase,
+  observeEdition: ObserveEditionUseCase,
   private val getLocalNews: GetLocalNewsUseCase,
   observeLocalNewsChoice: ObserveLocalNewsChoiceUseCase,
   private val setLocalNewsChoice: SetLocalNewsChoiceUseCase,
@@ -71,8 +73,14 @@ internal class FeedViewModel(
 
   init {
     loadSections()
-    loadTopStories()
-    // Settings can change it too, while this screen is in the background.
+    // Settings can change both while this screen is in the background.
+    observeEdition()
+      .onEach {
+        _topStories.value = null // Never show another edition's.
+        loadTopStories()
+      }
+      .catch { e -> AppLogger.e("Failed to read the edition", e) }
+      .launchIn(viewModelScope)
     observeLocalNewsChoice()
       .onEach(::onLocalNewsChoice)
       .catch { e -> AppLogger.e("Failed to read the local news setting", e) }
@@ -155,12 +163,19 @@ internal class FeedViewModel(
     }
   }
 
-  private fun loadSections() = load(_sections) { getSections() }
+  private fun loadSections() {
+    load(_sections) { getSections() }
+  }
 
-  private fun loadTopStories() = load(_topStories) { getTopStories() }
+  private var topStoriesJob: Job? = null
+
+  private fun loadTopStories() {
+    topStoriesJob?.cancel()
+    topStoriesJob = load(_topStories) { getTopStories() }
+  }
 
   /** Puts what [fetch] returns in [target]. After a failure [target] keeps what it has. */
-  private fun <T : R, R> load(target: MutableStateFlow<R>, fetch: suspend () -> Outcome<T>) {
+  private fun <T : R, R> load(target: MutableStateFlow<R>, fetch: suspend () -> Outcome<T>): Job =
     viewModelScope.launch {
       try {
         val result = fetch()
@@ -171,7 +186,6 @@ internal class FeedViewModel(
         AppLogger.e("Failed to load part of the home screen", e)
       }
     }
-  }
 
   private companion object {
     const val SECTION = "section"

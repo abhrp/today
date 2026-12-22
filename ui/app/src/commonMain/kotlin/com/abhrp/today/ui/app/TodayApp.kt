@@ -3,7 +3,6 @@ package com.abhrp.today.ui.app
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.BottomAppBar
@@ -21,7 +20,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
@@ -36,7 +34,6 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.abhrp.today.ui.article.ui.ArticleScreen
 import com.abhrp.today.ui.browser.BrowserScreen
-import com.abhrp.today.ui.core.navigation.AccountRoute
 import com.abhrp.today.ui.core.navigation.ArticleRoute
 import com.abhrp.today.ui.core.navigation.BrowserRoute
 import com.abhrp.today.ui.core.navigation.HomeRoute
@@ -44,14 +41,14 @@ import com.abhrp.today.ui.core.navigation.LocalNewsRoute
 import com.abhrp.today.ui.core.navigation.MostViewedRoute
 import com.abhrp.today.ui.core.navigation.SavedRoute
 import com.abhrp.today.ui.core.navigation.SearchRoute
+import com.abhrp.today.ui.core.navigation.SettingsRoute
 import com.abhrp.today.ui.core.resources.Res
 import com.abhrp.today.ui.core.resources.app_name
-import com.abhrp.today.ui.core.resources.coming_soon
 import com.abhrp.today.ui.core.resources.navigate_up
-import com.abhrp.today.ui.core.resources.tab_account
 import com.abhrp.today.ui.core.resources.tab_home
 import com.abhrp.today.ui.core.resources.tab_saved
 import com.abhrp.today.ui.core.resources.tab_search
+import com.abhrp.today.ui.core.resources.tab_settings
 import com.abhrp.today.ui.core.theme.AppIcons
 import com.abhrp.today.ui.core.theme.NewsAppTheme
 import com.abhrp.today.ui.core.utils.rememberCurrentDate
@@ -60,6 +57,7 @@ import com.abhrp.today.ui.feed.ui.LocalNewsScreen
 import com.abhrp.today.ui.feed.ui.MostViewedScreen
 import com.abhrp.today.ui.saved.ui.SavedScreen
 import com.abhrp.today.ui.search.ui.SearchScreen
+import com.abhrp.today.ui.settings.ui.SettingsScreen
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -157,7 +155,7 @@ fun TodayApp(screenStore: ScreenStore? = null) {
           composable<SavedRoute> {
             SavedScreen(navController)
           }
-          composable<AccountRoute> { ComingSoon() }
+          composable<SettingsRoute> { SettingsScreen() }
           composable<MostViewedRoute> { MostViewedScreen(navController) }
           composable<LocalNewsRoute> { LocalNewsScreen(navController) }
           composable<ArticleRoute> {
@@ -196,7 +194,7 @@ internal enum class TopLevelTab(val route: Any, val icon: ImageVector, val label
   HOME(HomeRoute, AppIcons.Home, Res.string.tab_home),
   SEARCH(SearchRoute, AppIcons.Search, Res.string.tab_search),
   SAVED(SavedRoute, AppIcons.Bookmark, Res.string.tab_saved),
-  ACCOUNT(AccountRoute, AppIcons.AccountCircle, Res.string.tab_account),
+  SETTINGS(SettingsRoute, AppIcons.Settings, Res.string.tab_settings),
 }
 
 /** Standard bottom-nav behaviour: one copy of each tab, per-tab state saved and restored. */
@@ -205,16 +203,5 @@ internal fun NavHostController.navigateToTab(route: Any) {
     popUpTo(graph.findStartDestination().id) { saveState = true }
     launchSingleTop = true
     restoreState = true
-  }
-}
-
-@Composable
-private fun ComingSoon() {
-  Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-    Text(
-      text = stringResource(Res.string.coming_soon),
-      style = MaterialTheme.typography.h6,
-      color = MaterialTheme.colors.onBackground,
-    )
   }
 }

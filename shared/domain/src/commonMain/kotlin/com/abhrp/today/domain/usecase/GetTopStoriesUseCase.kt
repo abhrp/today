@@ -1,10 +1,15 @@
 package com.abhrp.today.domain.usecase
 
-import com.abhrp.today.domain.model.Edition
 import com.abhrp.today.domain.model.TopStories
+import com.abhrp.today.domain.repository.SettingsRepository
 import com.abhrp.today.domain.repository.TopStoriesRepository
 import com.abhrp.today.domain.result.Outcome
+import kotlinx.coroutines.flow.first
 
-class GetTopStoriesUseCase(private val repository: TopStoriesRepository) {
-  suspend operator fun invoke(edition: Edition = Edition.UK): Outcome<TopStories> = repository.getTopStories(edition)
+/** The front page of the edition the reader chose. */
+class GetTopStoriesUseCase(
+  private val repository: TopStoriesRepository,
+  private val settings: SettingsRepository,
+) {
+  suspend operator fun invoke(): Outcome<TopStories> = repository.getTopStories(settings.observeEdition().first())
 }

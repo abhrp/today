@@ -5,6 +5,7 @@ import com.abhrp.today.cache.Database
 import com.abhrp.today.cache.TodayDatabase
 import com.abhrp.today.cache.impl.settings.SettingsCacheImpl
 import com.abhrp.today.data.repository.SettingsRepositoryImpl
+import com.abhrp.today.domain.model.Edition
 import com.abhrp.today.domain.model.KnownPlace
 import com.abhrp.today.domain.model.LocalNewsChoice
 import com.abhrp.today.domain.model.Place
@@ -29,6 +30,15 @@ class SettingsStorageTest {
   fun startsUndecidedAndWithoutPlace() = runTest {
     assertEquals(LocalNewsChoice.UNDECIDED, settings.observeLocalNewsChoice().first())
     assertNull(settings.getLastPlace())
+  }
+
+  @Test
+  fun editionIsUkUntilAnotherIsChosen() = runTest {
+    assertEquals(Edition.UK, settings.observeEdition().first())
+
+    settings.setEdition(Edition.EUROPE)
+
+    assertEquals(Edition.EUROPE, settings.observeEdition().first())
   }
 
   @Test

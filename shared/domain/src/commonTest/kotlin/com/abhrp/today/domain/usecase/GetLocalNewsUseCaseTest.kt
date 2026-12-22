@@ -1,6 +1,7 @@
 package com.abhrp.today.domain.usecase
 
 import com.abhrp.today.domain.location.PlaceFinder
+import com.abhrp.today.domain.model.Edition
 import com.abhrp.today.domain.model.FeedPage
 import com.abhrp.today.domain.model.KnownPlace
 import com.abhrp.today.domain.model.LocalNews
@@ -36,6 +37,8 @@ class GetLocalNewsUseCaseTest {
   private val settings = object : SettingsRepository {
     val choice = MutableStateFlow(LocalNewsChoice.ON)
     var known: KnownPlace? = null
+    override fun observeEdition() = error("not used")
+    override suspend fun setEdition(edition: Edition) = error("not used")
     override fun observeLocalNewsChoice() = choice
     override suspend fun setLocalNewsChoice(choice: LocalNewsChoice) = error("not used")
     override suspend fun getLastPlace() = known

@@ -16,7 +16,7 @@ data object SearchRoute
 data object SavedRoute
 
 @Serializable
-data object AccountRoute
+data object SettingsRoute
 
 @Serializable
 data object MostViewedRoute

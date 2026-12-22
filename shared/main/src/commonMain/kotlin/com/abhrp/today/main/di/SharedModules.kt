@@ -46,12 +46,14 @@ import com.abhrp.today.domain.usecase.GetRelatedStoriesUseCase
 import com.abhrp.today.domain.usecase.GetSectionsUseCase
 import com.abhrp.today.domain.usecase.GetTopStoriesUseCase
 import com.abhrp.today.domain.usecase.ObserveArticleSavedUseCase
+import com.abhrp.today.domain.usecase.ObserveEditionUseCase
 import com.abhrp.today.domain.usecase.ObserveLocalNewsChoiceUseCase
 import com.abhrp.today.domain.usecase.ObserveRecentSearchesUseCase
 import com.abhrp.today.domain.usecase.ObserveSavedArticlesUseCase
 import com.abhrp.today.domain.usecase.RemoveSavedArticleUseCase
 import com.abhrp.today.domain.usecase.SaveArticleUseCase
 import com.abhrp.today.domain.usecase.SearchNewsUseCase
+import com.abhrp.today.domain.usecase.SetEditionUseCase
 import com.abhrp.today.domain.usecase.SetLocalNewsChoiceUseCase
 import com.abhrp.today.remote.config.ApiConfig
 import com.abhrp.today.remote.config.NetworkInteractor
@@ -126,7 +128,9 @@ private fun domainModule() = module {
   factory { ObserveArticleSavedUseCase(get()) }
   factory { SearchNewsUseCase(get()) }
   factory { GetSectionsUseCase(get()) }
-  factory { GetTopStoriesUseCase(get()) }
+  factory { GetTopStoriesUseCase(get(), get()) }
+  factory { ObserveEditionUseCase(get()) }
+  factory { SetEditionUseCase(get()) }
   factory { GetLocalNewsUseCase(get(), get(), get()) }
   factory { ObserveLocalNewsChoiceUseCase(get()) }
   factory { SetLocalNewsChoiceUseCase(get()) }

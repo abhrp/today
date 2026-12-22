@@ -1,6 +1,7 @@
 package com.abhrp.today.data.repository
 
 import com.abhrp.today.data.store.settings.SettingsCache
+import com.abhrp.today.domain.model.Edition
 import com.abhrp.today.domain.model.KnownPlace
 import com.abhrp.today.domain.model.LocalNewsChoice
 import com.abhrp.today.domain.model.Place
@@ -11,6 +12,11 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 class SettingsRepositoryImpl(private val cache: SettingsCache) : SettingsRepository {
+  override fun observeEdition(): Flow<Edition> =
+    cache.observe(EDITION).map { stored -> Edition.entries.find { it.name == stored } ?: Edition.UK }
+
+  override suspend fun setEdition(edition: Edition) = cache.set(mapOf(EDITION to edition.name))
+
   override fun observeLocalNewsChoice(): Flow<LocalNewsChoice> =
     cache.observe(LOCAL_NEWS).map { stored ->
       LocalNewsChoice.entries.find { it.name == stored } ?: LocalNewsChoice.UNDECIDED
@@ -36,6 +42,7 @@ class SettingsRepositoryImpl(private val cache: SettingsCache) : SettingsReposit
   )
 
   private companion object {
+    const val EDITION = "edition"
     const val LOCAL_NEWS = "localNews"
     const val PLACE_CITY = "place.city"
     const val PLACE_COUNTRY = "place.country"

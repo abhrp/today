@@ -39,6 +39,17 @@
     <string name="search_recent_clear">Clear</string>
     <string name="editors_picks">Editors’ picks</string>
     <string name="most_viewed">Most viewed</string>
+    <string name="settings_local">News near you</string>
+    <string name="settings_local_hint">Uses your approximate location while the app is open. Only your city and country are sent to the news service. Turning this off deletes the last place.</string>
+    <string name="settings_location_needed">The app is not allowed to use your location. You can change this in the system settings.</string>
+    <string name="settings_open_system">Open system settings</string>
+    <string name="settings_edition">Edition</string>
+    <string name="settings_edition_hint">Chooses the editors’ picks and most viewed stories on Home.</string>
+    <string name="edition_uk">UK</string>
+    <string name="edition_us">US</string>
+    <string name="edition_au">Australia</string>
+    <string name="edition_europe">Europe</string>
+    <string name="edition_international">International</string>
     <string name="see_all">See all</string>
     <string name="local_offer_title">News near you</string>
     <string name="local_offer">See stories about where you are. The app uses your approximate location while it is open and sends only your city and country to the news service.</string>
@@ -57,10 +68,9 @@
     <string name="browser_forward">Forward</string>
     <string name="browser_open_externally">Open in browser</string>
     <string name="app_name">Today</string>
-    <string name="coming_soon">Coming soon</string>
     <string name="navigate_up">Navigate up</string>
     <string name="tab_home">Home</string>
     <string name="tab_search">Search</string>
     <string name="tab_saved">Saved</string>
-    <string name="tab_account">Account</string>
+    <string name="tab_settings">Settings</string>
 </resources>

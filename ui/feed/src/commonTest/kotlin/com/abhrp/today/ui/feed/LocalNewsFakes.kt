@@ -1,6 +1,7 @@
 package com.abhrp.today.ui.feed
 
 import com.abhrp.today.domain.location.PlaceFinder
+import com.abhrp.today.domain.model.Edition
 import com.abhrp.today.domain.model.FeedPage
 import com.abhrp.today.domain.model.KnownPlace
 import com.abhrp.today.domain.model.LocalNews
@@ -16,7 +17,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 
 internal class FakeSettings : SettingsRepository {
   val choice = MutableStateFlow(LocalNewsChoice.UNDECIDED)
+  val edition = MutableStateFlow(Edition.UK)
   private var place: KnownPlace? = null
+
+  override fun observeEdition() = edition
+  override suspend fun setEdition(edition: Edition) {
+    this.edition.value = edition
+  }
 
   override fun observeLocalNewsChoice() = choice
   override suspend fun setLocalNewsChoice(choice: LocalNewsChoice) {

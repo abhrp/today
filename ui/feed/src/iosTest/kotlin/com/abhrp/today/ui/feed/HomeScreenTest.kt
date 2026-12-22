@@ -24,6 +24,7 @@ import com.abhrp.today.domain.usecase.GetLocalNewsUseCase
 import com.abhrp.today.domain.usecase.GetNewsUseCase
 import com.abhrp.today.domain.usecase.GetSectionsUseCase
 import com.abhrp.today.domain.usecase.GetTopStoriesUseCase
+import com.abhrp.today.domain.usecase.ObserveEditionUseCase
 import com.abhrp.today.domain.usecase.ObserveLocalNewsChoiceUseCase
 import com.abhrp.today.domain.usecase.SetLocalNewsChoiceUseCase
 import com.abhrp.today.ui.core.theme.NewsAppTheme
@@ -62,7 +63,8 @@ class HomeScreenTest {
       SavedStateHandle(),
       GetNewsUseCase(news),
       GetSectionsUseCase(sections),
-      GetTopStoriesUseCase(top),
+      GetTopStoriesUseCase(top, settings),
+      ObserveEditionUseCase(settings),
       GetLocalNewsUseCase(localNews, settings, finder),
       ObserveLocalNewsChoiceUseCase(settings),
       SetLocalNewsChoiceUseCase(settings),
