@@ -19,6 +19,7 @@ import com.abhrp.today.domain.repository.SearchRepository
 import com.abhrp.today.domain.result.Outcome
 import com.abhrp.today.domain.usecase.AddRecentSearchUseCase
 import com.abhrp.today.domain.usecase.ClearRecentSearchesUseCase
+import com.abhrp.today.domain.usecase.GetSectionsUseCase
 import com.abhrp.today.domain.usecase.ObserveRecentSearchesUseCase
 import com.abhrp.today.domain.usecase.SearchNewsUseCase
 import com.abhrp.today.ui.core.theme.NewsAppTheme
@@ -59,6 +60,7 @@ class SearchScreenTest {
       ObserveRecentSearchesUseCase(repository),
       AddRecentSearchUseCase(repository),
       ClearRecentSearchesUseCase(repository),
+      GetSectionsUseCase(FakeSections),
     )
     setContent { NewsAppTheme { SearchScreen(rememberNavController(), viewModel) } }
   }

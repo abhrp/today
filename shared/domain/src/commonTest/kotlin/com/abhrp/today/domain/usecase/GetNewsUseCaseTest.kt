@@ -61,4 +61,13 @@ class GetNewsUseCaseTest {
   fun passesPageNumberThrough() = runTest {
     assertEquals(3, queryAt("2026-06-15T00:00:00Z").pageNo)
   }
+
+  @Test
+  fun sectionIsNotLimitedToRecentDays() = runTest {
+    val repository = RecordingRepository()
+
+    GetNewsUseCase(repository)(pageNo = 2, sectionId = "science")
+
+    assertEquals(FeedQuery(pageNo = 2, sectionId = "science"), repository.lastQuery)
+  }
 }

@@ -8,18 +8,24 @@ import androidx.paging.cachedIn
 import com.abhrp.today.common.logging.AppLogger
 import com.abhrp.today.domain.model.NewsItem
 import com.abhrp.today.domain.model.SearchRequest
+import com.abhrp.today.domain.model.Section
 import com.abhrp.today.domain.model.StoryOrder
+import com.abhrp.today.domain.result.Outcome
 import com.abhrp.today.domain.usecase.AddRecentSearchUseCase
 import com.abhrp.today.domain.usecase.ClearRecentSearchesUseCase
+import com.abhrp.today.domain.usecase.GetSectionsUseCase
 import com.abhrp.today.domain.usecase.ObserveRecentSearchesUseCase
 import com.abhrp.today.domain.usecase.SearchNewsUseCase
 import com.abhrp.today.ui.stories.pagedStories
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -37,12 +43,14 @@ internal class SearchViewModel(
   observeRecentSearches: ObserveRecentSearchesUseCase,
   private val addRecentSearch: AddRecentSearchUseCase,
   private val clearRecentSearches: ClearRecentSearchesUseCase,
+  private val getSections: GetSectionsUseCase,
 ) : ViewModel() {
   /** Null until the reader has searched. */
   val results: StateFlow<SearchResults?> = combine(
     savedState.getStateFlow(TEXT, ""),
     savedState.getStateFlow(ORDER, StoryOrder.RELEVANCE.name),
-  ) { text, order -> SearchRequest.of(text, StoryOrder.valueOf(order)) }
+    savedState.getStateFlow(SECTION, ALL_SECTIONS),
+  ) { text, order, section -> SearchRequest.of(text, StoryOrder.valueOf(order), section.ifEmpty { null }) }
     .map { request -> request?.let(::resultsOf) }
     .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
@@ -52,6 +60,25 @@ internal class SearchViewModel(
       emit(emptyList())
     }
     .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+  private val _sections = MutableStateFlow(emptyList<Section>())
+
+  /** Empty until the first search has been made and they have loaded. */
+  val sections: StateFlow<List<Section>> = _sections.asStateFlow()
+
+  init {
+    viewModelScope.launch {
+      results.first { it != null }
+      try {
+        val result = getSections()
+        if (result is Outcome.Success) _sections.value = result.value
+      } catch (e: CancellationException) {
+        throw e
+      } catch (e: Exception) {
+        AppLogger.e("Failed to load sections", e)
+      }
+    }
+  }
 
   /** False when [text] is too short to search for. */
   fun search(text: String): Boolean {
@@ -65,9 +92,14 @@ internal class SearchViewModel(
     savedState[ORDER] = order.name
   }
 
+  fun setSection(id: String?) {
+    savedState[SECTION] = id ?: ALL_SECTIONS
+  }
+
   /** Back to the recent searches. */
   fun reset() {
     savedState[TEXT] = ""
+    savedState[SECTION] = ALL_SECTIONS
   }
 
   fun clearRecent() = updateRecentSearches { clearRecentSearches() }
@@ -91,5 +123,7 @@ internal class SearchViewModel(
   private companion object {
     const val TEXT = "text"
     const val ORDER = "order"
+    const val SECTION = "section"
+    const val ALL_SECTIONS = ""
   }
 }

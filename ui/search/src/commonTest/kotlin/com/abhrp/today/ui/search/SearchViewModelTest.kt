@@ -3,11 +3,14 @@ package com.abhrp.today.ui.search
 import androidx.lifecycle.SavedStateHandle
 import com.abhrp.today.domain.model.FeedPage
 import com.abhrp.today.domain.model.SearchRequest
+import com.abhrp.today.domain.model.Section
 import com.abhrp.today.domain.model.StoryOrder
 import com.abhrp.today.domain.repository.SearchRepository
+import com.abhrp.today.domain.repository.SectionRepository
 import com.abhrp.today.domain.result.Outcome
 import com.abhrp.today.domain.usecase.AddRecentSearchUseCase
 import com.abhrp.today.domain.usecase.ClearRecentSearchesUseCase
+import com.abhrp.today.domain.usecase.GetSectionsUseCase
 import com.abhrp.today.domain.usecase.ObserveRecentSearchesUseCase
 import com.abhrp.today.domain.usecase.SearchNewsUseCase
 import com.abhrp.today.ui.search.presentation.SearchViewModel
@@ -47,6 +50,7 @@ class SearchViewModelTest {
     ObserveRecentSearchesUseCase(repository),
     AddRecentSearchUseCase(repository),
     ClearRecentSearchesUseCase(repository),
+    GetSectionsUseCase(FakeSections),
   )
 
   @BeforeTest
@@ -81,9 +85,13 @@ class SearchViewModelTest {
     viewModel(savedState).run {
       search("climate")
       setOrder(StoryOrder.OLDEST)
+      setSection("science")
     }
 
-    assertEquals(SearchRequest("climate", StoryOrder.OLDEST), viewModel(savedState).results.value?.request)
+    assertEquals(
+      SearchRequest("climate", StoryOrder.OLDEST, "science"),
+      viewModel(savedState).results.value?.request,
+    )
   }
 
   @Test
@@ -95,4 +103,9 @@ class SearchViewModelTest {
 
     assertEquals("climate", viewModel.results.value?.request?.text)
   }
+}
+
+/** One section, so tests can filter by it. */
+internal object FakeSections : SectionRepository {
+  override suspend fun getSections() = Outcome.Success(listOf(Section("science", "Science")))
 }

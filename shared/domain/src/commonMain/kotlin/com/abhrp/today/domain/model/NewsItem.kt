@@ -30,11 +30,12 @@ data class FeedPage(
   val isLast: Boolean get() = items.isEmpty() || (totalPages != null && pageNo >= totalPages)
 }
 
-/** Which feed page to load and for which days. */
+/** Which feed page to load, for which days and which section; null means no limit. */
 data class FeedQuery(
   val pageNo: Int,
-  val from: LocalDate,
-  val to: LocalDate,
+  val from: LocalDate? = null,
+  val to: LocalDate? = null,
+  val sectionId: String? = null,
   val pageSize: Int = DEFAULT_PAGE_SIZE,
 ) {
   companion object {

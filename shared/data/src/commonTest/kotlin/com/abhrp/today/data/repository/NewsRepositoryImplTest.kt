@@ -91,4 +91,16 @@ class NewsRepositoryImplTest {
 
     assertEquals(mapOf(1 to listOf("new")), cache.pages.mapValues { (_, v) -> v.map { it.itemId } })
   }
+
+  @Test
+  fun sectionNeitherReplacesNorReadsTheCachedFeed() = runTest {
+    cache.pages[1] = listOf(item("all"))
+    val section = FeedQuery(pageNo = 1, sectionId = "science")
+
+    assertEquals(Outcome.Failure(DomainError.Network), repository.getFeed(section))
+    remote.pages[1] = Outcome.Success(page(1, "science"))
+    assertEquals(remote.pages[1], repository.getFeed(section))
+
+    assertEquals(listOf("all"), cache.pages[1]?.map { it.itemId })
+  }
 }

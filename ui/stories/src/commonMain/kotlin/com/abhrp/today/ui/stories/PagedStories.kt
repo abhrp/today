@@ -38,19 +38,20 @@ import com.abhrp.today.ui.core.views.ProgressLoader
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * A paged list of stories with pull to refresh. Before the first story arrives it shows progress,
+ * A paged list of stories with pull to refresh; [onRefresh] is for what is shown around the list. Before the first story arrives it shows progress,
  * an error with Retry, or [empty] when there is nothing to list.
  */
 @Composable
 fun PagedStories(
   items: LazyPagingItems<NewsItem>,
   navHostController: NavHostController,
+  onRefresh: () -> Unit = {},
   empty: @Composable () -> Unit = {},
 ) {
   val refresh = items.loadState.refresh
   when {
     // With stories on screen, loading and failures are shown in the list instead.
-    items.itemCount > 0 -> StoryList(items, navHostController)
+    items.itemCount > 0 -> StoryList(items, navHostController, onRefresh)
     refresh is LoadState.Error -> ErrorView(
       error = stringResource(Res.string.failure_message, refresh.error.toDomainError().message()),
       onRetry = items::retry,
@@ -62,11 +63,21 @@ fun PagedStories(
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
-private fun StoryList(newsItems: LazyPagingItems<NewsItem>, navHostController: NavHostController) {
+private fun StoryList(
+  newsItems: LazyPagingItems<NewsItem>,
+  navHostController: NavHostController,
+  onRefresh: () -> Unit,
+) {
   val refresh = newsItems.loadState.refresh
   val append = newsItems.loadState.append
   val refreshing = refresh is LoadState.Loading
-  val pullState = rememberPullRefreshState(refreshing = refreshing, onRefresh = newsItems::refresh)
+  val pullState = rememberPullRefreshState(
+    refreshing = refreshing,
+    onRefresh = {
+      newsItems.refresh()
+      onRefresh()
+    },
+  )
   Box(modifier = Modifier.fillMaxSize().pullRefresh(pullState)) {
     LazyColumn(
       contentPadding = PaddingValues(8.dp),

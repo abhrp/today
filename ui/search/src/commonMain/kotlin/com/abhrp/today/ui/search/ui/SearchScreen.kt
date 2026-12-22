@@ -54,6 +54,7 @@ import com.abhrp.today.ui.core.theme.AppIcons
 import com.abhrp.today.ui.core.views.ChoiceChip
 import com.abhrp.today.ui.search.presentation.SearchViewModel
 import com.abhrp.today.ui.stories.PagedStories
+import com.abhrp.today.ui.stories.SectionFilter
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -64,6 +65,7 @@ fun SearchScreen(navHostController: NavHostController) = SearchScreen(navHostCon
 internal fun SearchScreen(navHostController: NavHostController, viewModel: SearchViewModel) {
   val results by viewModel.results.collectAsState()
   val recentSearches by viewModel.recentSearches.collectAsState()
+  val sections by viewModel.sections.collectAsState()
   var text by rememberSaveable { mutableStateOf(results?.request?.text.orEmpty()) }
   var tooShort by rememberSaveable { mutableStateOf(false) }
   val focusManager = LocalFocusManager.current
@@ -103,6 +105,7 @@ internal fun SearchScreen(navHostController: NavHostController, viewModel: Searc
         onClear = viewModel::clearRecent,
       )
     } else {
+      SectionFilter(sections, selectedId = current.request.sectionId, onSelect = viewModel::setSection)
       OrderChips(selected = current.request.order, onSelect = viewModel::setOrder)
       key(current) {
         PagedStories(current.stories.collectAsLazyPagingItems(), navHostController) {

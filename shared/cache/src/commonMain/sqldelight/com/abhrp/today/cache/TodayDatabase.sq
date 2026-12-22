@@ -99,6 +99,15 @@ title TEXT NOT NULL,
 fetchedAt INTEGER NOT NULL
 );
 
+insertSection:
+INSERT OR REPLACE INTO NewsSection(id, title, fetchedAt) VALUES (?, ?, ?);
+
+selectSections:
+SELECT * FROM NewsSection ORDER BY rowid;
+
+removeAllSections:
+DELETE FROM NewsSection;
+
 -- The reader's settings by name; see SettingsCacheImpl for the names and values.
 CREATE TABLE Setting(
 name TEXT PRIMARY KEY NOT NULL,

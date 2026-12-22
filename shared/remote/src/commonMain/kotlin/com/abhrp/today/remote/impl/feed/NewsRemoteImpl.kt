@@ -20,9 +20,10 @@ class NewsRemoteImpl(private val networkInteractor: NetworkInteractor) : NewsRem
 }
 
 // LocalDate.toString() is ISO-8601 (yyyy-MM-dd), which is what the API expects.
-internal fun FeedQuery.toQueryMap(): Map<String, String> = mapOf(
-  "pageNo" to pageNo.toString(),
-  "pageSize" to pageSize.toString(),
-  "fromDate" to from.toString(),
-  "toDate" to to.toString(),
-)
+internal fun FeedQuery.toQueryMap(): Map<String, String> = buildMap {
+  put("pageNo", pageNo.toString())
+  put("pageSize", pageSize.toString())
+  from?.let { put("fromDate", it.toString()) }
+  to?.let { put("toDate", it.toString()) }
+  sectionId?.let { put("section", it) }
+}
