@@ -35,6 +35,14 @@ class LogRedactionTest {
   }
 
   @Test
+  fun masksWhereTheReaderIs() {
+    assertEquals(
+      "https://host/news/location?city=***&country=***&pageNo=1",
+      redactSecrets("https://host/news/location?city=Berlin&country=DE&pageNo=1"),
+    )
+  }
+
+  @Test
   fun ktorLogOutputContainsNeitherKeyNorDeviceId() = runTest {
     val lines = mutableListOf<String>()
     val client = HttpClient(MockEngine { respondOk("{}") }) {

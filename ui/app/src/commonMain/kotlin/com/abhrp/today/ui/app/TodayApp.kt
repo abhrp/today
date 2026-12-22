@@ -40,6 +40,7 @@ import com.abhrp.today.ui.core.navigation.AccountRoute
 import com.abhrp.today.ui.core.navigation.ArticleRoute
 import com.abhrp.today.ui.core.navigation.BrowserRoute
 import com.abhrp.today.ui.core.navigation.HomeRoute
+import com.abhrp.today.ui.core.navigation.LocalNewsRoute
 import com.abhrp.today.ui.core.navigation.MostViewedRoute
 import com.abhrp.today.ui.core.navigation.SavedRoute
 import com.abhrp.today.ui.core.navigation.SearchRoute
@@ -55,6 +56,7 @@ import com.abhrp.today.ui.core.theme.AppIcons
 import com.abhrp.today.ui.core.theme.NewsAppTheme
 import com.abhrp.today.ui.core.utils.rememberCurrentDate
 import com.abhrp.today.ui.feed.ui.HomeScreen
+import com.abhrp.today.ui.feed.ui.LocalNewsScreen
 import com.abhrp.today.ui.feed.ui.MostViewedScreen
 import com.abhrp.today.ui.saved.ui.SavedScreen
 import com.abhrp.today.ui.search.ui.SearchScreen
@@ -157,6 +159,7 @@ fun TodayApp(screenStore: ScreenStore? = null) {
           }
           composable<AccountRoute> { ComingSoon() }
           composable<MostViewedRoute> { MostViewedScreen(navController) }
+          composable<LocalNewsRoute> { LocalNewsScreen(navController) }
           composable<ArticleRoute> {
             ArticleScreen(navController)
           }

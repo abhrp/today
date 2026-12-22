@@ -10,8 +10,10 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.abhrp.today.domain.model.TopStories
+import com.abhrp.today.ui.core.navigation.LocalNewsRoute
 import com.abhrp.today.ui.core.navigation.MostViewedRoute
 import com.abhrp.today.ui.core.navigation.navigateToArticle
+import com.abhrp.today.ui.core.permission.rememberLocationPermissionRequest
 import com.abhrp.today.ui.core.resources.Res
 import com.abhrp.today.ui.core.resources.editors_picks
 import com.abhrp.today.ui.core.resources.most_viewed
@@ -28,6 +30,8 @@ fun HomeScreen(navHostController: NavHostController) = HomeScreen(navHostControl
 @Composable
 internal fun HomeScreen(navHostController: NavHostController, viewModel: FeedViewModel) {
   val feed by viewModel.feed.collectAsState()
+  val localNews by viewModel.localNews.collectAsState()
+  val requestLocation = rememberLocationPermissionRequest(viewModel::onLocationAnswer)
   val topStories by viewModel.topStories.collectAsState()
   val sections by viewModel.sections.collectAsState()
   // Each section keeps its own scroll position.
@@ -40,16 +44,26 @@ internal fun HomeScreen(navHostController: NavHostController, viewModel: FeedVie
         navHostController = navHostController,
         onRefresh = viewModel::refresh,
         header = {
-          if (feed.sectionId == null) HomeHeader(topStories, navHostController)
+          if (feed.sectionId == null) {
+            Column {
+              EditorsPicks(topStories, navHostController)
+              LocalNewsHeader(
+                state = localNews,
+                onAccept = requestLocation,
+                onDecline = viewModel::declineLocalNews,
+                onOpen = { navHostController.navigateToArticle(articleId = it.articleId) },
+                onSeeAll = { navHostController.navigate(LocalNewsRoute) },
+              )
+            }
+          }
         },
       )
     }
   }
 }
 
-/** What Home shows above the feed of all sections. Parts that did not load are left out. */
 @Composable
-private fun HomeHeader(topStories: TopStories?, navHostController: NavHostController) {
+private fun EditorsPicks(topStories: TopStories?, navHostController: NavHostController) {
   if (topStories == null || topStories.editorsPicks.isEmpty()) return
   StoryCarousel(
     title = stringResource(Res.string.editors_picks),

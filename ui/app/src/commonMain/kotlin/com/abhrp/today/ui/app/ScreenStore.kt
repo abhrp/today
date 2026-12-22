@@ -9,6 +9,7 @@ import androidx.navigation.toRoute
 import com.abhrp.today.common.logging.AppLogger
 import com.abhrp.today.ui.core.navigation.ArticleRoute
 import com.abhrp.today.ui.core.navigation.BrowserRoute
+import com.abhrp.today.ui.core.navigation.LocalNewsRoute
 import com.abhrp.today.ui.core.navigation.MostViewedRoute
 import kotlinx.coroutines.flow.first
 import kotlinx.serialization.SerializationException
@@ -29,8 +30,9 @@ internal data class OpenScreens(val tab: TopLevelTab, val opened: List<Opened>) 
     val article: ArticleRoute? = null,
     val browser: BrowserRoute? = null,
     val mostViewed: MostViewedRoute? = null,
+    val localNews: LocalNewsRoute? = null,
   ) {
-    val route: Any? get() = article ?: browser ?: mostViewed
+    val route: Any? get() = article ?: browser ?: mostViewed ?: localNews
   }
 }
 
@@ -70,6 +72,7 @@ private fun openScreens(stack: List<NavBackStackEntry>): OpenScreens? {
         entry.destination.hasRoute<ArticleRoute>() -> OpenScreens.Opened(article = entry.toRoute<ArticleRoute>())
         entry.destination.hasRoute<BrowserRoute>() -> OpenScreens.Opened(browser = entry.toRoute<BrowserRoute>())
         entry.destination.hasRoute<MostViewedRoute>() -> OpenScreens.Opened(mostViewed = MostViewedRoute)
+        entry.destination.hasRoute<LocalNewsRoute>() -> OpenScreens.Opened(localNews = LocalNewsRoute)
         else -> null
       }
     },

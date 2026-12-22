@@ -10,6 +10,7 @@ object Versions {
   const val multiplatformNavigationVersion = "2.10.0"
   const val multiplatformLifecycleVersion = "2.11.0"
   const val htmlParserVersion = "0.7.0"
+  const val coreKtxVersion = "1.20.0"
   const val firebaseBOMVersion = "35.3.0"
   const val loggingLibVersion = "2.2.1"
   const val jUnitExtVersion = "1.3.0"

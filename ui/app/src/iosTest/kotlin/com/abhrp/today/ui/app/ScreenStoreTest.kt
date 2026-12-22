@@ -14,6 +14,7 @@ import com.abhrp.today.ui.core.navigation.AccountRoute
 import com.abhrp.today.ui.core.navigation.ArticleRoute
 import com.abhrp.today.ui.core.navigation.BrowserRoute
 import com.abhrp.today.ui.core.navigation.HomeRoute
+import com.abhrp.today.ui.core.navigation.LocalNewsRoute
 import com.abhrp.today.ui.core.navigation.MostViewedRoute
 import com.abhrp.today.ui.core.navigation.SavedRoute
 import com.abhrp.today.ui.core.navigation.SearchRoute
@@ -43,6 +44,7 @@ class ScreenStoreTest {
           composable<AccountRoute> {}
           composable<ArticleRoute> {}
           composable<MostViewedRoute> {}
+          composable<LocalNewsRoute> {}
           composable<BrowserRoute> {}
         }
       }

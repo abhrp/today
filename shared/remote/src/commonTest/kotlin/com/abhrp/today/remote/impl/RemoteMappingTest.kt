@@ -4,6 +4,9 @@ import com.abhrp.today.domain.model.Article
 import com.abhrp.today.domain.model.Edition
 import com.abhrp.today.domain.model.FeedPage
 import com.abhrp.today.domain.model.FeedQuery
+import com.abhrp.today.domain.model.LocalNews
+import com.abhrp.today.domain.model.Place
+import com.abhrp.today.domain.model.PlaceMatch
 import com.abhrp.today.domain.model.SearchRequest
 import com.abhrp.today.domain.model.StoryOrder
 import com.abhrp.today.domain.model.TopStories
@@ -11,6 +14,7 @@ import com.abhrp.today.domain.result.Outcome
 import com.abhrp.today.remote.config.NetworkInteractor
 import com.abhrp.today.remote.impl.article.ArticleRemoteImpl
 import com.abhrp.today.remote.impl.feed.NewsRemoteImpl
+import com.abhrp.today.remote.impl.local_news.LocalNewsRemoteImpl
 import com.abhrp.today.remote.impl.search.SearchRemoteImpl
 import com.abhrp.today.remote.impl.top_stories.TopStoriesRemoteImpl
 import io.ktor.client.HttpClient
@@ -101,6 +105,30 @@ class RemoteMappingTest {
 
     assertEquals(Outcome.Success(emptyList()), result)
     assertEquals("/related/world/2026/dec/21/story", requests.single().url.encodedPath)
+  }
+
+  @Test
+  fun localNewsSaysWhichPlaceItIsAbout() = runTest {
+    val body = """{"location":{"name":"Germany","matchedBy":"country"},"total":9,"pages":2,"pageSize":5,
+      "currentPage":1,"items":[]}"""
+
+    val result = LocalNewsRemoteImpl(interactor(body)).getLocalNews(Place("Berlin", "DE"), pageNo = 1, pageSize = 5)
+
+    val expected = LocalNews("Germany", PlaceMatch.COUNTRY, FeedPage(1, emptyList(), totalPages = 2))
+    assertEquals(Outcome.Success(expected), result)
+    val url = requests.single().url
+    assertEquals("/news/location", url.encodedPath)
+    assertEquals(listOf<String?>("Berlin", "DE", "5"), listOf("city", "country", "pageSize").map { url.parameters[it] })
+  }
+
+  @Test
+  fun unknownPartsOfThePlaceAreNotSent() = runTest {
+    val body = """{"location":{"name":"DE","matchedBy":"new way"},"pages":1,"currentPage":1,"items":[]}"""
+
+    val result = LocalNewsRemoteImpl(interactor(body)).getLocalNews(Place(null, "DE"), pageNo = 1, pageSize = 5)
+
+    assertEquals(PlaceMatch.MENTION, assertIs<Outcome.Success<LocalNews>>(result).value.match)
+    assertEquals(false, "city" in requests.single().url.parameters)
   }
 
   @Test

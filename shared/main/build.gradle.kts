@@ -9,7 +9,9 @@ plugins {
 kotlin {
   android {
     namespace = "com.abhrp.today.main"
-    compileSdk = AppConfig.compileSdk
+    compileSdk {
+      version = release(AppConfig.compileSdk) { minorApiLevel = AppConfig.compileSdkMinor }
+    }
     minSdk = AppConfig.minSdk
     withHostTest {}
   }
@@ -39,6 +41,7 @@ kotlin {
       implementation(project(":shared:data"))
       implementation(project(":shared:remote"))
       implementation(project(":shared:cache"))
+      implementation(project(":shared:location"))
       // sharedModules() returns Koin modules, so apps get Koin through this module.
       api(Deps.DI.koinCore)
       // The Compose compiler runs on every target and needs the runtime on each.

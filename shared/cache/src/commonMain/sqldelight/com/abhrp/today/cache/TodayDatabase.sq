@@ -108,8 +108,17 @@ SELECT * FROM NewsSection ORDER BY rowid;
 removeAllSections:
 DELETE FROM NewsSection;
 
--- The reader's settings by name; see SettingsCacheImpl for the names and values.
+-- The reader's settings by name; see SettingsRepositoryImpl for the names and values.
 CREATE TABLE Setting(
 name TEXT PRIMARY KEY NOT NULL,
 value TEXT NOT NULL
 );
+
+insertSetting:
+INSERT OR REPLACE INTO Setting(name, value) VALUES (?, ?);
+
+selectSetting:
+SELECT value FROM Setting WHERE name = :name;
+
+removeSetting:
+DELETE FROM Setting WHERE name = :name;

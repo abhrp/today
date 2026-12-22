@@ -58,6 +58,7 @@ object Deps {
   }
 
   object AndroidX {
+    val core by lazy { "androidx.core:core-ktx:${Versions.coreKtxVersion}" }
     val appCompat by lazy { "androidx.appcompat:appcompat:$appCompatVersion" }
   }
 

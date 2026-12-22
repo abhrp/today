@@ -49,6 +49,7 @@ kotlin {
     }
     androidMain.dependencies {
       implementation(Deps.Tools.customTabs)
+      implementation(Deps.Compose.activity)
     }
   }
 }

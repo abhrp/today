@@ -39,6 +39,15 @@
     <string name="search_recent_clear">Clear</string>
     <string name="editors_picks">Editors’ picks</string>
     <string name="most_viewed">Most viewed</string>
+    <string name="see_all">See all</string>
+    <string name="local_offer_title">News near you</string>
+    <string name="local_offer">See stories about where you are. The app uses your approximate location while it is open and sends only your city and country to the news service.</string>
+    <string name="local_accept">Show news near you</string>
+    <string name="local_decline">No thanks</string>
+    <string name="local_loading">Finding news near you…</string>
+    <string name="local_unavailable">Couldn’t find news near you. Pull down to try again.</string>
+    <string name="local_news_for">News for %1$s</string>
+    <string name="local_mentions">Articles mentioning %1$s</string>
     <string name="section_all">All</string>
     <string name="section_more">More</string>
     <string name="order_relevance">Relevance</string>
