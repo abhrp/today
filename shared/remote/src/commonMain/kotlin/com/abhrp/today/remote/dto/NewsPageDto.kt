@@ -28,7 +28,7 @@ internal data class NewsItemDto(
   @SerialName("sectionName") val sectionName: String,
 )
 
-internal fun NewsPageDto.toDomain() = FeedPage(pageNo = currentPage, items = items.map { it.toDomain() })
+internal fun NewsPageDto.toDomain() = FeedPage(pageNo = currentPage, items = items.map { it.toDomain() }, totalPages = pages)
 
 internal fun NewsItemDto.toDomain() = NewsItem(
   itemId = itemId,

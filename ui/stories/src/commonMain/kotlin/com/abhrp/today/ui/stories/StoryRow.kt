@@ -1,4 +1,4 @@
-package com.abhrp.today.ui.feed.ui
+package com.abhrp.today.ui.stories
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -23,8 +23,9 @@ import com.abhrp.today.ui.core.views.NewsThumbnailWithTag
 import com.abhrp.today.ui.core.navigation.navigateToArticle
 import com.abhrp.today.domain.model.NewsItem
 
+/** A story in a full-width list: large image, headline and age. */
 @Composable
-fun FeedItem(viewItem: NewsItem, isLast: Boolean, navHostController: NavHostController) {
+fun StoryRow(viewItem: NewsItem, isLast: Boolean, navHostController: NavHostController) {
   Column(modifier = Modifier.testTag("feed.row").clickable {
     navHostController.navigateToArticle(itemId = viewItem.itemId, articleId = viewItem.articleId)
   }) {
@@ -42,7 +43,7 @@ fun FeedItem(viewItem: NewsItem, isLast: Boolean, navHostController: NavHostCont
       ),
       tagAlignment = Alignment.TopEnd,
     )
-    FeedItemTitle(
+    StoryTitle(
       title = viewItem.title,
     )
     DateView(
@@ -66,7 +67,7 @@ fun FeedItem(viewItem: NewsItem, isLast: Boolean, navHostController: NavHostCont
 }
 
 @Composable
-fun FeedItemTitle(title: String, modifier: Modifier = Modifier) {
+private fun StoryTitle(title: String, modifier: Modifier = Modifier) {
   Row {
     Text(
       text = title,

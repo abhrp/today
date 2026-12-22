@@ -30,15 +30,7 @@ kotlin {
       implementation(Deps.Coroutines.core)
       implementation(Deps.ComposeMultiplatform.viewModel)
       implementation(Deps.DI.koinComposeViewModel)
-      implementation(Deps.Compose.paging)
-    }
-    commonTest.dependencies {
-      implementation(kotlin("test"))
-      implementation(Deps.Coroutines.test)
-    }
-    // Compose UI tests run on the iOS simulator; on Android they would need a device.
-    iosTest.dependencies {
-      implementation(Deps.ComposeMultiplatform.uiTest)
+      implementation(project(":ui:stories"))
     }
   }
 }

@@ -1,4 +1,4 @@
-package com.abhrp.today.ui.feed.ui
+package com.abhrp.today.ui.stories
 
 import androidx.compose.runtime.remember
 import androidx.compose.ui.test.ComposeUiTest
@@ -9,35 +9,25 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.navigation.compose.rememberNavController
-import androidx.paging.Pager
-import androidx.paging.PagingConfig
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.abhrp.today.domain.model.FeedPage
-import com.abhrp.today.domain.model.FeedQuery
 import com.abhrp.today.domain.model.NewsItem
-import com.abhrp.today.domain.repository.NewsRepository
 import com.abhrp.today.domain.result.DomainError
 import com.abhrp.today.domain.result.Outcome
-import com.abhrp.today.domain.usecase.GetNewsUseCase
 import com.abhrp.today.ui.core.theme.NewsAppTheme
-import com.abhrp.today.ui.feed.presentation.NewsItemsSource
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.time.Clock
 
 @OptIn(ExperimentalTestApi::class)
-class HomeContentTest {
+class PagedStoriesTest {
   private val pages = mutableMapOf<Int, Outcome<FeedPage>>()
 
   private fun ComposeUiTest.showFeed() = setContent {
     val feed = remember {
-      val getNews = GetNewsUseCase(object : NewsRepository {
-        override suspend fun getFeed(query: FeedQuery) =
-          pages[query.pageNo] ?: Outcome.Success(FeedPage(query.pageNo, emptyList()))
-      })
-      Pager(PagingConfig(pageSize = 1)) { NewsItemsSource(getNews) }.flow
+      pagedStories { pageNo -> pages[pageNo] ?: Outcome.Success(FeedPage(pageNo, emptyList())) }
     }
-    NewsAppTheme { HomeContent(feed.collectAsLazyPagingItems(), rememberNavController()) }
+    NewsAppTheme { PagedStories(feed.collectAsLazyPagingItems(), rememberNavController()) }
   }
 
   private fun ComposeUiTest.waitForText(text: String) = waitUntil(timeoutMillis = 5_000) {

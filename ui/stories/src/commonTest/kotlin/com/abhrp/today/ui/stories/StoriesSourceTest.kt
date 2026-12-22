@@ -1,4 +1,4 @@
-package com.abhrp.today.ui.feed.presentation
+package com.abhrp.today.ui.stories
 
 import androidx.paging.PagingConfig
 import androidx.paging.PagingSource
@@ -6,12 +6,9 @@ import androidx.paging.PagingSource.LoadResult
 import androidx.paging.PagingState
 import com.abhrp.today.ui.core.errors.DomainException
 import com.abhrp.today.domain.model.FeedPage
-import com.abhrp.today.domain.model.FeedQuery
 import com.abhrp.today.domain.model.NewsItem
-import com.abhrp.today.domain.repository.NewsRepository
 import com.abhrp.today.domain.result.DomainError
 import com.abhrp.today.domain.result.Outcome
-import com.abhrp.today.domain.usecase.GetNewsUseCase
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -21,7 +18,7 @@ import kotlin.test.assertTrue
 import kotlin.time.Instant
 import kotlinx.coroutines.test.runTest
 
-class NewsItemsSourceTest {
+class StoriesSourceTest {
   private val pageSize = 20
 
   private fun item(index: Int) = NewsItem(
@@ -33,13 +30,6 @@ class NewsItemsSourceTest {
     publishedAt = Instant.parse("2026-12-20T10:00:00Z"),
     imageUrl = "",
     sectionName = "News",
-  )
-
-  /** GetNewsUseCase over a repository that answers every query with [answer]. */
-  private fun getNews(answer: (FeedQuery) -> Outcome<FeedPage>) = GetNewsUseCase(
-    object : NewsRepository {
-      override suspend fun getFeed(query: FeedQuery) = answer(query)
-    }
   )
 
   private fun page(pageNo: Int, lastPage: Int) = LoadResult.Page(
@@ -55,7 +45,7 @@ class NewsItemsSourceTest {
     leadingPlaceholderCount = 0,
   )
 
-  private val source = NewsItemsSource(getNews { error("not used") })
+  private val source = StoriesSource({ error("not used") })
 
   @Test
   fun refreshKeyIsPageContainingAnchorNotItemIndex() {
@@ -79,7 +69,7 @@ class NewsItemsSourceTest {
   }
 
   private suspend fun load(result: Outcome<FeedPage>, key: Int? = null) =
-    NewsItemsSource(getNews { result }).load(
+    StoriesSource({ result }).load(
       PagingSource.LoadParams.Refresh(key = key, loadSize = pageSize, placeholdersEnabled = false)
     )
 
@@ -102,7 +92,7 @@ class NewsItemsSourceTest {
 
   @Test
   fun unexpectedExceptionIsLoadErrorNotCrash() = runTest {
-    val result = NewsItemsSource(getNews { throw IllegalStateException("disk full") }).load(
+    val result = StoriesSource({ throw IllegalStateException("disk full") }).load(
       PagingSource.LoadParams.Refresh(key = null, loadSize = pageSize, placeholdersEnabled = false)
     )
 
@@ -111,7 +101,7 @@ class NewsItemsSourceTest {
 
   @Test
   fun cancellationPropagatesInsteadOfBecomingLoadError() = runTest {
-    val cancelling = NewsItemsSource(getNews { throw CancellationException("scope cancelled") })
+    val cancelling = StoriesSource({ throw CancellationException("scope cancelled") })
 
     assertFailsWith<CancellationException> {
       cancelling.load(PagingSource.LoadParams.Refresh(key = null, loadSize = pageSize, placeholdersEnabled = false))
@@ -120,15 +110,25 @@ class NewsItemsSourceTest {
 
   @Test
   fun storyRepeatedOnALaterPageIsDropped() = runTest {
-    val source = NewsItemsSource(getNews { query ->
-      Outcome.Success(FeedPage(pageNo = query.pageNo, items = listOf(item(query.pageNo), item(query.pageNo + 1))))
+    // As the server does: a new itemId in every response, also for a story it sent before.
+    val source = StoriesSource({ pageNo ->
+      val stories = listOf(item(pageNo), item(pageNo + 1)).map { it.copy(itemId = "${it.itemId}-page-$pageNo") }
+      Outcome.Success(FeedPage(pageNo = pageNo, items = stories))
     })
     suspend fun ids(pageNo: Int) = source.load(
       PagingSource.LoadParams.Refresh(key = pageNo, loadSize = pageSize, placeholdersEnabled = false)
-    ).let { (it as LoadResult.Page).data.map(NewsItem::itemId) }
+    ).let { (it as LoadResult.Page).data.map(NewsItem::articleId) }
 
-    assertEquals(listOf("item-1", "item-2"), ids(1))
-    assertEquals(listOf("item-3"), ids(2))
+    assertEquals(listOf("id-1", "id-2"), ids(1))
+    assertEquals(listOf("id-3"), ids(2))
+  }
+
+  @Test
+  fun lastPageEndsTheListWithoutAskingForOneMore() = runTest {
+    // The server answers a page past the last one with an error, not with an empty page.
+    val result = load(Outcome.Success(FeedPage(pageNo = 4, items = listOf(item(1)), totalPages = 4)), key = 4)
+
+    assertNull((result as LoadResult.Page).nextKey)
   }
 
   @Test

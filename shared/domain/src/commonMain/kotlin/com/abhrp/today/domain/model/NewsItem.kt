@@ -5,7 +5,10 @@ import kotlinx.datetime.LocalDate
 
 /** One entry of the news feed. */
 data class NewsItem(
-  /** Feed entry id; unique within the feed. */
+  /**
+   * Id of this entry in the local feed cache. The server makes a new one for every response, so
+   * compare stories by [articleId].
+   */
   val itemId: String,
   /** Id of the article this entry opens ([Article.id]). */
   val articleId: String,
@@ -21,7 +24,11 @@ data class NewsItem(
 data class FeedPage(
   val pageNo: Int,
   val items: List<NewsItem>,
-)
+  /** How many pages there are, when known: a page read from the cache does not say. */
+  val totalPages: Int? = null,
+) {
+  val isLast: Boolean get() = items.isEmpty() || (totalPages != null && pageNo >= totalPages)
+}
 
 /** Which feed page to load and for which days. */
 data class FeedQuery(

@@ -1,4 +1,4 @@
-package com.abhrp.today.ui.feed.ui
+package com.abhrp.today.ui.stories
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,15 +29,40 @@ import com.abhrp.today.domain.model.NewsItem
 import com.abhrp.today.ui.core.errors.message
 import com.abhrp.today.ui.core.errors.toDomainError
 import com.abhrp.today.ui.core.resources.Res
+import com.abhrp.today.ui.core.resources.failure_message
 import com.abhrp.today.ui.core.resources.feed_more_failed
 import com.abhrp.today.ui.core.resources.feed_refresh_failed
 import com.abhrp.today.ui.core.resources.retry
+import com.abhrp.today.ui.core.views.ErrorView
 import com.abhrp.today.ui.core.views.ProgressLoader
 import org.jetbrains.compose.resources.stringResource
 
+/**
+ * A paged list of stories with pull to refresh. Before the first story arrives it shows progress,
+ * an error with Retry, or [empty] when there is nothing to list.
+ */
+@Composable
+fun PagedStories(
+  items: LazyPagingItems<NewsItem>,
+  navHostController: NavHostController,
+  empty: @Composable () -> Unit = {},
+) {
+  val refresh = items.loadState.refresh
+  when {
+    // With stories on screen, loading and failures are shown in the list instead.
+    items.itemCount > 0 -> StoryList(items, navHostController)
+    refresh is LoadState.Error -> ErrorView(
+      error = stringResource(Res.string.failure_message, refresh.error.toDomainError().message()),
+      onRetry = items::retry,
+    )
+    refresh is LoadState.Loading -> ProgressLoader(modifier = Modifier.fillMaxSize())
+    else -> empty()
+  }
+}
+
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
-fun FeedList(newsItems: LazyPagingItems<NewsItem>, navHostController: NavHostController) {
+private fun StoryList(newsItems: LazyPagingItems<NewsItem>, navHostController: NavHostController) {
   val refresh = newsItems.loadState.refresh
   val append = newsItems.loadState.append
   val refreshing = refresh is LoadState.Loading
@@ -55,12 +80,12 @@ fun FeedList(newsItems: LazyPagingItems<NewsItem>, navHostController: NavHostCon
       }
       items(
         count = newsItems.itemCount,
-        key = newsItems.itemKey { it.itemId },
+        key = newsItems.itemKey { it.articleId },
         contentType = newsItems.itemContentType()
       ) { index ->
         // null is a placeholder for an item not loaded yet; render nothing rather than crash.
         newsItems[index]?.let { item ->
-          FeedItem(viewItem = item, isLast = false, navHostController = navHostController)
+          StoryRow(viewItem = item, isLast = false, navHostController = navHostController)
         }
       }
       when (append) {
