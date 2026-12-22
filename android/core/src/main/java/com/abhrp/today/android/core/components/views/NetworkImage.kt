@@ -5,7 +5,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import com.abhrp.today.android.core.R
 import com.abhrp.today.common.logging.AppLogger
 

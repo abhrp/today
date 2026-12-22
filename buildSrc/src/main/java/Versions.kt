@@ -7,8 +7,7 @@ object Versions {
   const val androidLifecycleVersion = "2.11.1"
   const val composeVersion = "1.13.1"
   const val composeActiviyVersion = "1.13.1"
-  // Coil 2.x final release; Coil 3 uses new artifacts (io.coil-kt.coil3) and needs a migration
-  const val composeCoilVersion = "2.7.0"
+  const val composeCoilVersion = "3.7.0"
   // composeCompilerVersion removed — Kotlin 2.x uses the Compose Compiler plugin instead
   const val composeMaterialVersion = "1.13.1"
   // material-icons-* stopped publishing at 1.7.8

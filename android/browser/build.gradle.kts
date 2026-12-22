@@ -55,7 +55,6 @@ dependencies {
   implementation(Deps.Compose.materialIconsExt)
   implementation(Deps.Compose.googleFonts)
   implementation(Deps.Compose.runtime)
-  implementation(Deps.Compose.coil)
   implementation(Deps.Compose.navigation)
 
   implementation(Deps.Tools.datetime)

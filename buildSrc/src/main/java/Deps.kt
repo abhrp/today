@@ -93,7 +93,9 @@ object Deps {
     val activity by lazy { "androidx.activity:activity-compose:$composeActiviyVersion" }
     val navigation by lazy { "androidx.navigation:navigation-compose:$composeNavigationVersion" }
     val googleFonts by lazy { "androidx.compose.ui:ui-text-google-fonts:$composeUiVersion" }
-    val coil by lazy { "io.coil-kt:coil-compose:$composeCoilVersion" }
+    val coil by lazy { "io.coil-kt.coil3:coil-compose:$composeCoilVersion" }
+    // Loads images over the Ktor engine each platform already ships.
+    val coilNetwork by lazy { "io.coil-kt.coil3:coil-network-ktor3:$composeCoilVersion" }
     val paging by lazy { "androidx.paging:paging-compose:$pagingComposeVersion" }
     val pagingTesting by lazy { "androidx.paging:paging-testing:$pagingComposeVersion" }
   }

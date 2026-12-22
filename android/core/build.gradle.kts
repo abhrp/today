@@ -61,6 +61,7 @@ dependencies {
   implementation(Deps.Compose.runtime)
   implementation(Deps.Compose.navigation)
   implementation(Deps.Compose.coil)
+  implementation(Deps.Compose.coilNetwork)
 
   implementation(Deps.Tools.datetime)
   implementation(Deps.Tools.customTabs)
