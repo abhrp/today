@@ -30,6 +30,15 @@
     <string name="undo">Undo</string>
     <string name="saved_empty_title">Nothing saved yet</string>
     <string name="saved_empty_message">Tap the bookmark on an article to keep it here. Saved articles open even when you are offline.</string>
+    <string name="search_hint">Search the news</string>
+    <string name="search_clear">Clear search</string>
+    <string name="search_too_short">Type at least %1$d characters</string>
+    <string name="search_empty">No stories found for “%1$s”</string>
+    <string name="search_recent">Recent searches</string>
+    <string name="search_recent_clear">Clear</string>
+    <string name="order_relevance">Relevance</string>
+    <string name="order_newest">Newest</string>
+    <string name="order_oldest">Oldest</string>
     <string name="browser_back">Back</string>
     <string name="browser_forward">Forward</string>
     <string name="browser_open_externally">Open in browser</string>

@@ -6,6 +6,11 @@ sealed interface Outcome<out T> {
   data class Failure(val error: DomainError) : Outcome<Nothing>
 }
 
+inline fun <T, R> Outcome<T>.map(transform: (T) -> R): Outcome<R> = when (this) {
+  is Outcome.Success -> Outcome.Success(transform(value))
+  is Outcome.Failure -> this
+}
+
 /** Why an operation failed. Presentation turns these into messages and recovery actions. */
 sealed interface DomainError {
   /** No connection, DNS failure or timeout: retrying later may work. */

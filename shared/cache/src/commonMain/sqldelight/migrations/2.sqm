@@ -1,0 +1,16 @@
+-- Version 2 -> 3: recent searches, the section list and the reader's settings.
+CREATE TABLE RecentSearch(
+text TEXT PRIMARY KEY NOT NULL COLLATE NOCASE,
+searchedAt INTEGER NOT NULL
+);
+
+CREATE TABLE NewsSection(
+id TEXT PRIMARY KEY NOT NULL,
+title TEXT NOT NULL,
+fetchedAt INTEGER NOT NULL
+);
+
+CREATE TABLE Setting(
+name TEXT PRIMARY KEY NOT NULL,
+value TEXT NOT NULL
+);

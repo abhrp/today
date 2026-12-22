@@ -9,6 +9,8 @@ object NetworkConstants {
   val IS_DEBUG = BuildKonfig.DEBUG
   const val GET_NEWS_API = "news"
   const val GET_ARTICLE_API = "article/"
+  const val SEARCH_API = "search"
+  const val SEARCH_TEXT_PARAM = "q"
   const val API_KEY_PARAM = "api_key"
   const val DEVICE_IDENTIFIER = "device-identifier"
   const val USER_AGENT = "TodayClient"

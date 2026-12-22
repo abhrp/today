@@ -27,6 +27,14 @@ class LogRedactionTest {
   }
 
   @Test
+  fun masksWhatTheReaderSearchedFor() {
+    assertEquals(
+      "REQUEST: https://host/search?q=***&orderBy=newest&api_key=***",
+      redactSecrets("REQUEST: https://host/search?q=back+pain&orderBy=newest&api_key=3b7f-secret"),
+    )
+  }
+
+  @Test
   fun ktorLogOutputContainsNeitherKeyNorDeviceId() = runTest {
     val lines = mutableListOf<String>()
     val client = HttpClient(MockEngine { respondOk("{}") }) {

@@ -70,3 +70,37 @@ ORDER BY SAVEDARTICLE.savedAt DESC, SAVEDARTICLE.rowid DESC;
 
 countSavedArticle:
 SELECT count(*) FROM SAVEDARTICLE WHERE id = :id;
+
+
+-- What the reader searched for, on this device only. NOCASE: "Climate" and "climate" are one search.
+CREATE TABLE RecentSearch(
+text TEXT PRIMARY KEY NOT NULL COLLATE NOCASE,
+searchedAt INTEGER NOT NULL
+);
+
+insertRecentSearch:
+INSERT OR REPLACE INTO RecentSearch(text, searchedAt) VALUES (?, ?);
+
+selectRecentSearches:
+SELECT text FROM RecentSearch ORDER BY searchedAt DESC, rowid DESC;
+
+keepLatestRecentSearches:
+DELETE FROM RecentSearch WHERE text NOT IN (
+  SELECT text FROM RecentSearch ORDER BY searchedAt DESC, rowid DESC LIMIT :count
+);
+
+removeAllRecentSearches:
+DELETE FROM RecentSearch;
+
+-- The server's list of sections. All rows are replaced together, so fetchedAt is the same in each.
+CREATE TABLE NewsSection(
+id TEXT PRIMARY KEY NOT NULL,
+title TEXT NOT NULL,
+fetchedAt INTEGER NOT NULL
+);
+
+-- The reader's settings by name; see SettingsCacheImpl for the names and values.
+CREATE TABLE Setting(
+name TEXT PRIMARY KEY NOT NULL,
+value TEXT NOT NULL
+);

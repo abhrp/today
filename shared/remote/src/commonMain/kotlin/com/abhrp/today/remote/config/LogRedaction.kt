@@ -2,8 +2,11 @@ package com.abhrp.today.remote.config
 
 private const val REDACTED = "***"
 
-private val apiKeyQueryParam = Regex("""(\b${NetworkConstants.API_KEY_PARAM}=)[^&\s#]+""")
+// The key, and what tells about the reader rather than the request.
+private val privateParams = listOf(NetworkConstants.API_KEY_PARAM, NetworkConstants.SEARCH_TEXT_PARAM)
 
-/** Masks the API key wherever a request URL appears in a log line. */
+private val privateQueryParam = Regex("""([?&](?:${privateParams.joinToString("|")})=)[^&\s#]+""")
+
+/** Masks the values of [privateParams] wherever a request URL appears in a log line. */
 internal fun redactSecrets(message: String): String =
-  apiKeyQueryParam.replace(message) { "${it.groupValues[1]}$REDACTED" }
+  privateQueryParam.replace(message) { "${it.groupValues[1]}$REDACTED" }

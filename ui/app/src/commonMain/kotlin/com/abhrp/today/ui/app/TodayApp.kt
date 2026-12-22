@@ -55,6 +55,7 @@ import com.abhrp.today.ui.core.theme.NewsAppTheme
 import com.abhrp.today.ui.core.utils.rememberCurrentDate
 import com.abhrp.today.ui.feed.ui.HomeScreen
 import com.abhrp.today.ui.saved.ui.SavedScreen
+import com.abhrp.today.ui.search.ui.SearchScreen
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -148,7 +149,7 @@ fun TodayApp(screenStore: ScreenStore? = null) {
           composable<HomeRoute> {
             HomeScreen(navController)
           }
-          composable<SearchRoute> { ComingSoon() }
+          composable<SearchRoute> { SearchScreen(navController) }
           composable<SavedRoute> {
             SavedScreen(navController)
           }

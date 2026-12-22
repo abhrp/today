@@ -3,10 +3,13 @@ package com.abhrp.today.remote.impl
 import com.abhrp.today.domain.model.Article
 import com.abhrp.today.domain.model.FeedPage
 import com.abhrp.today.domain.model.FeedQuery
+import com.abhrp.today.domain.model.SearchRequest
+import com.abhrp.today.domain.model.StoryOrder
 import com.abhrp.today.domain.result.Outcome
 import com.abhrp.today.remote.config.NetworkInteractor
 import com.abhrp.today.remote.impl.article.ArticleRemoteImpl
 import com.abhrp.today.remote.impl.feed.NewsRemoteImpl
+import com.abhrp.today.remote.impl.search.SearchRemoteImpl
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -59,6 +62,20 @@ class RemoteMappingTest {
     assertEquals("2026-12-16", params["fromDate"])
     assertEquals("2026-12-21", params["toDate"])
     assertEquals("2", params["pageNo"])
+  }
+
+  @Test
+  fun searchSendsTheRequestAndReadsThePageCount() = runTest {
+    val body = """{"total":41,"pages":3,"pageSize":20,"currentPage":2,"items":[]}"""
+    val request = SearchRequest("climate change", StoryOrder.NEWEST, sectionId = "science")
+
+    val result = SearchRemoteImpl(interactor(body)).search(request, pageNo = 2)
+
+    assertEquals(3, assertIs<Outcome.Success<FeedPage>>(result).value.totalPages)
+    val url = requests.single().url
+    assertEquals("search", url.rawSegments.last())
+    val sent = listOf("q", "orderBy", "section", "pageNo").map { url.parameters[it] }
+    assertEquals(listOf<String?>("climate change", "newest", "science", "2"), sent)
   }
 
   @Test
